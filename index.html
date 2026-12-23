@@ -616,10 +616,11 @@ function card(k,did){if(R[k].food)return`<section class="rec">${PIE}<div><h3>${R
  return`<section class="rec"><svg viewBox="0 0 104 140" role="img" aria-label="${r.n}, top to bottom: ${r.pic.map(l=>l[2]).join(', ')}"><defs><clipPath id="${id}"><path d="M${52-a} ${top}H${52+a}L${52+b} 130H${52-b}Z"/></clipPath></defs><ellipse cx="52" cy="131" rx="46" ry="6" fill="var(--track)"/><path d="M${52-a} ${top}H${52+a}L${52+b} 130H${52-b}Z" fill="var(--track)"/><g clip-path="url(#${id})">${r.pic.map(l=>{const h=`<rect y="${y}" width="104" height="${l[1]+1}" fill="${l[0]}"/>`;y+=l[1];return h}).join('')}</g><path d="M${52-a} ${top}H${52+a}L${52+b} 130H${52-b}Z" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>${r.n}</h3><ol>${r.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="did">In the glass, top to bottom: ${r.pic.map(l=>l[2].toLowerCase()).join(', ')}.</p>${did||''}</div></section>`}
 function show(t,sub,pages,go,fn,top='',more=''){$('book').hidden=false;$('shop').hidden=true;$('bt').textContent=t;$('bs').textContent=sub;$('bx').innerHTML=top;$('bp').innerHTML=pages;$('bm').innerHTML=more;$('bgo').textContent=go;$('bgo').onclick=fn;$('breset').hidden=true;tally();$('bmed').textContent=`Medals: ${MEDALS.filter(m=>S.medals?.[m[0]]).length} of ${MEDALS.length}`;save();scrollTo(0,0);$('bt').focus({preventScroll:true})}
 const timecard=()=>`<section class="slip"><h3>Your time card</h3><table class="time"><tr><th>Day</th><th>In</th><th>Out</th><th>Earned</th></tr>${S.card.slice(-4).map(c=>`<tr><td>${c.day}</td><td>${clock(0)}</td><td>${clock(PER_DAY)}</td><td>${c.earned<0?'−':''}£${Math.abs(c.earned)}</td></tr>`).join('')}${S.screen==='learn'?`<tr><td>${S.day}</td><td>Not yet</td><td></td><td></td></tr>`:''}</table></section>`;
+const practice=k=>LESSONS[k]?`<p style="margin:12px 0 0"><button class="quiet" data-practise="${k}">Practise with ${LESSONS[k].coach}</button></p>`:'';
 /* morning: learn, then clock in */
 function learn(){S.screen='learn';S.met=S.met||[];if(S.intro!==S.day){S.intro=S.day;const t=Object.keys(TYPES).find(k=>!S.met.includes(k));S.met.push(...t?[t]:[]);S.newest=t||''}
  const face=TYPES[S.newest],folk=face?`<section class="slip" style="margin-top:18px"><h3>New today: ${face.n.toLowerCase()}</h3><p style="margin:0">${face.tip}</p></section>`:'',shelf=(S.shelf||[]).map(k=>`<section class="slip" style="margin-top:18px"><h3>New in stock: ${KIT[k].n.toLowerCase()}</h3><p style="margin:0">${KIT[k].about}</p></section>`).join('');S.spent=0;S.hist=[];S.queue=[];const f=S.fresh,old=S.known.filter(k=>!f.includes(k));
- show(f.length?`Day ${S.day}: learn ${S.day===1?'your first drinks':f.length>1?'your new recipes':'a new recipe'}`:`Day ${S.day}: ready for your shift?`,(f.length?'Take your time. Once you clock in, they’ll only be in tiny print.':'Nothing new to learn today.')+(S.money?` You have £${S.money}.`:''),f.map(k=>card(k)).join(''),'Clock in',()=>{S.queue=orders();S.cast=cast(S.queue);S.clean=S.day;S.waste=false;S.look=0;play()},f.length?'':timecard(),folk+shelf+(f.length&&S.card.length?`<div style="margin-top:18px">${timecard()}</div>`:'')+(old.length?`<details><summary>Look over the recipes you already know</summary><div class="pages">${old.map(k=>card(k)).join('')}</div></details>`:''));
+ show(f.length?`Day ${S.day}: learn ${S.day===1?'your first drinks':f.length>1?'your new recipes':'a new recipe'}`:`Day ${S.day}: ready for your shift?`,(f.length?'Take your time. Once you clock in, they’ll only be in tiny print.':'Nothing new to learn today.')+(S.money?` You have £${S.money}.`:''),f.map(k=>card(k,practice(k))).join(''),'Clock in',()=>{S.queue=orders();S.cast=cast(S.queue);S.clean=S.day;S.waste=false;S.look=0;play()},f.length?'':timecard(),folk+shelf+(f.length&&S.card.length?`<div style="margin-top:18px">${timecard()}</div>`:'')+(old.length?`<details><summary>Look over the recipes you already know</summary><div class="pages">${old.map(k=>card(k,practice(k))).join('')}</div></details>`:''));
  const b=$('breset');b.hidden=S.day===1&&!S.money;b.textContent='Start again from day 1';b.onclick=()=>{if(b.textContent.startsWith('Start')){b.textContent='Really? You’ll only keep your medals';return}S={...NEW(),medals:S.medals,name:S.name};dress();learn()}}
 function play(){S.screen='play';$('book').hidden=true;$('shop').hidden=false;{const q=S.queue[S.hist.length].split('+');key=q.at(-1);food=q.length>1;const c=S.cast?.[S.hist.length];who=c&&(TYPES[c.t]||c.t==='plain')&&(c.t!=='regular'||REGS[c.id])?c:{t:'plain'}}save();begin()}
 /* closing: wages and recipe review */
@@ -772,7 +773,7 @@ function front(){const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),q=
  <svg id="bulbs" viewBox="0 0 1000 640" aria-hidden="true" fill="#ffd75e">${rep(17,i=>`<circle cx="${192+i*38.5}" cy="60" r="4.500"/><circle cx="${192+i*38.5}" cy="188" r="4.500"/>`)}<circle cx="192" cy="103" r="4.500"/><circle cx="192" cy="146" r="4.500"/><circle cx="808" cy="103" r="4.500"/><circle cx="808" cy="146" r="4.500"/></svg>`}
 function title(go){const fresh=S.day===1&&S.screen==='learn'&&!S.money,n=MEDALS.filter(m=>S.medals?.[m[0]]).length;$('front').innerHTML=front();resume=go;const mine=S.name?S.name+'. ':slot>1||read(2)||read(3)?`Game ${slot}. `:'';$('tline').textContent=mine+(fresh?'Remember the recipe, pour in the right order, and take your time.':`Day ${S.day}. £${S.money} in the till`);$('tsave').onclick=()=>games();
  $('go').textContent=fresh?'Start':'Carry on';$('tmed').hidden=!n;$('tmed').textContent=`Medals: ${n} of ${MEDALS.length}`;$('tmed').onclick=board;$('title').hidden=false;$('go').focus({preventScroll:true});
- $('go').onclick=()=>{audio();leave();go()};$('learnit').classList.toggle('main',fresh&&!n&&!taught);$('learnit').onclick=()=>{audio();leave();tutor()}}
+ $('go').onclick=()=>{audio();leave();go()};$('learnit').classList.toggle('main',fresh&&!n&&!taught);$('learnit').onclick=lessons}
 /* saved games, in the same dialog as the medals. Switching happens from the title, where the current game is already saved */
 let resume;
 function use(n,d){slot=n;S=d;pick=null;try{localStorage.setItem('cafe-slot',n)}catch{}save();dress();title(boot)}
@@ -818,16 +819,63 @@ function arrive(){if(!location.hash.startsWith('#save='))return;const d=unpack(l
 addEventListener('hashchange',arrive);
 const leave=()=>{$('title').hidden=true;$('front').innerHTML=''};
 /* back to the title. A half-made order waits, with its timer stopped, until you carry on */
-function menu(){if(lesson)return endLesson();const at=$('shop').hidden?'book':'shop';drop();hold=scoop=null;tap=false;gain?.gain.setTargetAtTime(0,ac.currentTime,.05);save();$(at).hidden=true;title(()=>{$(at).hidden=false;scrollTo(0,0)});scrollTo(0,0)}
+function menu(){if(lesson)return endLesson(true);const at=$('shop').hidden?'book':'shop';drop();hold=scoop=null;tap=false;gain?.gain.setTargetAtTime(0,ac.currentTime,.05);save();$(at).hidden=true;title(()=>{$(at).hidden=false;scrollTo(0,0)});scrollTo(0,0)}
 $('menu').onclick=$('bmenu').onclick=menu;
 /* pick up wherever the saved game left off */
 let running=false,taught=false;const run=()=>{if(!running){running=true;requestAnimationFrame(frame)}};
 const boot=()=>{if(S.screen==='play'&&S.queue.length===PER_DAY){if(S.hist.length>=PER_DAY)review();else play()}else if(S.screen==='review'&&S.hist.length)review();else if(S.screen==='store')store();else learn();run()};
-/* tutorial: one practice latte with Martin coaching. advice() works out what to say from the state of the counter, so it copes with mistakes and any order of doing things */
-function tutor(){lesson=S;S={...NEW(),deco:lesson.deco,queue:Array(PER_DAY).fill('latte'),cast:Array(PER_DAY).fill({t:'plain'})};dress();$('coach').hidden=false;$('coach').querySelector('svg').innerHTML=`<circle r="33" fill="#dff1fb"/>${face('moose','martin',4)}`;play();run();$('pull').focus({preventScroll:true})}
-function endLesson(){S=lesson;lesson=null;dress();$('coach').hidden=true;$('shop').hidden=true;$('hint').innerHTML=$('hint')._k='';nudge('');drop();gain?.gain.setTargetAtTime(0,ac.currentTime,.05);title(boot);scrollTo(0,0)}
-const ARROW={shot:'M176 296Q210 190 322 168M300 154L324 168 306 190',steam:'M600 392V292M582 312L600 290 618 312',down:'M600 292V392M582 372L600 394 618 372',jug:'M640 300Q600 190 486 164M508 150L484 164 502 186'};
+/* tutorials: practice orders on the real counter, each with a coach. LESSONS holds who coaches, how many steps there are, the advice, and what to say at the end.
+   The advice works out what to say from the state of the counter, so it copes with mistakes and with doing things in any order */
+const LESSONS={
+ latte:{n:'Latte',who:['moose','martin',4],coach:'Martin',about:'Start here. Coffee, milk and foam.',steps:5,say:()=>advice(),end:['In the real café, a few more things matter:',['<b>Learn each recipe</b> before you clock in. After that it’s only in tiny print, so you’ll need the magnifying glass at the bottom of the page.','<b>Watch the clock.</b> Nobody ever leaves, but quick orders score more, and better scores mean bigger tips.','<b>Mistakes are fine.</b> You can always start a drink again. Fresh supplies cost a pound or two.','<b>Spend your money</b> in the shop each evening on recipes, machines and decorations.']]},
+ pizza:{n:'Pizza',who:['koala','priya',3],coach:'Priya',about:'Dough, toppings and not burning it.',steps:6,say:()=>pizzaAdvice(),end:['In the real café:',['<b>Pizza always comes with a drink,</b> and you make both. “Back to the drinks” takes you to the counter.','<b>The oven keeps going</b> while you’re away. Get the pizza in first, then make the drink, but don’t forget it!','<b>You get extra time</b> for a pizza order.']]},
+ boba:{n:'Boba tea',who:['hippo','dottie',3],coach:'Dottie',about:'Five things in the right order. Very elegant.',steps:6,say:()=>bobaAdvice(),end:['In the real café:',['<b>The order is syrup, pearls, ice, milk, tea.</b> The tea always makes the grand entrance, last.','<b>Steep the tea first,</b> then fill the cup while you wait.','<b>Don’t steam the milk.</b> Boba tea is cold.']]}};
+let after='title';
+function lessons(){sheetOf('What shall we practise?',`<p>Practice is free. It never touches your saved game.</p><ul class="games">${Object.entries(LESSONS).map(([k,l])=>`<li><svg viewBox="-34 -34 68 68" aria-hidden="true"><circle r="33" fill="#dff1fb"/>${face(...l.who)}</svg><div><b>${l.n}, with ${l.coach}</b><p>${l.about}</p></div><div class="bar"><button class="main" data-lesson="${k}">Practise</button></div></li>`).join('')}</ul>`);
+ for(const b of $('board').querySelectorAll('[data-lesson]'))b.onclick=()=>{audio();$('board').close();leave();tutor(b.dataset.lesson,'title')}}
+/* back is where to go at the end: the title, or the morning's recipes */
+function tutor(k,back){after=back;lesson=S;const q=k==='pizza'?'pizza+latte':k;S={...NEW(),deco:lesson.deco,known:[...new Set(['espresso','latte',k])],owned:k==='boba'?['tea']:k==='pizza'?['oven']:[],lesson:k,queue:Array(PER_DAY).fill(q),cast:Array(PER_DAY).fill({t:'plain'})};dress();$('coach').querySelector('svg').innerHTML=`<circle r="33" fill="#dff1fb"/>${face(...LESSONS[k].who)}`;practise();run()}
+/* the pizza lesson starts in the kitchen with its latte already made */
+function practise(){S.hist=[];S.money=0;$('hint')._k='';$('coach').hidden=false;play();if(food){add('e',30);Object.assign(shot,{q:1,pulled:30});jug.temp=62;add('m',130);add('f',15);jug.milk=jug.foam=0;view='kit'}$(food?'pie':'pull').focus({preventScroll:true})}
+function endLesson(home){S=lesson;lesson=null;dress();$('coach').hidden=true;$('shop').hidden=true;$('hint').innerHTML=$('hint')._k='';nudge('');drop();hold=scoop=null;gain?.gain.setTargetAtTime(0,ac.currentTime,.05);if(home===true||after==='title')title(boot);else boot();scrollTo(0,0)}
+/* an arrow bending from one point, past a second, to a third */
+const bend=(a,b,c,d,x,y)=>{const t=Math.atan2(y-d,x-c),h=o=>`${(x-26*Math.cos(t+o)).toFixed(1)} ${(y-26*Math.sin(t+o)).toFixed(1)}`;return`M${a} ${b}Q${c} ${d} ${x} ${y}M${h(.6)}L${x} ${y} ${h(-.6)}`};
+const ARROW={shot:bend(176,296,210,190,324,168),steam:bend(600,392,600,340,600,290),down:bend(600,292,600,340,600,394),jug:bend(640,300,600,190,484,164),
+ syrup:bend(130,112,220,40,362,140),pearls:bend(196,138,270,70,366,146),ice:bend(62,126,190,10,362,136),stretch:bend(442,248,480,248,530,248),s:bend(158,344,230,340,318,292),c:bend(158,118,240,130,318,196),t:bend(160,232,220,232,322,240)};
 const nudge=id=>{for(const b of $('tools').children)b.classList.toggle('now',b.id===id)};
+function pizzaAdvice(){const p=pz,has1=k=>p.log.includes(k),again=t=>[has1('s')?3:1,t+' Press Fresh dough and we’ll start again.','dough'];
+ if(p.done)return p.bake<BAKE[0]?[5,'Ooh, still doughy in the middle. Press Fresh dough to try again, or serve it anyway. I won’t tell.','dough']:p.bake>BAKE[1]?[5,'It’s a bit… crunchy. Press Fresh dough to try again, or serve it anyway. I won’t tell.','dough']:[6,'It’s beautiful! Press Serve before I eat it.','serve'];
+ if(view!=='kit')return[1,'The pizza’s in the other room. Press Go to the kitchen.','swap'];
+ if(p.oven)return p.bake<BAKE[0]?[5,'Now we wait. It needs to go golden. In the café, this is when you’d make the drink.','']:[5,'It’s golden! Press Take it out, quick!','oven'];
+ if(!p.log.length){
+  if(p.tears)return again('Oops, it’s torn! That happens if you pull too fast.');
+  if(p.r>138)return again('That’s stretched very thin.');
+  if(p.r<112)return[1,p.r>60?'Lovely, keep going. Slow and steady, out to the dashed ring.':'Hi, I’m Priya, and I love pizza! I’ve made the latte, so this bit’s all you. Drag the edge of the dough outwards, slowly.','stretch'];
+  if(hold?.id==='dough')return[1,'Perfect size! Let go.',''];}
+ if((has1('c')||has1('t'))&&!has1('s'))return again('The sauce needs to go on first.');
+ if(has1('t')&&!has1('c'))return again('The cheese goes on before the pepperoni.');
+ if(cover('s')<.78)return[2,'Sauce first. Drag from the tomato bowl onto the dough, and sweep it all over without letting go.','s'];
+ if(cover('c')<.74)return[3,'Now the best part: cheese. Sweep it all over, just like the sauce.','c'];
+ if(p.bits.length<8)return[4,`Pepperoni next. Drag it across the pizza to scatter about 8 slices.${p.bits.length?` That’s ${p.bits.length}.`:''}`,'t'];
+ return[5,'That looks amazing. Press Put it in the oven.','oven']}
+function bobaAdvice(){const c=cup,seq='spime',o=c.order.filter(k=>seq.includes(k)),t=pot,brew=c.milk>=48?5:1,empty=x=>[2,x+' Press Empty cup and we’ll take it from the top.','bin'],held=scoop?.id;
+ if(!isTea())return[1,'Wrong stage, darling! Press the tea bar button.','station'];
+ if(!o.every((k,i)=>k===seq[i]))return empty('That went in too early. It’s syrup, pearls, ice, milk, then tea.');
+ if(c.syrup>30)return empty('That’s a lot of syrup, even for me.');if(c.pearls>2)return empty('Two scoops of pearls is plenty.');if(c.ice>2)return empty('Two scoops of ice is plenty. It’s a drink, not a rink.');if(c.milk>100)return empty('That’s rather a lot of milk.');
+ if(c.esp<72){
+  if(!t.on&&!t.steep)return[1,'I’m Dottie, prima ballerina and boba expert. First, press Steep the tea. It can brew while we dance.','pull'];
+  if(t.on&&t.steep>=STEEP[0])return[brew,'The tea’s ready! Press Take the tea bag out.','pull'];
+  if(!t.on&&t.steep<STEEP[0]-1)return[brew,'That tea’s too weak to do a plié. Press Fresh tea.','pull'];
+  if(!t.on&&t.steep>STEEP[1]+1)return[brew,'That tea’s gone bitter. Press Fresh tea.','pull']}
+ if(c.syrup<15)return[2,'Syrup first! Hold the bottle over the cup until I say stop.','syrup'];
+ if(held==='s')return[2,'Stop! Let go. That’s lovely and sweet.',''];
+ if(c.pearls<2)return[3,c.pearls?'And one more scoop of pearls.':'Now the pearls. Drag a scoop into the cup and let go.','pearls'];
+ if(c.ice<2)return[3,c.ice?'One more scoop of ice. Encore!':'Ice next. Drag a scoop into the cup and let go.','ice'];
+ if(c.milk<48)return jug.temp>15?[4,'That milk’s warm, and boba is a cold drink. Press Fresh milk.','milk']:[4,'Now cold milk, with no steaming. Drag the jug left, over the cup, and tip in a little splash.','jug'];
+ if(Math.abs(jug.dx)>20)return[4,'That’s enough! Put the jug down.',''];
+ if(c.esp<78&&t.ml>2)return t.on?[5,'Hold that pose. We’re just waiting for the tea.','']:[5,'And now, the grand finale! Drag the teapot over the cup and pour it all in.','shot'];
+ if(c.esp<72)return[5,'Some of the tea missed its cue. Press Fresh tea.','pull'];
+ return[6,'Bravo! Take a bow, and press Serve.','serve']}
 function advice(){const c=cup,d=depth(),dip=Math.abs(jug.dx)<20&&d>=-14;
  if(c.milk+c.foam>3&&c.esp<20)return[1,'The milk’s gone in first. In a latte, the coffee does. Press Empty cup and we’ll start again.','bin'];
  if(c.esp<20){
@@ -845,10 +893,12 @@ function advice(){const c=cup,d=depth(),dip=Math.abs(jug.dx)<20&&d>=-14;
   return d<18?[3,'That’s enough foam. Push the jug higher, so the wand goes deep and just heats the milk.','steam']:[3,'Good. Keep it there until the milk’s hot. I’ll tell you when.','']}
  if(c.foam<8&&jug.foam>1&&c.milk+c.foam+c.esp<205)return[4,'Keep pouring. The foam comes out last.','jug'];
  return[5,'Look at that! Press Serve.','serve']}
-function coach(){const a=served?null:advice(),k=a?a.join():'';if($('hint')._k===k)return;$('hint')._k=k;$('coach').hidden=!a;nudge(a?.[2]);$('hint').innerHTML=a&&ARROW[a[2]]?`<path d="${ARROW[a[2]]}" stroke="#2c1430" stroke-width="17"/><path d="${ARROW[a[2]]}" stroke="#ffd75e" stroke-width="9"/>`:'';
- if(a)$('coach').querySelector('p').innerHTML=`<small>Step ${a[0]} of 5</small>${a[1]}`}
-function graduate(total){taught=true;$('result').insertAdjacentHTML('afterbegin',`<h2>${total>=80?'You’re a natural!':'You’ve made your first latte!'}</h2><p>In the real café, a few more things matter:</p><ul style="margin-bottom:16px"><li><b>Learn each recipe</b> before you clock in. After that it’s only in tiny print, so you’ll need the magnifying glass at the bottom of the page.</li><li><b>Watch the clock.</b> Nobody ever leaves, but quick orders score more, and better scores mean bigger tips.</li><li><b>Mistakes are fine.</b> You can always start a drink again. Fresh supplies cost a pound or two.</li><li><b>Spend your money</b> in the shop each evening on recipes, machines and decorations.</li></ul>`);
- $('nx').textContent='Back to the menu';$('nx').onclick=endLesson;$('again').textContent='Practise again';$('again').onclick=()=>{S.hist=[];S.money=0;play()}}
+function coach(){const a=served?null:LESSONS[S.lesson].say(),k=a?a.join():'';if($('hint')._k===k)return;$('hint')._k=k;$('coach').hidden=!a;nudge(a?.[2]);$('hint').innerHTML=a&&ARROW[a[2]]?`<path d="${ARROW[a[2]]}" stroke="#2c1430" stroke-width="17"/><path d="${ARROW[a[2]]}" stroke="#ffd75e" stroke-width="9"/>`:'';
+ if(a)$('coach').querySelector('p').innerHTML=`<small>Step ${a[0]} of ${LESSONS[S.lesson].steps}</small>${a[1]}`}
+function graduate(total){taught=true;const l=LESSONS[S.lesson];$('result').insertAdjacentHTML('afterbegin',`<h2>${total>=80?'You’re a natural!':`You’ve made your first ${l.n.toLowerCase()}!`}</h2><p>${l.end[0]}</p><ul style="margin-bottom:16px">${l.end[1].map(x=>`<li>${x}</li>`).join('')}</ul>`);
+ $('nx').textContent=after==='title'?'Back to the menu':'Back to the recipes';$('nx').onclick=endLesson;$('again').textContent='Practise again';$('again').onclick=practise}
+/* the morning recipe cards offer practice too */
+$('book').addEventListener('click',e=>{const k=e.target.dataset?.practise;if(k){audio();$('book').hidden=true;tutor(k,'recipes')}});
 /* paper shadows for the jars and bowls, and a grain texture over the whole scene */
 const paper=()=>{for(const h of document.querySelectorAll('#coffeebar .hit,#teabar .hit,#kitview [id^=bowl] .hit')){if(h.getAttribute('fill')==='transparent')continue;const c=h.cloneNode();c.removeAttribute('class');c.setAttribute('fill','#2a0a2a');c.setAttribute('stroke','#2a0a2a');c.setAttribute('opacity','.24');c.setAttribute('transform','translate(3 5)');h.parentNode.prepend(c)}
  const c=document.createElement('canvas'),n=c.width=c.height=180,g=c.getContext('2d'),d=g.createImageData(n,n);for(let i=0;i<d.data.length;i+=4){const v=Math.random();d.data[i]=d.data[i+1]=d.data[i+2]=v>.5?255:60;d.data[i+3]=Math.abs(v-.5)*46}g.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`};
