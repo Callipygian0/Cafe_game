@@ -25,9 +25,11 @@ Everything is in `index.html`. Near the top of the script, `R` holds the recipes
 
 **Phone layout:** narrow screens, or anyone who picks it in Settings, get the `phone` class on `<html>`. Its styles are together in one block, and `fit()` sizes the picture to the space left over.
 
-### The two mini-games
+### The four mini-games
 
 - **Moving bar** (`wob`, `band`, `DRIFT`): once cappuccino or macchiato is known, the depth that makes foam drifts while you steam, and each milk drifts its own way.
 - **Spinning ring** (`newRing`, `pressRing`): one press for the first flip of a toastie or pancakes, three to shake a boba tea.
+- **Grinder dial** (`openDial`, `rattle`, `pressGrind`): once americano or long black is known, find the hidden sweet spot each morning, once for each kind of beans. `S.grind` holds today's settings.
+- **Stirring** (`swirl`): follow the dot with the spoon to melt chocolate. Only the direction from the cup's centre counts.
 - `S.skill` counts good goes. The yellow shrinks as it climbs, up to 12. A miss costs a few points at most.
-- The Relaxed tick box (`orelax`) turns both off.
+- The Relaxed tick box (`orelax`) turns them all off.
