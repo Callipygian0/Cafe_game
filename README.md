@@ -13,6 +13,8 @@ Progress is saved in the browser you play in.
 
 Pizza is ordered with a drink: it bakes in the kitchen while you work at the counter.
 
+The first of each ingredient comes with the order; replacements cost money (`COST` in the script).
+
 ## Play
 
 Open `index.html` in a browser. There is nothing to install or build.

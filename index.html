@@ -172,9 +172,10 @@ function step(dt){
  if(r&&jug.milk+jug.foam>0){rate=r;let v=r*dt;const m=Math.min(jug.milk,v);if(m>0){flow='m';jug.milk-=m;add('m',m)}v-=m;const f=Math.min(jug.foam,v);if(f>0){flow='f';jug.foam-=f;add('f',f)}}
  msg=flow==='s'?'Squeezing in syrup':isTea()&&flow==='e'?'Pouring tea':isTea()&&pot.on&&!flow?(pot.steep<STEEP[0]?'The tea is steeping':pot.steep<=STEEP[1]?'The tea is just right. Take the tea bag out!':'The tea is going bitter'):flow==='e'?(cup.milk>5?(rate<=SLOW?'Slow and steady: the coffee is floating':'Too fast: the coffee is mixing in'):'Pouring espresso'):flow==='w'?'Pouring hot water':flow==='m'?'Pouring milk':flow==='f'?'Pouring foam':z==='foam'?'Tip just under the surface: making foam':z==='heat'?'Tip deep in the milk: heating only':z==='bubbles'?'Tip too high: big bubbles':shot.on?'Shot running. Stop it between the lines':cup.spill>1?'Mind the counter. The cup is full':'';
  if(food&&!flow&&!z&&!shot.on)msg=pz.note||(pz.oven?pz.bake>BAKE[1]?'Something’s burning!':pz.bake>=BAKE[0]?'The pizza is golden. Take it out!':'The pizza is baking':!pz.done?'The pizza still needs making':'');
+ if(flash&&wait<flashEnd)msg=flash;
  hiss(z);
 }
-function stopShot(){shot.on=false;shot.q=near(shot.ml,...SWEET,10);shot.pulled=shot.ml}
+function stopShot(){shot.at=wait;shot.on=false;shot.q=near(shot.ml,...SWEET,10);shot.pulled=shot.ml}
 
 /* scoring, weights from the design document */
 function judge(){
@@ -252,7 +253,8 @@ function draw(){
  $('oven').textContent=pz.oven?'Take it out':pz.done?'Baked':'Put it in the oven';$('oven').disabled=pz.done||!pz.oven&&!pz.log.length;$('oven').classList.toggle('main',pz.oven&&pz.bake>=BAKE[0]);
  drawTimer();
  /* text */
- $('pull').textContent=isTea()?(pot.on?'Take the tea bag out':pot.steep?'Fresh tea':'Steep the tea'):shot.on?'Stop shot':shot.pulled?'Pull a new shot':'Pull shot';$('pull').classList.toggle('main',shot.on||pot.on);
+ $('milk').textContent='Fresh milk'+tag(due.milk());$('bin').textContent='Empty cup'+tag(due.bin());$('dough').textContent='Fresh dough'+tag(due.dough());
+ $('pull').textContent=isTea()?(pot.on?'Take the tea bag out':pot.steep?'Fresh tea'+tag(due.pull()):'Steep the tea'):shot.on?'Stop shot':shot.pulled?'New shot'+tag(due.pull()):'Pull shot';$('pull').classList.toggle('main',shot.on||pot.on);
  $('serve').disabled=full()<3||food&&!pz.done;$('tools').hidden=!!served;
  if($('status').textContent!==msg)$('status').textContent=msg;
  const fm=jug.foam+cup.foam,M=[['Shot',shot.pulled,52,SWEET,!shot.pulled?'Not pulled':shot.pulled<25?'Sour so far':shot.pulled<=34?'Sweet spot':'Bitter'],['Milk heat',jug.temp,98,HEAT,Math.round(jug.temp)+' °C'],['Foam',fm,80,null,(fm<8?'Hardly any':fm<=28?'Thin':fm<=42?'Medium':fm<=75?'Thick':'Enormous')+(jug.bub>.5?', bubbly':'')]];
@@ -314,14 +316,22 @@ function judgePizza(){const bad=[],lose=(p,t)=>{if(p>.5)bad.push([p,t])},p=pz,sv
  const sp=10*cheer(),total=Math.round(ing+ord+12.5*(st+bk)+sp);bad.sort((a,b)=>b[0]-a[0]);
  return{total,line:bad.length?bad[0][1]:'The pizza’s perfect.',rows:[['Right ingredients',ing,40],['Right order',ord,25],['Process quality',12.5*(st+bk),25],['Speed',sp,10]]}}
 $('swap').onclick=()=>{view=view==='bar'?'kit':'bar';hold=null;scoop=null;tap=false};
-$('dough').onclick=()=>{pz=newPizza();hold=null};
+$('dough').onclick=()=>{spend(due.dough(),'Fresh dough');pz=newPizza();hold=null};
 $('oven').onclick=()=>{hold=null;pz.note='';if(pz.oven){pz.oven=false;pz.done=true}else pz.oven=true};
 
 /* progress is kept in this browser */
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const ok=d=>d&&d.v===1&&d.day>0&&Number.isFinite(d.money)&&['known','fresh','owned','card','queue','hist'].every(k=>Array.isArray(d[k]))&&[...d.known,...d.fresh,...d.queue.flatMap(k=>k.split('+'))].every(k=>R[k]);
+/* supplies: the first of everything is included with each order, replacements cost money. The till never goes below zero */
+const COST={shot:1,tea:1,milk:1,jars:1,dough:2};
+let flash='',flashEnd=0;
+const tag=(c,m=S.money)=>!c?'':m>0?`, £${Math.min(c,m)}`:', on the house';
+function spend(c,what){if(!c)return;const v=Math.min(c,S.money);S.money-=v;S.spent=(S.spent||0)+v;flash=v?`${what}: £${v} from the till`:`${what}: on the house, as the till is empty`;flashEnd=wait+2.5;till();save()}
+const due={pull:()=>isTea()?(!pot.on&&pot.steep?COST.tea:0):!shot.on&&shot.pulled?COST.shot:0,milk:()=>jug.milk<150||jug.temp>5?COST.milk:0,bin:()=>cup.syrup+cup.pearls+cup.ice>0?COST.jars:0,dough:()=>pz.r>48||pz.tears||pz.log.length||pz.bake?COST.dough:0};
+const redo=()=>(isTea()?COST.tea+COST.milk+COST.jars:COST.shot+(R[key].milk?COST.milk:0))+(food?COST.dough:0);
+const till=()=>{$('day').textContent=`Day ${S.day}, ${clock(S.hist.length)}. Customer ${Math.min(PER_DAY,S.hist.length+1)} of ${PER_DAY}. £${S.money} in the till`};
 const clock=n=>{const m=480+n*48;return`${(Math.floor(m/60)+11)%12+1}:${String(m%60).padStart(2,'0')}`};
-function begin(){const r=R[key];cup=newCup();shot=newShot();jug=newJug();wait=0;tap=false;view='bar';hold=null;scoop=null;pot=newPot();pz=newPizza();served=null;$('shot').setAttribute('aria-label',(isTea()?'Teapot':'Shot glass')+'. Right arrow carries and tilts it over the cup, left arrow tilts back, Escape puts it down.');drag=null;msg='';$('order').textContent=food?`“A pizza and ${r.ask[0].toLowerCase()+r.ask.slice(1)}”`:`“${r.ask}”`;$('day').textContent=`Day ${S.day}, ${clock(S.hist.length)}. Customer ${S.hist.length+1} of ${PER_DAY}. £${S.money} in the till`;$('result').hidden=true;$('log').textContent=S.hist.length?`Served today: ${S.hist.map(h=>`${R[h.k].n}${h.food?' and pizza':''} ${h.t}`).join(', ')}`:'';scrollTo(0,0)}
+function begin(){const r=R[key];cup=newCup();shot=newShot();jug=newJug();wait=0;tap=false;view='bar';hold=null;scoop=null;pot=newPot();pz=newPizza();served=null;$('shot').setAttribute('aria-label',(isTea()?'Teapot':'Shot glass')+'. Right arrow carries and tilts it over the cup, left arrow tilts back, Escape puts it down.');drag=null;msg='';$('order').textContent=food?`“A pizza and ${r.ask[0].toLowerCase()+r.ask.slice(1)}”`:`“${r.ask}”`;flash='';till();$('result').hidden=true;$('log').textContent=S.hist.length?`Served today: ${S.hist.map(h=>`${R[h.k].n}${h.food?' and pizza':''} ${h.t}`).join(', ')}`:'';scrollTo(0,0)}
 /* each new drink twice, then whichever known drinks have come up least, never the same one twice running */
 function orders(){const k=S.known,f=S.fresh,q=f.length>2?f.slice(0,PER_DAY):[...f,...f];while(q.length<PER_DAY){const c=x=>q.filter(y=>y===x).length,m=Math.min(...k.map(c)),o=k.filter(x=>c(x)===m);q.push(o[Math.floor(Math.random()*o.length)])}
  for(let t=0;t<200;t++){for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}if(q.every((x,i)=>x!==q[i-1]))break}
@@ -330,15 +340,15 @@ const PIE=`<svg viewBox="0 0 104 104" role="img" aria-label="A round pizza with 
 function card(k,did){if(R[k].food)return`<section class="rec">${PIE}<div><h3>${R[k].n}</h3><ol>${R[k].steps.map(x=>`<li>${x}</li>`).join('')}</ol>${did||''}</div></section>`;let y=8;const r=R[k],small=k==='espresso',a=small?28:36,b=small?22:28,H=small?46:116,top=130-H,sum=r.pic.reduce((t,l)=>t+l[1],0);y=128-sum;const id='c-'+k;
  return`<section class="rec"><svg viewBox="0 0 104 140" role="img" aria-label="${r.n}, top to bottom: ${r.pic.map(l=>l[2]).join(', ')}"><defs><clipPath id="${id}"><path d="M${52-a} ${top}H${52+a}L${52+b} 130H${52-b}Z"/></clipPath></defs><ellipse cx="52" cy="131" rx="46" ry="6" fill="var(--track)"/><path d="M${52-a} ${top}H${52+a}L${52+b} 130H${52-b}Z" fill="var(--track)"/><g clip-path="url(#${id})">${r.pic.map(l=>{const h=`<rect y="${y}" width="104" height="${l[1]+1}" fill="${l[0]}"/>`;y+=l[1];return h}).join('')}</g><path d="M${52-a} ${top}H${52+a}L${52+b} 130H${52-b}Z" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>${r.n}</h3><ol>${r.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="did">In the glass, top to bottom: ${r.pic.map(l=>l[2].toLowerCase()).join(', ')}.</p>${did||''}</div></section>`}
 function show(t,sub,pages,go,fn,top='',more=''){$('book').hidden=false;$('shop').hidden=true;$('bt').textContent=t;$('bs').textContent=sub;$('bx').innerHTML=top;$('bp').innerHTML=pages;$('bm').innerHTML=more;$('bgo').textContent=go;$('bgo').onclick=fn;$('breset').hidden=true;save();scrollTo(0,0);$('bt').focus({preventScroll:true})}
-const timecard=()=>`<section class="slip"><h3>Your time card</h3><table class="time"><tr><th>Day</th><th>In</th><th>Out</th><th>Earned</th></tr>${S.card.slice(-4).map(c=>`<tr><td>${c.day}</td><td>${clock(0)}</td><td>${clock(PER_DAY)}</td><td>£${c.earned}</td></tr>`).join('')}${S.screen==='learn'?`<tr><td>${S.day}</td><td>Not yet</td><td></td><td></td></tr>`:''}</table></section>`;
+const timecard=()=>`<section class="slip"><h3>Your time card</h3><table class="time"><tr><th>Day</th><th>In</th><th>Out</th><th>Earned</th></tr>${S.card.slice(-4).map(c=>`<tr><td>${c.day}</td><td>${clock(0)}</td><td>${clock(PER_DAY)}</td><td>${c.earned<0?'−':''}£${Math.abs(c.earned)}</td></tr>`).join('')}${S.screen==='learn'?`<tr><td>${S.day}</td><td>Not yet</td><td></td><td></td></tr>`:''}</table></section>`;
 /* morning: learn, then clock in */
-function learn(){S.screen='learn';S.hist=[];S.queue=[];const f=S.fresh,old=S.known.filter(k=>!f.includes(k));
+function learn(){S.screen='learn';S.spent=0;S.hist=[];S.queue=[];const f=S.fresh,old=S.known.filter(k=>!f.includes(k));
  show(f.length?`Day ${S.day}: learn ${S.day===1?'your first drinks':f.length>1?'your new recipes':'a new recipe'}`:`Day ${S.day}: ready for your shift?`,(f.length?'Take your time. Once you clock in, you’ll make these from memory.':'Nothing new today, so it’s all from memory.')+(S.money?` You have £${S.money}.`:''),f.map(k=>card(k)).join(''),'Clock in',()=>{S.queue=orders();play()},f.length?'':timecard(),(f.length&&S.card.length?`<div style="margin-top:18px">${timecard()}</div>`:'')+(old.length?`<details><summary>Look over the recipes you already know</summary><div class="pages">${old.map(k=>card(k)).join('')}</div></details>`:''));
  const b=$('breset');b.hidden=S.day===1&&!S.money;b.textContent='Start again from day 1';b.onclick=()=>{if(b.textContent.startsWith('Start')){b.textContent='Really? This wipes your progress';return}S=NEW();learn()}}
 function play(){S.screen='play';$('book').hidden=true;$('shop').hidden=false;{const q=S.queue[S.hist.length].split('+');key=q.at(-1);food=q.length>1}save();begin()}
 /* closing: wages and recipe review */
-function review(){S.screen='review';const H=S.hist,sum=f=>H.reduce((a,h)=>a+f(h),0),avg=Math.round(sum(h=>h.t)/H.length),earned=sum(h=>h.price+h.tip);if(S.card.at(-1)?.day!==S.day)S.card.push({day:S.day,earned});S.fresh=[];
- show(`You’ve clocked out of day ${S.day}`,`You averaged ${avg} out of 100. Look over the recipes before tomorrow.`,S.known.map(k=>{const h=(R[k].food?H.filter(x=>x.food).map(x=>x.food):H.filter(x=>x.k===k).map(x=>({t:x.d??x.t,line:x.line}))),w=h.filter(x=>x.t<90).sort((a,b)=>a.t-b.t)[0];return card(k,`<p class="did"><b>Today:</b> ${h.length?h.map(x=>x.t).join(', ')+' out of 100.':'nobody ordered one.'}${w?` “${w.line}”`:''}</p>`)}).join(''),'Go to the shop',store,`<section class="slip"><h3>Today’s pay: £${earned}</h3><table class="time"><tr><td>${H.length} orders sold</td><td>£${sum(h=>h.price)}</td></tr><tr><td>Tips</td><td>£${sum(h=>h.tip)}</td></tr><tr><td><b>In the till now</b></td><td><b>£${S.money}</b></td></tr></table></section>`)}
+function review(){S.screen='review';const H=S.hist,sum=f=>H.reduce((a,h)=>a+f(h),0),avg=Math.round(sum(h=>h.t)/H.length),spent=S.spent||0,earned=sum(h=>h.price+h.tip)-spent;if(S.card.at(-1)?.day!==S.day)S.card.push({day:S.day,earned});S.fresh=[];
+ show(`You’ve clocked out of day ${S.day}`,`You averaged ${avg} out of 100. Look over the recipes before tomorrow.`,S.known.map(k=>{const h=(R[k].food?H.filter(x=>x.food).map(x=>x.food):H.filter(x=>x.k===k).map(x=>({t:x.d??x.t,line:x.line}))),w=h.filter(x=>x.t<90).sort((a,b)=>a.t-b.t)[0];return card(k,`<p class="did"><b>Today:</b> ${h.length?h.map(x=>x.t).join(', ')+' out of 100.':'nobody ordered one.'}${w?` “${w.line}”`:''}</p>`)}).join(''),'Go to the shop',store,`<section class="slip"><h3>Today’s pay: ${earned<0?'−':''}£${Math.abs(earned)}</h3><table class="time"><tr><td>${H.length} orders sold</td><td>£${sum(h=>h.price)}</td></tr><tr><td>Tips</td><td>£${sum(h=>h.tip)}</td></tr><tr><td>Replacement supplies</td><td>${spent?'−':''}£${spent}</td></tr><tr><td><b>In the till now</b></td><td><b>£${S.money}</b></td></tr></table></section>`)}
 /* evening: spend it. TREE is [id, column, row, parent]; the first column is what you start with */
 const TREE=[['latte',0,0],['cappuccino',1,0,'latte'],['macchiato',2,0,'cappuccino'],['thermo',1,1,'latte'],['espresso',0,2],['timer',1,2,'espresso'],['tap',1,3,'espresso'],['americano',2,3,'tap'],['longblack',2,4,'tap'],['cafe',0,5],['oven',1,5,'cafe'],['pizza',2,5,'oven'],['tea',1,6,'cafe'],['boba',2,6,'tea'],['chairs',1,7,'cafe']],ROWS=8;
 const thing=k=>R[k]||KIT[k]||{n:'Your café',about:'Where it all begins.'},got=k=>k==='cafe'||S.known.includes(k)||has(k),open=k=>!thing(k).needs||got(thing(k).needs);
@@ -358,17 +368,19 @@ $('book').addEventListener('click',e=>{const n=e.target.closest('[data-pick]');i
 function next(){S.round++;if(S.hist.length>=PER_DAY)review();else play()}
 $('serve').onclick=()=>{if(shot.on)stopShot();pot.on=false;pot.dx=0;scoop=null;const s=isTea()?judgeBoba():judge(),f=food?judgePizza():null,total=f?Math.round((s.total+f.total)/2):s.total;served={total};view='bar';hold=null;tap=false;flow='';msg='';drag=null;shot.dx=jug.dx=jug.r=0;hiss('');const tip=total>=95?3:total>=80?2:total>=60?1:0,price=R[key].price+(f?R.pizza.price:0);S.hist.push({k:key,t:total,d:s.total,line:s.line,price,tip,...(f?{food:{t:f.total,line:f.line}}:{})});S.money+=price+tip;save();
  const bars=x=>x.rows.map(([n,v,m])=>`<div class="m"><p><span>${n}</span><span>${Math.round(v)} of ${m}</span></p><div class="t"><i style="width:${v/m*100}%"></i></div></div>`).join(''),paid=`<h2>${total} out of 100. £${price} paid, ${tip?`£${tip} tip`:'no tip'}</h2>`;
- $('result').innerHTML=(f?`${paid}<div class="two">${[[R[key].n,s],['Pizza',f]].map(([n,x])=>`<div><h3>${n}: ${x.total}</h3><p class="say">“${x.line}”</p>${bars(x)}</div>`).join('')}</div>`:`<p class="say">“${s.line}”</p>${paid}${bars(s)}`)+`<div class="bar"><button class="main" id="nx">${S.hist.length>=PER_DAY?'Clock out':'Next customer'}</button><button id="again">Try this one again</button></div>`;
- $('result').hidden=false;$('nx').onclick=next;$('again').onclick=()=>{const h=S.hist.pop();S.money-=h.price+h.tip;save();begin()};$('nx').focus({preventScroll:true})};
-$('pull').onclick=()=>{audio();if(isTea()){if(pot.on)pot.on=false;else{pot=newPot();pot.on=true}return}if(shot.on)stopShot();else{shot=newShot();shot.on=true}};
-$('milk').onclick=()=>{jug=newJug()};
+ $('result').innerHTML=(f?`${paid}<div class="two">${[[R[key].n,s],['Pizza',f]].map(([n,x])=>`<div><h3>${n}: ${x.total}</h3><p class="say">“${x.line}”</p>${bars(x)}</div>`).join('')}</div>`:`<p class="say">“${s.line}”</p>${paid}${bars(s)}`)+`<div class="bar"><button class="main" id="nx">${S.hist.length>=PER_DAY?'Clock out':'Next customer'}</button><button id="again">Try this one again${tag(redo(),S.money-price-tip)}</button></div>`;
+ $('result').hidden=false;till();$('nx').onclick=next;$('again').onclick=()=>{const h=S.hist.pop(),c=redo();S.money-=h.price+h.tip;begin();spend(c,'Fresh supplies')};$('nx').focus({preventScroll:true})};
+$('pull').onclick=()=>{audio();if(isTea()){if(pot.on){pot.on=false;pot.at=wait}else if(!(wait-pot.at<.7)){spend(due.pull(),'Fresh tea');pot=newPot();pot.on=true}return}
+ /* a click just after a shot stops is a late 'stop', not an order for another */
+ if(shot.on)stopShot();else if(!(wait-shot.at<.7)){spend(due.pull(),'New shot');shot=newShot();shot.on=true}};
+$('milk').onclick=()=>{spend(due.milk(),'Fresh milk');jug=newJug()};
 /* hot water: hold the button, or press once to start and again to stop */
 {const w=$('water'),on=()=>{audio();if(!served)tap=true},off=()=>{tap=false};
 w.addEventListener('pointerdown',e=>{if($('oclick').checked){tap?off():on()}else on()});
 addEventListener('pointerup',()=>{if(!$('oclick').checked)off()});addEventListener('pointercancel',off);addEventListener('blur',off);
 w.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)$('oclick').checked&&tap?off():on()}});w.addEventListener('keyup',e=>{if(!$('oclick').checked&&(e.key===' '||e.key==='Enter'))off()});
 w.addEventListener('contextmenu',e=>e.preventDefault())}
-$('bin').onclick=()=>{cup=newCup()};
+$('bin').onclick=()=>{spend(due.bin(),'Pearls, ice and syrup');cup=newCup()};
 
 /* hands */
 const put=v=>{if(Math.abs(v.dx)>20){v.dx=0;if('r'in v)v.r=0}};
