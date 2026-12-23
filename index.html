@@ -73,6 +73,16 @@ ol,ul{margin:0;padding-left:22px}li{margin:4px 0}
 details{margin-top:22px}summary{font-weight:600;font-size:17px;text-align:center;cursor:pointer;min-height:44px;padding:10px;margin-bottom:8px}
 button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 [hidden]{display:none!important}
+#title{min-height:100vh;min-height:100svh;background:var(--counter);display:flex;flex-direction:column}#title .wrap{padding-block:18px 28px;text-align:center}
+.off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the picture is 1000 by 640. Phones see the middle 620 of it, and the street carries on sideways on wide screens */
+#front{--fh:min(76vh,103vw,max(100svh - 150px,190px));background:var(--sky);overflow:clip;height:var(--fh);position:relative;flex:none}#front svg{position:absolute;top:0;left:50%;max-width:none;height:var(--fh);width:calc(var(--fh)*1.5625);transform:translateX(-50%)}
+#bulbs circle{animation:glow 2.4s ease-in-out infinite alternate}#bulbs circle:nth-child(2n){animation-delay:-1.2s}#bulbs circle:nth-child(3n){animation-delay:-2s}@keyframes glow{from{opacity:.45}to{opacity:1}}
+#tline{color:#fbeef2;margin:0 0 14px;font-size:18px}#go{font-size:22px;min-height:58px;padding:10px 34px}#tmed,#learnit{min-height:58px}
+#topbar{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;gap:10px;align-items:center;margin-bottom:8px}#menu{justify-self:start;min-height:44px;padding:6px 16px;font-size:16px}@media(max-width:600px){#topbar{grid-template-columns:auto 1fr}}
+#coach{display:flex;align-items:center;gap:14px;max-width:640px;margin:0 auto 16px;padding:10px 18px 10px 10px;border:3px solid #ffd75e}#coach svg{flex:none;width:76px;margin:0}#coach p{margin:0;font-size:18px;line-height:1.3}#coach small{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+#tools .now{outline:4px solid #ffd75e;outline-offset:3px;animation:nudge .8s ease-in-out infinite alternate}@keyframes nudge{to{outline-offset:7px}}
+#hint path{fill:none;stroke-linecap:round;stroke-linejoin:round}#hint .go{stroke-dasharray:4 17;animation:march .7s linear infinite}@keyframes march{to{stroke-dashoffset:-21}}
 #sheethelp{margin:0 0 10px}
 #toast{position:fixed;z-index:9;left:50%;top:10px;width:min(430px,94vw);transform:translate(-50%,-140%);display:flex;align-items:center;gap:12px;padding:8px 18px 8px 10px;border-radius:16px;border:3px solid #ffd75e;background:var(--panel);box-shadow:2px 5px 12px #1a061c80;pointer-events:none;visibility:hidden;transition:transform .35s cubic-bezier(.3,1.5,.6,1),visibility 0s .35s}
 #toast.up{transform:translate(-50%,0);visibility:visible;transition-delay:0s}#toast b{display:block;font-size:20px;line-height:1.15}#toast svg{flex:none;width:68px;margin:0}
@@ -80,7 +90,7 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 #board header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 10px;background:var(--wall);text-align:left}#board h2{font-size:clamp(24px,4vw,34px);margin:0}#board h3{font-size:20px;margin:16px 0 8px}
 #board ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}#board li{margin:0;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;background:var(--panel);line-height:1.25;font-size:15px}#board li.no{background:var(--track)}
 #board li svg{flex:none;width:74px;margin:0}#board li.no svg{filter:grayscale(1);opacity:.45}#board li b{display:block;font-size:17px}#board li small{display:block;font-size:14px;font-weight:600;margin-top:3px}
-@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}#bulbs circle,#tools .now,#hint .go{animation:none}}
 #paper{position:relative;overflow:hidden;background:#fffaf0;color:#2c1430;border-radius:8px;cursor:none;touch-action:none;user-select:none;-webkit-user-select:none}
 #print,#big{position:absolute;left:0;top:0;transform-origin:0 0;box-sizing:border-box;padding:26px;columns:330px;column-gap:34px;font-size:16px;line-height:1.4}
 #print{filter:blur(2.6px)}#print div,#big div{break-inside:avoid;margin:0 0 16px}#print h3,#big h3{margin:0 0 2px;font-size:18px}#print ol,#big ol{margin:0;padding-left:22px}
@@ -89,13 +99,15 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 #lens>i{position:absolute;left:136px;top:130px;width:70px;height:16px;border-radius:8px;background:#8a4516;transform:rotate(45deg);transform-origin:0 50%}
 #lens:not(.on){transform:scale(.5)}#lens:not(.on) #big{display:none}#lens.on>div{background:#fffaf0}
 </style></head><body>
-<main id="book" hidden><div class="wrap"><h2 id="bt" tabindex="-1"></h2><p class="sub" id="bs"></p><div class="bar" id="bmedbar"><button class="quiet" id="bmed"></button></div><div id="bx"></div><div class="pages" id="bp"></div><div id="bm"></div><div class="bar"><button class="main" id="bgo"></button><button class="quiet" id="breset" hidden>Start again from day 1</button></div></div></main>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="3" result="c"/><feDropShadow in="c" dx="2" dy="4" stdDeviation="2.2" flood-color="#2a0a2a" flood-opacity=".42"/></filter>
+<filter id="fur" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.6" result="c"/><feDropShadow in="c" dx="1" dy="1.8" stdDeviation="1.1" flood-color="#2a0a2a" flood-opacity=".42"/></filter></defs></svg>
+<main id="title" hidden><h1 class="off">The Paper Café</h1><div id="front"></div><div class="wrap"><p id="tline"></p><div class="bar"><button class="main" id="go"></button><button id="learnit">How to play</button><button id="tmed"></button></div></div></main>
+<main id="book" hidden><div class="wrap"><h2 id="bt" tabindex="-1"></h2><p class="sub" id="bs"></p><div class="bar" id="bmedbar"><button class="quiet" id="bmenu">Menu</button><button class="quiet" id="bmed"></button></div><div id="bx"></div><div class="pages" id="bp"></div><div id="bm"></div><div class="bar"><button class="main" id="bgo"></button><button class="quiet" id="breset" hidden>Start again from day 1</button></div></div></main>
 <div id="toast" role="status"></div><dialog id="board" aria-labelledby="mh"></dialog>
-<div id="shop">
-<div class="top"><div class="wrap"><header><h1 id="day">The Paper Café</h1><p id="order"></p><p id="who"></p><button id="ask" hidden>I’ve forgotten what that is (no tip)</button></header>
+<div id="shop" hidden>
+<div class="top"><div class="wrap"><header><div id="topbar"><button id="menu">Menu</button><h1 id="day">The Paper Café</h1></div><p id="order"></p><p id="who"></p><button id="ask" hidden>I’ve forgotten what that is (no tip)</button></header>
 <div class="view"><svg id="back" viewBox="0 0 800 440" aria-hidden="true">
-<defs><filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="3" result="c"/><feDropShadow in="c" dx="2" dy="4" stdDeviation="2.2" flood-color="#2a0a2a" flood-opacity=".42"/></filter>
-<filter id="fur" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.6" result="c"/><feDropShadow in="c" dx="1" dy="1.8" stdDeviation="1.1" flood-color="#2a0a2a" flood-opacity=".42"/></filter><clipPath id="pane"><rect x="70" y="0" width="660" height="260" rx="22"/></clipPath></defs>
+<defs><clipPath id="pane"><rect x="70" y="0" width="660" height="260" rx="22"/></clipPath></defs>
 <rect x="70" y="0" width="660" height="260" rx="22" fill="var(--sky)" filter="url(#card)"/>
 <g clip-path="url(#pane)"><path d="M120 92q-4-26 24-26 8-26 38-20 24-10 34 14 28 0 24 32z" fill="var(--cloud)" filter="url(#card)"/><path d="M560 66q-2-20 18-20 10-20 32-12 22-4 24 14 20 2 16 18z" fill="var(--cloud)" filter="url(#card)"/><path d="M40 270V206Q150 150 270 204Q420 140 560 200Q660 160 760 206V270Z" fill="var(--hill)" filter="url(#card)"/><path d="M40 270V236Q190 196 330 238Q520 200 760 240V270Z" fill="var(--hill2)" filter="url(#card)"/></g>
 <path d="M400 0V260M70 120H730" stroke="var(--wall)" stroke-width="12" filter="url(#card)" style="filter:drop-shadow(2px 4px 2px #2a0a2a55)"/>
@@ -124,9 +136,10 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 </g>
 <g id="kitview" style="display:none"></g>
 <g id="scoop" pointer-events="none"></g>
-<g id="timer" pointer-events="none"></g>
+<g id="timer" pointer-events="none"></g><g id="hint" pointer-events="none"></g>
 </svg></div></div><div id="grain"></div></div>
 <div class="low"><div class="wrap">
+<section id="coach" hidden><svg viewBox="-34 -34 68 68" aria-hidden="true"></svg><p role="status"></p></section>
 <div class="bar" id="tools"><button id="swap" hidden></button><button id="station" hidden></button><button id="size" hidden></button><button id="oven" hidden></button><button id="dough" hidden>Fresh dough</button><button id="beans" hidden></button><button id="pull">Pull shot</button><button id="milktype" hidden></button><button id="milk">Fresh milk</button><button id="water" hidden>Hold for hot water</button><button id="bin">Empty cup</button><button id="serve" class="main">Serve</button></div>
 <p id="status" role="status"></p>
 <section id="result" hidden></section>
@@ -225,7 +238,8 @@ let tray=[],spare=null;
 const cups=()=>[S.queue[S.hist.length]?.split('+').at(-1)||key,...(who.more||[])],list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a.at(-1);
 let who={t:'plain'},station='coffee',small=false,pulls=0;
 const mod=m=>!!who.mods?.includes(m),pending=()=>!!who.wants&&!who.no,secret=()=>who.t==='vague'||who.t==='regular'&&!who.first,heat=()=>mod('hot')?[72,86]:jug.kind==='soy'?[48,60]:HEAT,shots=()=>mod('double')?2:1;
-let S=NEW(),tap=false,pot,scoop=null,view='bar',food=false,pz,hold=null,key='espresso',cup,shot,jug,wait=0,served=null,drag=null,last=0,rate=0,flow='',msg='';
+/* lesson holds the real saved game while the tutorial borrows the counter */
+let lesson=null,S=NEW(),tap=false,pot,scoop=null,view='bar',food=false,pz,hold=null,key='espresso',cup,shot,jug,wait=0,served=null,drag=null,last=0,rate=0,flow='',msg='';
 const newCup=()=>({choc:0,cocoa:0,turn:0,stirs:0,kinds:{},decaf:0,liq:[],foam:0,order:[],esp:0,milk:0,water:0,syrup:0,pearls:0,ice:0,merged:0,spill:0,seen:{e:0,m:0,w:0}});
 const newJug=()=>({kind:milkKind,milk:150,foam:0,temp:5,bub:0,dx:0,r:0});
 const newShot=()=>({decaf:beans==='decaf',ml:0,q:0,on:false,dx:0,pulled:0});
@@ -261,9 +275,10 @@ const teaMix=(e,m)=>{const t=m/(e+m||1),C=[[181,96,42],[214,160,108],[247,236,22
 const tilt=v=>cl((Math.abs(v.dx)-TR)/TL);
 const rateOf=(v,max)=>{const t=tilt(v);return t<.12?0:Math.pow((t-.12)/.88,1.4)*max};
 function step(dt){
+ if(!$('title').hidden)return;
  if(S.screen==='play'&&lens&&!(S.look>1)){S.look=(S.look||0)+dt;if(S.look>1)save()}
  if(served||S.screen!=='play')return;
- if(!pending()){const n=left();wait+=dt;if($('otimer').checked&&left()<n)tick(!left())}flow='';rate=0;
+ if(!pending()&&!lesson){const n=left();wait+=dt;if($('otimer').checked&&left()<n)tick(!left())}flow='';rate=0;
  if(shot.on){shot.ml+=dt*8;shot.pulled=shot.ml;if(shot.ml>=(has('timer')?29.5:52))stopShot()}
  if(pz.oven)pz.bake+=dt;
  if(hold?.id==='dough')stretch(dt);
@@ -394,12 +409,13 @@ const BODY={
 const torso=b=>{const n=b.neck[0]+8,t=Math.min(b.y+6,b.neck[1]-2),f=(k,y)=>`${400+k} ${y}`;return`M${f(-n,t)}C${f(-b.s*.75,t+2)} ${f(-b.s,b.y+8)} ${f(-b.s,b.y+48)}C${f(-b.s,b.y+90)} ${f(-b.b,b.h-60)} ${f(-b.b,b.h)}L${f(-b.b*.95,412)}H${400+b.b*.95}L${f(b.b,b.h)}C${f(b.b,b.h-60)} ${f(b.s,b.y+90)} ${f(b.s,b.y+48)}C${f(b.s,b.y+8)} ${f(b.s*.75,t+2)} ${f(n,t)}Q400 ${t+16} ${f(-n,t)}Z`};
 const limb=(b,k)=>{const a=b.s-b.arm*.42,X=v=>400+k*v;return k>0&&b.raise||`M${X(a)} ${b.y+44}Q${X(b.e)} ${(b.y+400)/2+30} ${X(b.x)} 386`};
 /* the guest layer is filtered, so it is only rebuilt when the customer or their mood changes */
-function drawGuest(ch){const k=animal(),h=ch>.65?2:ch>.35?1:0,key=[k,h,who.t,who.id].join();if($('guest')._k===key)return;$('guest')._k=key;
- const wear=who.t==='regular'&&CLOTHES[who.id],a=ANIMALS[k],b=BODY[k],shirt=b.bare||wear?.shirt||a.shirt,sleeve=b.sleeve||shirt,[nw,ny]=b.neck,band=wear?.stripe||b.stripe,skin=a.neck||a.fur,paw=b.pawc||a.fur;
+function drawGuest(ch){const k=animal(),h=ch>.65?2:ch>.35?1:0,key=[k,h,who.t,who.id].join();if($('guest')._k===key)return;$('guest')._k=key;const f=figure(k,h,who.t==='regular'&&CLOTHES[who.id]);$('guest').innerHTML=f.body+badge(BODY[k]);$('paws').innerHTML=f.paws}
+/* an animal from the waist up: k is the kind, h how happy (0 to 2), wear an entry from CLOTHES */
+function figure(k,h,wear){const a=ANIMALS[k],b=BODY[k],shirt=b.bare||wear?.shirt||a.shirt,sleeve=b.sleeve||shirt,[nw,ny]=b.neck,band=wear?.stripe||b.stripe,skin=a.neck||a.fur,paw=b.pawc||a.fur;
  const arms=b.arm?[-1,1].map(q=>{const d=limb(b,q);return line(d,dark(sleeve,.93),b.arm,'card')+(band?(band[2]?[-1,1]:[0]).map(o=>`<g transform="translate(${o*band[2]} 0)">${line(d,band[0],band[1],band[3]?`stroke-dasharray="${band[3]}"`:'')}</g>`).join(''):'')}).join(''):'';
- $('guest').innerHTML=(b.back||'')+cut(torso(b),shirt)+cut(`M${400-nw} 140H${400+nw}V${ny-4}Q400 ${ny+26} ${400-nw} ${ny-4}Z`,skin,'fur')+`<path d="M${400-nw} 166Q400 190 ${400+nw} 166V176Q400 202 ${400-nw} 176Z" fill="#2a0a2a" opacity=".16"/>`+(wear?'':b.front||'')+(wear&&k==='goose'?b.front:'')+(wear?wear.body:'')+arms+(b.hold||'')+`<g transform="translate(400 116) scale(1.6) translate(-160 -86)">${cutout([...a.f(h),...(wear?wear.head:[])])}</g>${badge(b)}`;
- $('paws').innerHTML=b.arm?(b.raise?[-1]:[-1,1]).map(q=>{const x=400+q*b.x,[u,v]=b.paw;return b.hoof?cut(`M${x-u} 408Q${x-u} ${396-v} ${x} ${396-v}Q${x+u} ${396-v} ${x+u} 408Z`,b.hoof)+line(`M${x} 398V407`,'#0006',3):b.web?[-1,0,1].map(o=>cut(EL(x+o*15,398+Math.abs(o)*3,11,8),paw,'fur')).join('')+cut(EL(x,392,16,9),paw,'fur'):cut(EL(x,396,u,v),paw)+(b.toes?line(`M${x-7} ${400}v6M${x+7} 400v6`,'#0004',3):'')+(b.claws?[-1,0,1].map(o=>`<path d="${EL(x+o*u*.5,403,u*.16+1,4)}" fill="${b.claws}"/>`).join(''):'')}).join(''):'';
- if(b.raise)$('guest').insertAdjacentHTML('beforeend',cut(EL(508,276,15,12),paw))}
+ let body=(b.back||'')+cut(torso(b),shirt)+cut(`M${400-nw} 140H${400+nw}V${ny-4}Q400 ${ny+26} ${400-nw} ${ny-4}Z`,skin,'fur')+`<path d="M${400-nw} 166Q400 190 ${400+nw} 166V176Q400 202 ${400-nw} 176Z" fill="#2a0a2a" opacity=".16"/>`+(wear?'':b.front||'')+(wear&&k==='goose'?b.front:'')+(wear?wear.body:'')+arms+(b.hold||'')+`<g transform="translate(400 116) scale(1.6) translate(-160 -86)">${cutout([...a.f(h),...(wear?wear.head:[])])}</g>`;
+ const paws=b.arm?(b.raise?[-1]:[-1,1]).map(q=>{const x=400+q*b.x,[u,v]=b.paw;return b.hoof?cut(`M${x-u} 408Q${x-u} ${396-v} ${x} ${396-v}Q${x+u} ${396-v} ${x+u} 408Z`,b.hoof)+line(`M${x} 398V407`,'#0006',3):b.web?[-1,0,1].map(o=>cut(EL(x+o*15,398+Math.abs(o)*3,11,8),paw,'fur')).join('')+cut(EL(x,392,16,9),paw,'fur'):cut(EL(x,396,u,v),paw)+(b.toes?line(`M${x-7} ${400}v6M${x+7} 400v6`,'#0004',3):'')+(b.claws?[-1,0,1].map(o=>`<path d="${EL(x+o*u*.5,403,u*.16+1,4)}" fill="${b.claws}"/>`).join(''):'')}).join(''):'';
+ if(b.raise)body+=cut(EL(508,276,15,12),paw);return{body,paws}}
 /* a cheap paper shadow for anything that moves: the outline again, offset and dark */
 const under=(p,d,x=3,y=6)=>`<g transform="translate(${p.x+x} ${p.y+y}) rotate(${p.a||0})"><path d="${d}" fill="#2a0a2a" opacity=".24"/></g>`;
 function drawBar(){
@@ -455,7 +471,7 @@ function draw(){
  const html=M.map(([n,v,mx,b,t])=>`<div class="m"><p><span>${n}</span><span>${t}</span></p><div class="t"><i style="width:${cl(v/mx)*100}%"></i>${b?`<b style="left:${b[0]/mx*100}%;width:${(b[1]-b[0])/mx*100}%"></b>`:''}</div></div>`).join('');
  if($('meters')._h!==html)$('meters').innerHTML=$('meters')._h=html;
 }
-function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;step(dt);if(S.screen==='play')draw();requestAnimationFrame(frame)}
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;step(dt);if(S.screen==='play'&&!$('shop').hidden)draw();if(lesson)coach();requestAnimationFrame(frame)}
 
 /* flow of the game */
 /* ---- kitchen ---- */
@@ -539,18 +555,18 @@ $('dough').onclick=()=>{spend(due.dough(),'Fresh dough');pz=newPizza();hold=null
 $('oven').onclick=()=>{hold=null;pz.note='';if(pz.oven){pz.oven=false;pz.done=true}else pz.oven=true};
 
 /* progress is kept in this browser */
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{if(lesson)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const ok=d=>d&&d.v===1&&d.day>0&&Number.isFinite(d.money)&&['known','fresh','owned','card','queue','hist'].every(k=>Array.isArray(d[k]))&&[...d.known,...d.fresh,...d.queue.flatMap(k=>k.split('+'))].every(k=>R[k]);
 /* supplies: the first of everything is included with each order, replacements cost money. The till never goes below zero */
 const COST={shot:1,tea:1,milk:1,jars:1,dough:2};
 let flash='',flashEnd=0;
-const tag=(c,m=S.money)=>!c?'':m>0?`, £${Math.min(c,m)}`:', on the house';
-function spend(c,what){if(!c)return;S.waste=true;const v=Math.min(c,S.money);S.money-=v;S.spent=(S.spent||0)+v;flash=v?`${what}: £${v} from the till`:`${what}: on the house, as the till is empty`;flashEnd=wait+2.5;till();save()}
+const tag=(c,m=S.money)=>!c||lesson?'':m>0?`, £${Math.min(c,m)}`:', on the house';
+function spend(c,what){if(!c||lesson)return;S.waste=true;const v=Math.min(c,S.money);S.money-=v;S.spent=(S.spent||0)+v;flash=v?`${what}: £${v} from the till`:`${what}: on the house, as the till is empty`;flashEnd=wait+2.5;till();save()}
 const due={pull:()=>isTea()?(!pot.on&&pot.steep?COST.tea:0):!shot.on&&pulls>=shots()?COST.shot:0,milk:()=>jug.milk<150||jug.temp>5?COST.milk:0,bin:()=>cup.syrup+cup.pearls+cup.ice+cup.choc>0?COST.jars:0,dough:()=>pz.r>48||pz.tears||pz.log.length||pz.bake?COST.dough:0};
 /* every 3 recipes you buy add £1 to every order */
 const bought=()=>S.known.filter(k=>R[k].cost).length,bonus=()=>Math.floor(bought()/3);
 const redo=()=>cups().reduce((t,k)=>t+(k==='boba'?COST.tea+COST.milk+COST.jars:COST.shot*shots()+(R[k].milk?COST.milk:0)+(k==='mocha'||k==='iced'?COST.jars:0)),0)+(food?COST.dough:0);
-const till=()=>{$('day').textContent=`Day ${S.day}, ${clock(S.hist.length)}. Customer ${Math.min(PER_DAY,S.hist.length+1)} of ${PER_DAY}. £${S.money} in the till`};
+const till=()=>{if(lesson){$('day').textContent='Practice. Nothing here counts';return}$('day').textContent=`Day ${S.day}, ${clock(S.hist.length)}. Customer ${Math.min(PER_DAY,S.hist.length+1)} of ${PER_DAY}. £${S.money} in the till`};
 const clock=n=>{const m=480+n*48;return`${(Math.floor(m/60)+11)%12+1}:${String(m%60).padStart(2,'0')}`};
 const phrase=k=>R[k].ask.replace(', please.','');
 const customAsk=()=>{const m=who.mods,p=m.includes('decaf')?phrase(key).replace(/^An? /,'A decaf '):phrase(key),w=m.filter(x=>x!=='hot'&&x!=='decaf').sort((a,b)=>ALT.includes(b)-ALT.includes(a)).map((x,i)=>i?MODS[x].say.replace('with ',''):MODS[x].say).join(' and ');
@@ -640,7 +656,7 @@ $('serve').onclick=()=>{if(shot.on)stopShot();pot.on=false;pot.dx=0;scoop=null;c
  const f=food?hard(judgePizza()):null,total=f?Math.round((s.total+f.total)/2):Math.round(tray.reduce((t,c)=>t+c.s.total,0)/tray.length);served={total};view='bar';hold=null;tap=false;flow='';msg='';drag=null;shot.dx=jug.dx=jug.r=0;hiss('');const earnedTip=(total>=95?3:total>=80?2:total>=60?1:0)*tray.length*(who.t==='critic'||who.back?2:1)+((who.t==='commuter'||REGS[who.id]?.fast)&&total>=60&&cheer()===1?1:0)+(who.id==='priya'&&f?.total>=90?1:0)+(REGS[who.id]?.sweet&&total>=60&&cup.syrup+cup.choc>=20?1:0),tip=who.asked||who.no?0:earnedTip,extra=bonus(),price=tray.reduce((t,c)=>t+R[c.k].price,0)+(f?R.pizza.price:0)+(who.mods?.length||0)+extra;S.hist.push({extra,k:key,t:total,d:s.total,line:s.line,price,tip,...(f?{food:{t:f.total,line:f.line}}:{}),...(who.more?{cups:tray.map(c=>({k:c.k,t:c.s.total,line:c.s.line}))}:{})});S.money+=price+tip;served.cheer=cheer();honours(total,f);save();
  const bars=x=>x.rows.map(([n,v,m])=>`<div class="m"><p><span>${n}</span><span>${Math.round(v)} of ${m}</span></p><div class="t"><i style="width:${v/m*100}%"></i></div></div>`).join(''),paid=`${secret()&&!who.asked?`<p style="margin:0 0 6px">They wanted: ${f?'a pizza and ':''}${phrase(key).toLowerCase()}.</p>`:''}<h2>${total} out of 100. £${price} paid, ${tip?`£${tip} tip`:'no tip'}</h2>${extra?`<p style="margin:0">The price includes your £${extra} menu bonus.</p>`:''}${who.t==='regular'?`<p class="say" style="margin:8px 0">${REGS[who.id].n}: “${REGS[who.id].bye[total>=80?0:total>=50?1:2]}”</p>`:''}`;
  $('result').innerHTML=(f||who.more?`${paid}<div class="two">${(f?[[R[key].n,s],['Pizza',f]]:tray.map(c=>[R[c.k].n,c.s])).map(([n,x])=>`<div><h3>${n}: ${x.total}</h3><p class="say">“${x.line}”</p>${bars(x)}</div>`).join('')}</div>`:`<p class="say">“${s.line}”</p>${paid}${bars(s)}`)+`<div class="bar"><button class="main" id="nx">${S.hist.length>=PER_DAY?'Clock out':'Next customer'}</button><button id="again">Try this one again${tag(redo(),S.money-price-tip)}</button></div>`;
- $('result').hidden=false;till();$('nx').onclick=next;$('again').onclick=()=>{const h=S.hist.pop(),c=redo();who.redo=true;S.money-=h.price+h.tip;begin();spend(c,'Fresh supplies')};$('nx').focus({preventScroll:true})};
+ $('result').hidden=false;till();$('nx').onclick=next;$('again').onclick=()=>{const h=S.hist.pop(),c=redo();who.redo=true;S.money-=h.price+h.tip;begin();spend(c,'Fresh supplies')};if(lesson)graduate(total);$('nx').focus({preventScroll:true})};
 $('pull').onclick=()=>{audio();if(isTea()){if(pot.on){pot.on=false;pot.at=wait}else if(!(wait-pot.at<.7)){spend(due.pull(),'Fresh tea');pot=newPot();pot.on=true}return}
  /* a click just after a shot stops is a late 'stop', not an order for another */
  if(shot.on)stopShot();else if(!(wait-shot.at<.7)){spend(due.pull(),'New shot');shot=newShot();shot.on=true;pulls++}};
@@ -713,7 +729,7 @@ const FULL=95,MEDALS=[
  ['milk','secret','Just Milk','Serve a cup of nothing but milk',()=>mug(0,0,1.25,'#fffaf0')]];
 const rosette=m=>{const[,a,b]=GROUPS[m[1]];return`<svg viewBox="-40 -38 80 88" aria-hidden="true"><path d="M-17 14L-25 48-14 41-6 48 0 20 6 48 14 41 25 48 17 14Z" fill="#2a0a2a" opacity=".25" transform="translate(2 2.500)"/><path d="M-17 14L-25 48-14 41-6 48 0 20 6 48 14 41 25 48 17 14Z" fill="${b}"/><path d="${EL(2,3,34)}" fill="#2a0a2a" opacity=".2"/><path d="${EL(0,0,29)+Array.from({length:14},(_,i)=>EL(28*Math.cos(i*Math.PI/7),28*Math.sin(i*Math.PI/7),7)).join('')}" fill="${a}"/><circle r="26" fill="${b}"/><circle r="23.500" fill="#fff6e4"/>${m[4]()}</svg>`};
 let waiting=[],showing=false;
-function award(id){S.medals=S.medals||{};if(S.medals[id])return;S.medals[id]=S.day;save();waiting.push(MEDALS.find(m=>m[0]===id));if(!showing)toast()}
+function award(id){if(lesson)return;S.medals=S.medals||{};if(S.medals[id])return;S.medals[id]=S.day;save();waiting.push(MEDALS.find(m=>m[0]===id));if(!showing)toast()}
 function toast(){const m=waiting.shift();showing=!!m;if(!m)return;$('toast').innerHTML=`${rosette(m)}<div><b>Medal: ${m[2]}</b>${m[3]}</div>`;$('toast').className='up';
  if(ac&&$('osound').checked)[660,880,1320].forEach((f,i)=>{const t=ac.currentTime+i*.11,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.55)});
  setTimeout(()=>{$('toast').className='';setTimeout(toast,450)},4200)}
@@ -732,13 +748,68 @@ function board(){const won=MEDALS.filter(m=>S.medals?.[m[0]]).length;
  $('board').innerHTML=`<header><h2 id="mh">Medals: ${won} of ${MEDALS.length}</h2><button id="mx">Close</button></header>${Object.entries(GROUPS).map(([g,[n]])=>`<h3>${n}</h3><ul>${MEDALS.filter(m=>m[1]===g).map(m=>{const d=S.medals?.[m[0]],hide=g==='secret'&&!d,q=!d&&m[5]?.();return`<li class="${d?'':'no'}">${rosette(hide?[0,g,0,0,()=>word('?',34,12)]:m)}<div><b>${hide?'???':m[2]}</b>${hide?'You’ll know it when you do it':m[3]}${d?`<small>Won on day ${d}</small>`:q?`<small>${q[2]||''}${Math.min(q[0],q[1])} of ${q[2]||''}${q[1]}</small>`:''}</div></li>`}).join('')}</ul>`).join('')}`;
  $('mx').onclick=()=>$('board').close();$('board').showModal();$('board').scrollTop=0}
 $('bmed').onclick=board;$('board').onclick=e=>{if(e.target===$('board'))$('board').close()};
+/* title screen: the café from the street, with a queue leaning on the fence */
+const QUEUE=[['koala','priya',-62],['goose','gus',122],['dog','max',313],['hippo','dottie',500],['moose','martin',690],['cat','',880],['penguin','',1066],['fox','',-250],['panda','',1254]];
+function front(){const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),q=QUEUE.map(([k,id,x])=>({...figure(k,2,CLOTHES[id]),at:`<g transform="translate(${x-200} 300) scale(.5)">`}));
+ const bloom=(x,y,c)=>`<g transform="translate(${x} ${y})">${rep(5,i=>`<circle cx="${(7*Math.cos(i*1.2566)).toFixed(1)}" cy="${(7*Math.sin(i*1.2566)).toFixed(1)}" r="5.500" fill="${c}"/>`)}<circle r="4.500" fill="#ffd75e"/></g>`;
+ return`<svg viewBox="0 0 1000 640" aria-hidden="true">
+ ${cut(EL(905,92,44),'#ffd75e')}${cut('M40 128q-6-36 34-36 12-38 56-28 36-14 50 20 42 0 34 44z','var(--cloud)')}${cut('M-420 118q-4-30 28-30 14-30 50-18 32-8 38 20 32 2 26 28zM1130 150q-4-30 28-30 14-30 50-18 32-8 38 20 32 2 26 28z','var(--cloud)')}
+ ${cut('M-1400 600V400Q-1000 250-640 380Q-300 260 0 360Q200 260 500 340Q800 260 1040 350Q1330 250 1640 380Q2000 260 2400 390V600Z','var(--hill)')}${cut('M-1400 600V470Q-900 350-500 440Q-100 370 200 440Q700 370 1100 430Q1600 350 2400 460V600Z','var(--hill2)')}
+ ${cut('M160 150H840V600H160Z','var(--wall)')}${cut('M136 128H864V160H136Z','#8a4516')}
+ ${cut('M214 262H560V520H214Z','#fffaf0')}<path d="M228 276H546V520H228Z" fill="#ffe3a3"/><path d="M228 276H546V300H228Z" fill="#2a0a2a" opacity=".12"/>${cut('M620 262H790V600H620Z','#fffaf0')}<path d="M634 276H776V600H634Z" fill="#1f8a9c"/><path d="M652 294H758V470H652Z" fill="#ffe3a3"/>
+ ${cut('M228 372H546V380H228Z','#8a4516')}${[262,318,456,512].map((x,i)=>mug(x,356,1.05,[MX,E,'#b5602a',MX][i])).join('')}
+ ${cut('M150 212H850L880 268H120Z','#fffaf0')}${rep(11,i=>{const a=150+i*63.64,b=120+i*69.09;return i%2?'':`<path d="M${a.toFixed(1)} 212h63.6L${(b+69.1).toFixed(1)} 268h-69.1Z" fill="#e4572e"/>`})}${rep(11,i=>cut(`M${(120+i*69.09).toFixed(1)} 266h69.1v10a34.500 24 0 0 1-69.1 0Z`,i%2?'#fffaf0':'#e4572e','fur'))}
+ ${cut('M184 52H816V196H184Z','#3b1d40')}${cut('M200 68H800V180H200Z','#fffaf0','fur')}<text x="500" y="149" text-anchor="middle" font-size="76" font-weight="700" fill="#2c1430" textLength="540" lengthAdjust="spacingAndGlyphs">The Paper Café</text>
+ ${q.map(f=>f.at+f.body+'</g>').join('')}
+ <rect x="-1400" y="590" width="3800" height="60" fill="var(--edge)"/>
+ ${rep(38,i=>cut(`M${-1360+i*98} 520h86v78h-86Z`,i%2?'#a86a3a':'#b87843','fur'))}${cut('M-1400 498H2400V516H-1400Z','#8a4516','fur')}
+ ${q.map(f=>f.at+f.paws+'</g>').join('')}
+ ${rep(38,i=>{const x=-1317+i*98;return cut(`M${x-40} 612Q${x-46} 572 ${x-26} 580 ${x-14} 552 ${x} 574 ${x+14} 552 ${x+26} 580 ${x+46} 572 ${x+40} 612Z`,i%2?'#3f9a54':'#4fae62','fur')+bloom(x-20,584,['#f27bb0','#fffaf0','#e4572e'][i%3])+bloom(x+19,578,['#fffaf0','#e4572e','#f27bb0'][i%3])})}
+ <rect x="-1400" y="608" width="3800" height="40" fill="var(--counter)"/><rect x="-1400" y="608" width="3800" height="5" fill="var(--edge)"/></svg>
+ <svg id="bulbs" viewBox="0 0 1000 640" aria-hidden="true" fill="#ffd75e">${rep(17,i=>`<circle cx="${192+i*38.5}" cy="60" r="4.500"/><circle cx="${192+i*38.5}" cy="188" r="4.500"/>`)}<circle cx="192" cy="103" r="4.500"/><circle cx="192" cy="146" r="4.500"/><circle cx="808" cy="103" r="4.500"/><circle cx="808" cy="146" r="4.500"/></svg>`}
+function title(go){const fresh=S.day===1&&S.screen==='learn'&&!S.money,n=MEDALS.filter(m=>S.medals?.[m[0]]).length;$('front').innerHTML=front();$('tline').textContent=fresh?'Remember the recipe, pour in the right order, and take your time.':`Day ${S.day}. £${S.money} in the till`;
+ $('go').textContent=fresh?'Start':'Carry on';$('tmed').hidden=!n;$('tmed').textContent=`Medals: ${n} of ${MEDALS.length}`;$('tmed').onclick=board;$('title').hidden=false;$('go').focus({preventScroll:true});
+ $('go').onclick=()=>{audio();leave();go()};$('learnit').classList.toggle('main',fresh&&!n&&!taught);$('learnit').onclick=()=>{audio();leave();tutor()}}
+const leave=()=>{$('title').hidden=true;$('front').innerHTML=''};
+/* back to the title. A half-made order waits, with its timer stopped, until you carry on */
+function menu(){if(lesson)return endLesson();const at=$('shop').hidden?'book':'shop';drop();hold=scoop=null;tap=false;gain?.gain.setTargetAtTime(0,ac.currentTime,.05);save();$(at).hidden=true;title(()=>{$(at).hidden=false;scrollTo(0,0)});scrollTo(0,0)}
+$('menu').onclick=$('bmenu').onclick=menu;
+/* pick up wherever the saved game left off */
+let running=false,taught=false;const run=()=>{if(!running){running=true;requestAnimationFrame(frame)}};
+const boot=()=>{if(S.screen==='play'&&S.queue.length===PER_DAY){if(S.hist.length>=PER_DAY)review();else play()}else if(S.screen==='review'&&S.hist.length)review();else if(S.screen==='store')store();else learn();run()};
+/* tutorial: one practice latte with Martin coaching. advice() works out what to say from the state of the counter, so it copes with mistakes and any order of doing things */
+function tutor(){lesson=S;S={...NEW(),deco:lesson.deco,queue:Array(PER_DAY).fill('latte'),cast:Array(PER_DAY).fill({t:'plain'})};dress();$('coach').hidden=false;$('coach').querySelector('svg').innerHTML=`<circle r="33" fill="#dff1fb"/>${face('moose','martin',4)}`;play();run();$('pull').focus({preventScroll:true})}
+function endLesson(){S=lesson;lesson=null;dress();$('coach').hidden=true;$('shop').hidden=true;$('hint').innerHTML=$('hint')._k='';nudge('');drop();gain?.gain.setTargetAtTime(0,ac.currentTime,.05);title(boot);scrollTo(0,0)}
+const ARROW={shot:'M176 296Q210 190 322 168M300 154L324 168 306 190',steam:'M600 392V292M582 312L600 290 618 312',down:'M600 292V392M582 372L600 394 618 372',jug:'M640 300Q600 190 486 164M508 150L484 164 502 186'};
+const nudge=id=>{for(const b of $('tools').children)b.classList.toggle('now',b.id===id)};
+function advice(){const c=cup,d=depth(),dip=Math.abs(jug.dx)<20&&d>=-14;
+ if(c.milk+c.foam>3&&c.esp<20)return[1,'The milk’s gone in first. In a latte, the coffee does. Press Empty cup and we’ll start again.','bin'];
+ if(c.esp<20){
+  if(shot.on)return shot.ml<SWEET[0]?[1,'Watch the little glass fill. Stop when the coffee’s between the two yellow lines…','']:[1,'Now! Press Stop shot.','pull'];
+  if(shot.pulled&&shot.q<.8&&shot.ml>1)return[1,shot.pulled<SWEET[0]?'A bit early, so it’ll taste sour. Press New shot and have another go.':'A bit late, so it’ll taste bitter. Press New shot and have another go.','pull'];
+  if(shot.ml>1)return[2,'Lovely. Drag the little glass over the big cup. Keep going right to tip it, and hold it there while it pours.','shot'];
+  return shot.pulled?[2,'We need a bit more coffee in there. Press New shot.','pull']:[1,'Hello, I’m Martin. Let’s make a latte. Take all the time you need. First, press Pull shot.','pull']}
+ if(c.milk<105){
+  if(jug.temp>72)return[3,'That milk’s scalded. It happens to all of us. Press Fresh milk.','milk'];
+  if(jug.foam>30&&c.milk<3)return[3,'That’s more of a bubble bath. Press Fresh milk and try a little less foam.','milk'];
+  if(jug.milk<40&&c.milk<60)return[4,'The jug’s nearly empty. Press Fresh milk and we’ll warm some more.','milk'];
+  if(jug.temp>=HEAT[0])return dip?[3,'That’s hot enough. Take the jug down off the wand.','down']:[4,'Now drag the jug left, over the cup, and keep going to tip it. Pour in all the milk.','jug'];
+  if(!dip)return[3,'Now the milk. Drag the jug up, so the steam wand goes into it.','steam'];
+  if(jug.foam<11)return d<0?[3,'Up a bit more: the wand needs to be just under the surface.','steam']:d<18?[3,'Perfect. Hold it there while it froths. A latte only needs a little foam.','']:[3,'A bit too deep to make foam. Bring the jug down slightly.','down'];
+  return d<18?[3,'That’s enough foam. Push the jug higher, so the wand goes deep and just heats the milk.','steam']:[3,'Good. Keep it there until the milk’s hot. I’ll tell you when.','']}
+ if(c.foam<8&&jug.foam>1&&c.milk+c.foam+c.esp<205)return[4,'Keep pouring. The foam comes out last.','jug'];
+ return[5,'Look at that! Press Serve.','serve']}
+function coach(){const a=served?null:advice(),k=a?a.join():'';if($('hint')._k===k)return;$('hint')._k=k;$('coach').hidden=!a;nudge(a?.[2]);$('hint').innerHTML=a&&ARROW[a[2]]?`<path d="${ARROW[a[2]]}" stroke="#2c1430" stroke-width="17"/><path d="${ARROW[a[2]]}" stroke="#ffd75e" stroke-width="9"/>`:'';
+ if(a)$('coach').querySelector('p').innerHTML=`<small>Step ${a[0]} of 5</small>${a[1]}`}
+function graduate(total){taught=true;$('result').insertAdjacentHTML('afterbegin',`<h2>${total>=80?'You’re a natural!':'You’ve made your first latte!'}</h2><p>In the real café, a few more things matter:</p><ul style="margin-bottom:16px"><li><b>Learn each recipe</b> before you clock in. After that it’s only in tiny print, so you’ll need the magnifying glass at the bottom of the page.</li><li><b>Watch the clock.</b> Nobody ever leaves, but quick orders score more, and better scores mean bigger tips.</li><li><b>Mistakes are fine.</b> You can always start a drink again. Fresh supplies cost a pound or two.</li><li><b>Spend your money</b> in the shop each evening on recipes, machines and decorations.</li></ul>`);
+ $('nx').textContent='Back to the menu';$('nx').onclick=endLesson;$('again').textContent='Practise again';$('again').onclick=()=>{S.hist=[];S.money=0;play()}}
 /* paper shadows for the jars and bowls, and a grain texture over the whole scene */
 const paper=()=>{for(const h of document.querySelectorAll('#coffeebar .hit,#teabar .hit,#kitview [id^=bowl] .hit')){if(h.getAttribute('fill')==='transparent')continue;const c=h.cloneNode();c.removeAttribute('class');c.setAttribute('fill','#2a0a2a');c.setAttribute('stroke','#2a0a2a');c.setAttribute('opacity','.24');c.setAttribute('transform','translate(3 5)');h.parentNode.prepend(c)}
  const c=document.createElement('canvas'),n=c.width=c.height=180,g=c.getContext('2d'),d=g.createImageData(n,n);for(let i=0;i<d.data.length;i+=4){const v=Math.random();d.data[i]=d.data[i+1]=d.data[i+2]=v>.5?255:60;d.data[i+3]=Math.abs(v-.5)*46}g.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`};
-const start=d=>{buildKit();paper();pot=newPot();pz=newPizza();cup=newCup();shot=newShot();jug=newJug();if(!ok(d))try{d=JSON.parse(localStorage.getItem(KEY))}catch{d=null}
+const start=d=>{const live=ok(d);buildKit();paper();pot=newPot();pz=newPizza();cup=newCup();shot=newShot();jug=newJug();if(!ok(d))try{d=JSON.parse(localStorage.getItem(KEY))}catch{d=null}
  if(ok(d))S=d;dress();
- if(S.screen==='play'&&S.queue.length===PER_DAY){if(S.hist.length>=PER_DAY)review();else play()}else if(S.screen==='review'&&S.hist.length)review();else if(S.screen==='store')store();else learn();requestAnimationFrame(frame)};
-window.claude?.hot?.snapshot(()=>S);
+ live?boot():title(boot)};
+window.claude?.hot?.snapshot(()=>lesson||S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script></body></html>
