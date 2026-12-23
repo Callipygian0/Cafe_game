@@ -2,9 +2,14 @@
 
 A cosy café game: customers ask for drinks, and you make each one by hand. The order you pour things in matters.
 
-This first prototype has four drinks (espresso, latte, cappuccino, latte macchiato) and three processes (pull a shot, froth milk, pour).
+Each day goes like this:
 
-Each day has three parts: learn the new recipes, serve five customers from memory, then review every recipe you know.
+1. **Learn** any new recipes.
+2. **Clock in** and serve five customers from memory.
+3. **Clock out**, collect your pay and tips, and review the recipes.
+4. **Shop** for new recipes and machines.
+
+Progress is saved in the browser you play in.
 
 ## Play
 
@@ -12,4 +17,4 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 ## How it fits together
 
-Everything is in `index.html`. Recipes are the `R` object near the top of the script; scoring is in `judge()`. `LESSONS` sets which drinks are taught on which day.
+Everything is in `index.html`. Near the top of the script, `R` holds the recipes and `KIT` the machines, both with their prices. Scoring is in `judge()`. The saved state is `S`.
