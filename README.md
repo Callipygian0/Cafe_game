@@ -19,4 +19,4 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 ## How it fits together
 
-Everything is in `index.html`. Near the top of the script, `R` holds the recipes and `KIT` the machines, both with their prices. `TREE` sets where each one sits in the shop. Scoring is in `judge()` for drinks and `judgePizza()` for pizza. The saved state is `S`.
+Everything is in `index.html`. Near the top of the script, `R` holds the recipes and `KIT` the machines, both with their prices. `TREE` sets where each one sits in the shop. Scoring is in `judge()` for coffee, `judgeBoba()` for boba tea and `judgePizza()` for pizza. The saved state is `S`.
