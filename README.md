@@ -1,4 +1,4 @@
-# Cafe_game
+# The Paper Café
 
 A cosy café game: customers ask for drinks, and you make each one by hand. The order you pour things in matters.
 
