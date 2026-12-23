@@ -78,7 +78,7 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 /* the picture is 1000 by 640. Phones see the middle 620 of it, and the street carries on sideways on wide screens */
 #front{--fh:min(76vh,103vw,max(100svh - 150px,190px));background:var(--sky);overflow:clip;height:var(--fh);position:relative;flex:none}#front svg{position:absolute;top:0;left:50%;max-width:none;height:var(--fh);width:calc(var(--fh)*1.5625);transform:translateX(-50%)}
 #bulbs circle{animation:glow 2.4s ease-in-out infinite alternate}#bulbs circle:nth-child(2n){animation-delay:-1.2s}#bulbs circle:nth-child(3n){animation-delay:-2s}@keyframes glow{from{opacity:.45}to{opacity:1}}
-#tline{color:#fbeef2;margin:0 0 14px;font-size:18px}#go{font-size:22px;min-height:58px;padding:10px 34px}#tmed,#learnit{min-height:58px}
+#tline{color:#fbeef2;margin:0 0 14px;font-size:18px}#go{font-size:22px;min-height:58px;padding:10px 34px}#tmed,#learnit,#tsave{min-height:58px}
 #topbar{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;gap:10px;align-items:center;margin-bottom:8px}#menu{justify-self:start;min-height:44px;padding:6px 16px;font-size:16px}@media(max-width:600px){#topbar{grid-template-columns:auto 1fr}}
 #coach{display:flex;align-items:center;gap:14px;max-width:640px;margin:0 auto 16px;padding:10px 18px 10px 10px;border:3px solid #ffd75e}#coach svg{flex:none;width:76px;margin:0}#coach p{margin:0;font-size:18px;line-height:1.3}#coach small{display:block;font-size:14px;font-weight:600;color:var(--soft)}
 #tools .now{outline:4px solid #ffd75e;outline-offset:3px;animation:nudge .8s ease-in-out infinite alternate}@keyframes nudge{to{outline-offset:7px}}
@@ -88,7 +88,7 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 #toast.up{transform:translate(-50%,0);visibility:visible;transition-delay:0s}#toast b{display:block;font-size:20px;line-height:1.15}#toast svg{flex:none;width:68px;margin:0}
 #board{width:min(900px,94vw);max-height:90vh;overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px;padding:0 18px 22px;background:var(--wall);color:var(--ink)}#board::backdrop{background:#1a061cb0}
 #board header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 10px;background:var(--wall);text-align:left}#board h2{font-size:clamp(24px,4vw,34px);margin:0}#board h3{font-size:20px;margin:16px 0 8px}
-#board ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}#board li{margin:0;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;background:var(--panel);line-height:1.25;font-size:15px}#board li.no{background:var(--track)}
+#board ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}#board li{margin:0;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;background:var(--panel);line-height:1.25;font-size:15px}#board li.no{background:var(--track)}#board ul.games{grid-template-columns:1fr}.games li{flex-wrap:wrap;padding:12px 16px 12px 10px!important}.games li.at{box-shadow:0 0 0 4px #ffd75e}.games li>div{flex:1 1 190px}.games input{width:100%;max-width:240px;height:44px;padding:4px 10px;font:700 18px Grandstander,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:2px solid var(--soft);border-radius:10px}.games label{display:block;min-height:0;font-size:14px;font-weight:600;cursor:auto}.games p{margin:6px 0 0}.games label input{display:block;margin-top:2px}#board .games p b{display:inline;font-size:inherit}#board ul.games{padding-top:5px}.games .bar{justify-content:flex-start;flex:0 1 auto}
 #board li svg{flex:none;width:74px;margin:0}#board li.no svg{filter:grayscale(1);opacity:.45}#board li b{display:block;font-size:17px}#board li small{display:block;font-size:14px;font-weight:600;margin-top:3px}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}#bulbs circle,#tools .now,#hint .go{animation:none}}
 #paper{position:relative;overflow:hidden;background:#fffaf0;color:#2c1430;border-radius:8px;cursor:none;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -101,7 +101,7 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 </style></head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="3" result="c"/><feDropShadow in="c" dx="2" dy="4" stdDeviation="2.2" flood-color="#2a0a2a" flood-opacity=".42"/></filter>
 <filter id="fur" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.6" result="c"/><feDropShadow in="c" dx="1" dy="1.8" stdDeviation="1.1" flood-color="#2a0a2a" flood-opacity=".42"/></filter></defs></svg>
-<main id="title" hidden><h1 class="off">The Paper Café</h1><div id="front"></div><div class="wrap"><p id="tline"></p><div class="bar"><button class="main" id="go"></button><button id="learnit">How to play</button><button id="tmed"></button></div></div></main>
+<main id="title" hidden><h1 class="off">The Paper Café</h1><div id="front"></div><div class="wrap"><p id="tline"></p><div class="bar"><button class="main" id="go"></button><button id="learnit">How to play</button><button id="tsave">Saved games</button><button id="tmed"></button></div></div></main>
 <main id="book" hidden><div class="wrap"><h2 id="bt" tabindex="-1"></h2><p class="sub" id="bs"></p><div class="bar" id="bmedbar"><button class="quiet" id="bmenu">Menu</button><button class="quiet" id="bmed"></button></div><div id="bx"></div><div class="pages" id="bp"></div><div id="bm"></div><div class="bar"><button class="main" id="bgo"></button><button class="quiet" id="breset" hidden>Start again from day 1</button></div></div></main>
 <div id="toast" role="status"></div><dialog id="board" aria-labelledby="mh"></dialog>
 <div id="shop" hidden>
@@ -206,7 +206,10 @@ function dress(){for(const v of['--wall','--counter','--edge'])document.document
  $('d-win').innerHTML=(worn('lights')?.d||'')+(worn('sign')?.d||'');$('d-seat').innerHTML=worn('seat')?.d||'';$('d-shelf').innerHTML=worn('shelf')?.d||'';
  /* the big coffee machine: copper top and a second spout */
  $('d-twin').innerHTML=S.owned.includes('twin')?`<rect x="22" y="112" width="196" height="62" rx="16" fill="#cf7a4a" ${CARD}/><rect x="22" y="168" width="196" height="6" fill="#a3562c"/><circle cx="58" cy="143" r="10" fill="#3b3444"/><path d="M152 206h36l-7 22h-22z" fill="#d2cdd9"/>`:''}
-const PER_DAY=5,KEY='cafe-save';
+const PER_DAY=5,KEY='cafe-save',SLOTN=3;
+/* saved games: the first keeps the original key, so older saves turn up there. cafe-slot remembers which one was played last */
+let slot=1;try{slot=cl(Math.round(+localStorage.getItem('cafe-slot'))||1,1,SLOTN)}catch{}
+const slotKey=(n=slot)=>n>1?KEY+'-'+n:KEY,read=n=>{try{const d=JSON.parse(localStorage.getItem(slotKey(n)));return ok(d)?d:null}catch{return null}};
 const NEW=()=>({v:1,day:1,money:0,known:['espresso','latte'],fresh:['espresso','latte'],owned:[],card:[],screen:'learn',queue:[],hist:[],round:0});
 /* customer types arrive one a day, in this order */
 const TYPES={
@@ -555,7 +558,7 @@ $('dough').onclick=()=>{spend(due.dough(),'Fresh dough');pz=newPizza();hold=null
 $('oven').onclick=()=>{hold=null;pz.note='';if(pz.oven){pz.oven=false;pz.done=true}else pz.oven=true};
 
 /* progress is kept in this browser */
-const save=()=>{if(lesson)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{if(lesson)return;try{localStorage.setItem(slotKey(),JSON.stringify(S))}catch{}};
 const ok=d=>d&&d.v===1&&d.day>0&&Number.isFinite(d.money)&&['known','fresh','owned','card','queue','hist'].every(k=>Array.isArray(d[k]))&&[...d.known,...d.fresh,...d.queue.flatMap(k=>k.split('+'))].every(k=>R[k]);
 /* supplies: the first of everything is included with each order, replacements cost money. The till never goes below zero */
 const COST={shot:1,tea:1,milk:1,jars:1,dough:2};
@@ -617,7 +620,7 @@ const timecard=()=>`<section class="slip"><h3>Your time card</h3><table class="t
 function learn(){S.screen='learn';S.met=S.met||[];if(S.intro!==S.day){S.intro=S.day;const t=Object.keys(TYPES).find(k=>!S.met.includes(k));S.met.push(...t?[t]:[]);S.newest=t||''}
  const face=TYPES[S.newest],folk=face?`<section class="slip" style="margin-top:18px"><h3>New today: ${face.n.toLowerCase()}</h3><p style="margin:0">${face.tip}</p></section>`:'',shelf=(S.shelf||[]).map(k=>`<section class="slip" style="margin-top:18px"><h3>New in stock: ${KIT[k].n.toLowerCase()}</h3><p style="margin:0">${KIT[k].about}</p></section>`).join('');S.spent=0;S.hist=[];S.queue=[];const f=S.fresh,old=S.known.filter(k=>!f.includes(k));
  show(f.length?`Day ${S.day}: learn ${S.day===1?'your first drinks':f.length>1?'your new recipes':'a new recipe'}`:`Day ${S.day}: ready for your shift?`,(f.length?'Take your time. Once you clock in, they’ll only be in tiny print.':'Nothing new to learn today.')+(S.money?` You have £${S.money}.`:''),f.map(k=>card(k)).join(''),'Clock in',()=>{S.queue=orders();S.cast=cast(S.queue);S.clean=S.day;S.waste=false;S.look=0;play()},f.length?'':timecard(),folk+shelf+(f.length&&S.card.length?`<div style="margin-top:18px">${timecard()}</div>`:'')+(old.length?`<details><summary>Look over the recipes you already know</summary><div class="pages">${old.map(k=>card(k)).join('')}</div></details>`:''));
- const b=$('breset');b.hidden=S.day===1&&!S.money;b.textContent='Start again from day 1';b.onclick=()=>{if(b.textContent.startsWith('Start')){b.textContent='Really? You’ll only keep your medals';return}S={...NEW(),medals:S.medals};dress();learn()}}
+ const b=$('breset');b.hidden=S.day===1&&!S.money;b.textContent='Start again from day 1';b.onclick=()=>{if(b.textContent.startsWith('Start')){b.textContent='Really? You’ll only keep your medals';return}S={...NEW(),medals:S.medals,name:S.name};dress();learn()}}
 function play(){S.screen='play';$('book').hidden=true;$('shop').hidden=false;{const q=S.queue[S.hist.length].split('+');key=q.at(-1);food=q.length>1;const c=S.cast?.[S.hist.length];who=c&&(TYPES[c.t]||c.t==='plain')&&(c.t!=='regular'||REGS[c.id])?c:{t:'plain'}}save();begin()}
 /* closing: wages and recipe review */
 const regulars=()=>{const l=Object.entries(S.regs||{});return l.length?`<section class="slip" style="margin-top:18px"><h3>Your regulars</h3><table class="time">${l.map(([k,v])=>`<tr><td>${REGS[k].n}<br><small>${REGS[k].trait[0].toUpperCase()+REGS[k].trait.slice(1)}</small></td><td>${usualName(v)}</td></tr>`).join('')}</table></section>`:''};
@@ -767,9 +770,19 @@ function front(){const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),q=
  ${rep(38,i=>{const x=-1317+i*98;return cut(`M${x-40} 612Q${x-46} 572 ${x-26} 580 ${x-14} 552 ${x} 574 ${x+14} 552 ${x+26} 580 ${x+46} 572 ${x+40} 612Z`,i%2?'#3f9a54':'#4fae62','fur')+bloom(x-20,584,['#f27bb0','#fffaf0','#e4572e'][i%3])+bloom(x+19,578,['#fffaf0','#e4572e','#f27bb0'][i%3])})}
  <rect x="-1400" y="608" width="3800" height="40" fill="var(--counter)"/><rect x="-1400" y="608" width="3800" height="5" fill="var(--edge)"/></svg>
  <svg id="bulbs" viewBox="0 0 1000 640" aria-hidden="true" fill="#ffd75e">${rep(17,i=>`<circle cx="${192+i*38.5}" cy="60" r="4.500"/><circle cx="${192+i*38.5}" cy="188" r="4.500"/>`)}<circle cx="192" cy="103" r="4.500"/><circle cx="192" cy="146" r="4.500"/><circle cx="808" cy="103" r="4.500"/><circle cx="808" cy="146" r="4.500"/></svg>`}
-function title(go){const fresh=S.day===1&&S.screen==='learn'&&!S.money,n=MEDALS.filter(m=>S.medals?.[m[0]]).length;$('front').innerHTML=front();$('tline').textContent=fresh?'Remember the recipe, pour in the right order, and take your time.':`Day ${S.day}. £${S.money} in the till`;
+function title(go){const fresh=S.day===1&&S.screen==='learn'&&!S.money,n=MEDALS.filter(m=>S.medals?.[m[0]]).length;$('front').innerHTML=front();resume=go;const mine=S.name?S.name+'. ':slot>1||read(2)||read(3)?`Game ${slot}. `:'';$('tline').textContent=mine+(fresh?'Remember the recipe, pour in the right order, and take your time.':`Day ${S.day}. £${S.money} in the till`);$('tsave').onclick=()=>games();
  $('go').textContent=fresh?'Start':'Carry on';$('tmed').hidden=!n;$('tmed').textContent=`Medals: ${n} of ${MEDALS.length}`;$('tmed').onclick=board;$('title').hidden=false;$('go').focus({preventScroll:true});
  $('go').onclick=()=>{audio();leave();go()};$('learnit').classList.toggle('main',fresh&&!n&&!taught);$('learnit').onclick=()=>{audio();leave();tutor()}}
+/* saved games, in the same dialog as the medals. Switching happens from the title, where the current game is already saved */
+let resume;
+function use(n,d){slot=n;S=d;pick=null;try{localStorage.setItem('cafe-slot',n)}catch{}save();dress();title(boot)}
+function games(){const all=Array.from({length:SLOTN},(_,i)=>i+1===slot&&(read(slot)?S:null)||read(i+1)),B=$('board'),el=(n,q)=>B.querySelector(`[data-slot="${n}"] ${q}`);
+ B.innerHTML=`<header><h2 id="mh">Saved games</h2><button id="mx">Close</button></header><ul class="games">${all.map((d,i)=>{const n=i+1,m=d&&MEDALS.filter(x=>d.medals?.[x[0]]).length;return`<li data-slot="${n}" class="${!d?'no':n===slot?'at':''}"><svg viewBox="-34 -34 68 68" aria-hidden="true"><circle r="33" fill="#dff1fb"/>${face(...[['bear','mo',4],['hippo','dottie',3],['moose','martin',4]][i])}</svg><div><label>Name<input maxlength="16" placeholder="Game ${n}" autocomplete="off"></label><p>${d?`Day ${d.day}. £${d.money}. ${m} ${m===1?'medal':'medals'}${n===slot?'. <b>Playing now</b>':''}`:'Empty'}</p></div><div class="bar"><button class="main play">${d?'Play':'New game'}</button>${d?'<button class="wipe">Delete</button>':''}</div></li>`}).join('')}</ul>`;
+ all.forEach((d,i)=>{const n=i+1,name=el(n,'input');name.value=d?.name||'';
+  if(d)name.onchange=()=>{d.name=name.value.trim();if(n===slot){save();title(resume)}else try{localStorage.setItem(slotKey(n),JSON.stringify(d))}catch{}name.focus()};
+  el(n,'.play').onclick=()=>{audio();B.close();if(d&&n===slot){leave();return resume()}use(n,d||{...NEW(),name:name.value.trim()});if(d){leave();boot()}};
+  const w=el(n,'.wipe');if(w)w.onclick=()=>{if(w.textContent==='Delete'){w.textContent='Really delete?';return}try{localStorage.removeItem(slotKey(n))}catch{}if(n===slot){S=NEW();pick=null;dress();title(boot)}games();el(n,'.play').focus()}});
+ $('mx').onclick=()=>B.close();if(!B.open)B.showModal();B.scrollTop=0}
 const leave=()=>{$('title').hidden=true;$('front').innerHTML=''};
 /* back to the title. A half-made order waits, with its timer stopped, until you carry on */
 function menu(){if(lesson)return endLesson();const at=$('shop').hidden?'book':'shop';drop();hold=scoop=null;tap=false;gain?.gain.setTargetAtTime(0,ac.currentTime,.05);save();$(at).hidden=true;title(()=>{$(at).hidden=false;scrollTo(0,0)});scrollTo(0,0)}
@@ -806,7 +819,7 @@ function graduate(total){taught=true;$('result').insertAdjacentHTML('afterbegin'
 /* paper shadows for the jars and bowls, and a grain texture over the whole scene */
 const paper=()=>{for(const h of document.querySelectorAll('#coffeebar .hit,#teabar .hit,#kitview [id^=bowl] .hit')){if(h.getAttribute('fill')==='transparent')continue;const c=h.cloneNode();c.removeAttribute('class');c.setAttribute('fill','#2a0a2a');c.setAttribute('stroke','#2a0a2a');c.setAttribute('opacity','.24');c.setAttribute('transform','translate(3 5)');h.parentNode.prepend(c)}
  const c=document.createElement('canvas'),n=c.width=c.height=180,g=c.getContext('2d'),d=g.createImageData(n,n);for(let i=0;i<d.data.length;i+=4){const v=Math.random();d.data[i]=d.data[i+1]=d.data[i+2]=v>.5?255:60;d.data[i+3]=Math.abs(v-.5)*46}g.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`};
-const start=d=>{const live=ok(d);buildKit();paper();pot=newPot();pz=newPizza();cup=newCup();shot=newShot();jug=newJug();if(!ok(d))try{d=JSON.parse(localStorage.getItem(KEY))}catch{d=null}
+const start=d=>{const live=ok(d);buildKit();paper();pot=newPot();pz=newPizza();cup=newCup();shot=newShot();jug=newJug();if(!ok(d))d=read(slot);
  if(ok(d))S=d;dress();
  live?boot():title(boot)};
 window.claude?.hot?.snapshot(()=>lesson||S);
