@@ -13,6 +13,7 @@ body{margin:0;background:var(--counter);color:var(--ink);font:16px/1.45 Gabarito
 .wrap{max-width:1000px;margin:auto;padding-inline:16px}
 header{padding-block:18px 0;text-align:center}
 h1{font-size:15px;font-weight:600;margin:0}
+#ask{display:block;margin:0 auto 14px}#ask[hidden]{display:none}
 #who{margin:-6px 0 10px;min-height:1.45em;font-size:17px}#order.long{font-size:clamp(22px,3.6vw,32px)}
 #order{font-size:clamp(28px,5vw,44px);font-weight:700;line-height:1.05;margin:4px 0 12px}
 #water{touch-action:none}
@@ -65,7 +66,7 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 </style></head><body>
 <main id="book" hidden><div class="wrap"><h2 id="bt" tabindex="-1"></h2><p class="sub" id="bs"></p><div id="bx"></div><div class="pages" id="bp"></div><div id="bm"></div><div class="bar"><button class="main" id="bgo"></button><button class="quiet" id="breset" hidden>Start again from day 1</button></div></div></main>
 <div id="shop">
-<div class="top"><div class="wrap"><header><h1 id="day">Café drinks prototype</h1><p id="order"></p><p id="who"></p></header>
+<div class="top"><div class="wrap"><header><h1 id="day">Café drinks prototype</h1><p id="order"></p><p id="who"></p><button id="ask" hidden>I’ve forgotten what that is (no tip)</button></header>
 <svg id="scene" viewBox="0 0 800 440" role="group" aria-label="Café counter">
 <defs><clipPath id="cupclip"><path id="cupclipp"/></clipPath><clipPath id="jugclip"><path d="M0 0H92L84 130H8Z"/></clipPath></defs>
 <g id="barview">
@@ -127,7 +128,7 @@ const SHIRT=['#2447d8','#ffd75e','#8a3fa0','#e4572e','#1f8a9c'],SKIN=['#8b5a3c',
 const NEW=()=>({v:1,day:1,money:0,known:['espresso','latte'],fresh:['espresso','latte'],owned:[],card:[],screen:'learn',queue:[],hist:[],round:0});
 /* customer types arrive one a day, in this order */
 const TYPES={
- regular:{n:'Regulars',tip:'They tell you their name and order once. After that it’s just “the usual”, so remember who has what.'},
+ regular:{n:'Regulars',tip:'They tell you their name and order once. After that it’s just “the usual”, so remember who has what. You can ask if you forget, but they won’t tip.'},
  commuter:{n:'Commuters',who:'Commuter: half the patience, but £1 extra tip for speed',tip:'They have half the usual patience. Serve them while the timer is still blue for £1 extra tip.'},
  custom:{n:'Customisers',who:'Customiser: pays £1 more for each change',tip:'They want a drink you know with something changed. Each change adds £1 to the price.'},
  vague:{n:'Undecided customers',who:'Undecided: work out which drink they mean',tip:'They describe a drink and never name it. You choose the cup and machine too.'},
@@ -268,7 +269,7 @@ function draw(){
  if(kit)drawKit();else drawBar();
  $('barview').style.display=kit?'none':'';$('kitview').style.display=kit?'':'none';
  for(const i of['pull','milk','bin'])vis(i,!kit);vis('water',!kit&&has('tap')&&!isTea());vis('barhelp',!kit&&!isTea());vis('teahelp',!kit&&isTea());$('scoop').style.display=kit?'none':'';for(const i of['oven','dough','kithelp'])vis(i,kit);
- vis('swap',food);vis('station',!kit&&secret()&&has('tea'));vis('size',!kit&&secret()&&!isTea());$('station').textContent=isTea()?'Use the coffee machine':'Use the tea bar';$('size').textContent=small?'Use a big cup':'Use a small cup';$('station').disabled=$('size').disabled=full()>.5;$('swap').textContent=kit?'Back to the drinks':'Go to the kitchen';
+ vis('swap',food);$('ask').hidden=!!served||who.t!=='regular'||!!who.first||!!who.asked;vis('station',!kit&&secret()&&has('tea'));vis('size',!kit&&secret()&&!isTea());$('station').textContent=isTea()?'Use the coffee machine':'Use the tea bar';$('size').textContent=small?'Use a big cup':'Use a small cup';$('station').disabled=$('size').disabled=full()>.5;$('swap').textContent=kit?'Back to the drinks':'Go to the kitchen';
  $('oven').textContent=pz.oven?'Take it out':pz.done?'Baked':'Put it in the oven';$('oven').disabled=pz.done||!pz.oven&&!pz.log.length;$('oven').classList.toggle('main',pz.oven&&pz.bake>=BAKE[0]);
  drawTimer();
  /* text */
@@ -339,6 +340,10 @@ function judgePizza(){const bad=[],lose=(p,t)=>{if(p>.5)bad.push([p,t])},p=pz,sv
  return{total,line:bad.length?bad[0][1]:'The pizza’s perfect.',rows:[['Right ingredients',ing,40],['Right order',ord,25],['Process quality',12.5*(st+bk),25],['Speed',sp,10]]}}
 $('swap').onclick=()=>{view=view==='bar'?'kit':'bar';hold=null;scoop=null;tap=false};
 $('station').onclick=()=>{station=isTea()?'coffee':'tea';small=false;shot.on=pot.on=false;scoop=null;jug.dx=shot.dx=pot.dx=0};
+/* asking a regular what they have: names the drink, never the recipe, and gives up the tip. Saved with the order, so a retry or reload keeps it */
+$('ask').onclick=()=>{who.asked=true;save();sayOrder();
+ if(full()<.5){const s=key==='boba'?'tea':'coffee';if(s!==station)$('station').onclick();small=key==='espresso'}
+ $('pull').focus({preventScroll:true})};
 $('size').onclick=()=>{small=!small};
 $('dough').onclick=()=>{spend(due.dough(),'Fresh dough');pz=newPizza();hold=null};
 $('oven').onclick=()=>{hold=null;pz.note='';if(pz.oven){pz.oven=false;pz.done=true}else pz.oven=true};
@@ -357,7 +362,7 @@ const till=()=>{$('day').textContent=`Day ${S.day}, ${clock(S.hist.length)}. Cus
 const clock=n=>{const m=480+n*48;return`${(Math.floor(m/60)+11)%12+1}:${String(m%60).padStart(2,'0')}`};
 const phrase=k=>R[k].ask.replace(', please.','');
 function asks(){const n=(food?'A pizza and '+phrase(key)[0].toLowerCase()+phrase(key).slice(1):phrase(key));
- return who.t==='commuter'?`${n}, please. Quick as you can!`:who.t==='critic'?`${n}, please. I’ll be taking notes.`:who.t==='custom'?`${n} ${who.mods.map(m=>MODS[m].say).join(' and ')}, please.`.replace(/^(\S+ .*?) extra hot/,'$1, extra hot,').replace(',,',','):who.t==='vague'?CLUE[key]:who.t==='regular'?who.first?`${n}, please. I’m ${REGS[who.id].n}, and I always have the same.`:'The usual, please.':`${n}, please.`}
+ return who.t==='commuter'?`${n}, please. Quick as you can!`:who.t==='critic'?`${n}, please. I’ll be taking notes.`:who.t==='custom'?`${n} ${who.mods.map(m=>MODS[m].say).join(' and ')}, please.`.replace(/^(\S+ .*?) extra hot/,'$1, extra hot,').replace(',,',','):who.t==='vague'?CLUE[key]:who.t==='regular'?who.first?`${n}, please. I’m ${REGS[who.id].n}, and I always have the same.`:who.asked?`It’s ${phrase(key)[0].toLowerCase()+phrase(key).slice(1)}, remember?`:'The usual, please.':`${n}, please.`}
 /* decide who is ordering. The first of each new recipe is always asked for by name */
 function cast(q){const any=a=>a[Math.floor(Math.random()*a.length)],C=q.map(()=>({t:'plain'})),seen={},free=[];S.regs=S.regs||{};
  q.forEach((k,i)=>{const first=S.fresh.some(f=>k.split('+').includes(f)&&!seen[f]&&(seen[f]=1));if(!first)free.push(i)});
@@ -369,7 +374,8 @@ function cast(q){const any=a=>a[Math.floor(Math.random()*a.length)],C=q.map(()=>
  const others=S.met.filter(t=>t!=='regular'),newest=others.at(-1);if(newest)give(newest);
  for(const t of others.slice(0,-1).sort(()=>Math.random()-.5))if(Math.random()<.7)give(t);
  return C}
-function begin(){const r=R[key];cup=newCup();shot=newShot();jug=newJug();wait=0;tap=false;pulls=0;station=!secret()&&key==='boba'?'tea':'coffee';small=!secret()&&key==='espresso';view='bar';hold=null;scoop=null;pot=newPot();pz=newPizza();served=null;$('shot').setAttribute('aria-label',(isTea()?'Teapot':'Shot glass')+'. Right arrow carries and tilts it over the cup, left arrow tilts back, Escape puts it down.');drag=null;msg='';{const a=asks();$('order').textContent=`“${a}”`;$('order').className=a.length>30?'long':'';$('who').textContent=who.t==='regular'?`${REGS[who.id].n}, ${who.first?'a new regular':'one of your regulars'}`:TYPES[who.t]?.who||''}flash='';till();$('result').hidden=true;$('log').textContent=S.hist.length?`Served today: ${S.hist.map(h=>`${R[h.k].n}${h.food?' and pizza':''} ${h.t}`).join(', ')}`:'';scrollTo(0,0)}
+function sayOrder(){const a=asks();$('order').textContent=`“${a}”`;$('order').className=a.length>30?'long':'';$('who').textContent=who.t==='regular'?`${REGS[who.id].n}, ${who.first?'a new regular':'one of your regulars'}`:TYPES[who.t]?.who||''}
+function begin(){const r=R[key];cup=newCup();shot=newShot();jug=newJug();wait=0;tap=false;pulls=0;{const told=!secret()||who.asked;station=told&&key==='boba'?'tea':'coffee';small=told&&key==='espresso'}view='bar';hold=null;scoop=null;pot=newPot();pz=newPizza();served=null;$('shot').setAttribute('aria-label',(isTea()?'Teapot':'Shot glass')+'. Right arrow carries and tilts it over the cup, left arrow tilts back, Escape puts it down.');drag=null;msg='';sayOrder();flash='';till();$('result').hidden=true;$('log').textContent=S.hist.length?`Served today: ${S.hist.map(h=>`${R[h.k].n}${h.food?' and pizza':''} ${h.t}`).join(', ')}`:'';scrollTo(0,0)}
 /* each new drink twice, then whichever known drinks have come up least, never the same one twice running */
 function orders(){const k=S.known,f=S.fresh,q=f.length>2?f.slice(0,PER_DAY):[...f,...f];while(q.length<PER_DAY){const c=x=>q.filter(y=>y===x).length,m=Math.min(...k.map(c)),o=k.filter(x=>c(x)===m);q.push(o[Math.floor(Math.random()*o.length)])}
  for(let t=0;t<200;t++){for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}if(q.every((x,i)=>x!==q[i-1]))break}
@@ -406,8 +412,8 @@ function store(){S.screen='store';const can=k=>!got(k)&&open(k)&&S.money>=thing(
 $('book').addEventListener('click',e=>{const n=e.target.closest('[data-pick]');if(n&&S.screen==='store'){const y=scrollY;pick=n.dataset.pick;store();scrollTo(0,y);$('n-'+pick).focus({preventScroll:true});return}
  const k=e.target.dataset?.buy;if(!k||S.screen!=='store')return;const o=R[k]||KIT[k];if(S.money<o.cost)return;S.money-=o.cost;if(R[k]){S.known.push(k);S.fresh.push(k)}else S.owned.push(k);const y=scrollY,was=k;pick=k;store();pick=was;scrollTo(0,y);$('n-'+k)?.focus({preventScroll:true})});
 function next(){S.round++;if(S.hist.length>=PER_DAY)review();else play()}
-$('serve').onclick=()=>{if(shot.on)stopShot();pot.on=false;pot.dx=0;scoop=null;const hard=who.t==='critic'?strict:x=>x,s=hard((key==='boba')!==isTea()?wrong():isTea()?judgeBoba():judge()),f=food?hard(judgePizza()):null,total=f?Math.round((s.total+f.total)/2):s.total;served={total};view='bar';hold=null;tap=false;flow='';msg='';drag=null;shot.dx=jug.dx=jug.r=0;hiss('');const tip=(total>=95?3:total>=80?2:total>=60?1:0)*(who.t==='critic'?2:1)+(who.t==='commuter'&&total>=60&&cheer()===1?1:0),price=R[key].price+(f?R.pizza.price:0)+(who.mods?.length||0);S.hist.push({k:key,t:total,d:s.total,line:s.line,price,tip,...(f?{food:{t:f.total,line:f.line}}:{})});S.money+=price+tip;save();
- const bars=x=>x.rows.map(([n,v,m])=>`<div class="m"><p><span>${n}</span><span>${Math.round(v)} of ${m}</span></p><div class="t"><i style="width:${v/m*100}%"></i></div></div>`).join(''),paid=`${secret()?`<p style="margin:0 0 6px">They wanted: ${phrase(key).toLowerCase()}.</p>`:''}<h2>${total} out of 100. £${price} paid, ${tip?`£${tip} tip`:'no tip'}</h2>`;
+$('serve').onclick=()=>{if(shot.on)stopShot();pot.on=false;pot.dx=0;scoop=null;const hard=who.t==='critic'?strict:x=>x,s=hard((key==='boba')!==isTea()?wrong():isTea()?judgeBoba():judge()),f=food?hard(judgePizza()):null,total=f?Math.round((s.total+f.total)/2):s.total;served={total};view='bar';hold=null;tap=false;flow='';msg='';drag=null;shot.dx=jug.dx=jug.r=0;hiss('');const earnedTip=(total>=95?3:total>=80?2:total>=60?1:0)*(who.t==='critic'?2:1)+(who.t==='commuter'&&total>=60&&cheer()===1?1:0),tip=who.asked?0:earnedTip,price=R[key].price+(f?R.pizza.price:0)+(who.mods?.length||0);S.hist.push({k:key,t:total,d:s.total,line:s.line,price,tip,...(f?{food:{t:f.total,line:f.line}}:{})});S.money+=price+tip;save();
+ const bars=x=>x.rows.map(([n,v,m])=>`<div class="m"><p><span>${n}</span><span>${Math.round(v)} of ${m}</span></p><div class="t"><i style="width:${v/m*100}%"></i></div></div>`).join(''),paid=`${secret()&&!who.asked?`<p style="margin:0 0 6px">They wanted: ${phrase(key).toLowerCase()}.</p>`:''}<h2>${total} out of 100. £${price} paid, ${tip?`£${tip} tip`:'no tip'}</h2>`;
  $('result').innerHTML=(f?`${paid}<div class="two">${[[R[key].n,s],['Pizza',f]].map(([n,x])=>`<div><h3>${n}: ${x.total}</h3><p class="say">“${x.line}”</p>${bars(x)}</div>`).join('')}</div>`:`<p class="say">“${s.line}”</p>${paid}${bars(s)}`)+`<div class="bar"><button class="main" id="nx">${S.hist.length>=PER_DAY?'Clock out':'Next customer'}</button><button id="again">Try this one again${tag(redo(),S.money-price-tip)}</button></div>`;
  $('result').hidden=false;till();$('nx').onclick=next;$('again').onclick=()=>{const h=S.hist.pop(),c=redo();S.money-=h.price+h.tip;begin();spend(c,'Fresh supplies')};$('nx').focus({preventScroll:true})};
 $('pull').onclick=()=>{audio();if(isTea()){if(pot.on){pot.on=false;pot.at=wait}else if(!(wait-pot.at<.7)){spend(due.pull(),'Fresh tea');pot=newPot();pot.on=true}return}
