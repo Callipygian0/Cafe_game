@@ -74,7 +74,7 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 <path d="M400 0V260M70 120H730" stroke="var(--wall)" stroke-width="10"/>
 <g id="guest"></g>
 <rect x="-600" y="396" width="2000" height="60" fill="var(--counter)"/>
-<g id="coffeebar"><rect x="22" y="112" width="196" height="284" rx="16" fill="#8d8797"/><rect x="22" y="112" width="196" height="62" rx="16" fill="#aaa4b3"/><rect x="44" y="206" width="152" height="172" rx="8" fill="#4b4456"/><path d="M92 206h56l-10 26h-36z" fill="#d2cdd9"/><circle cx="58" cy="143" r="10" fill="#3b3444"/><circle id="lamp" cx="86" cy="143" r="7" fill="#5d5668"/><rect x="36" y="378" width="168" height="10" rx="4" fill="#d2cdd9"/></g>
+<g id="coffeebar"><rect x="22" y="112" width="196" height="284" rx="16" fill="#8d8797"/><rect x="22" y="112" width="196" height="62" rx="16" fill="#aaa4b3"/><rect x="44" y="206" width="152" height="172" rx="8" fill="#4b4456"/><path d="M92 206h56l-10 26h-36z" fill="#d2cdd9"/><circle cx="58" cy="143" r="10" fill="#3b3444"/><circle id="lamp" cx="86" cy="143" r="7" fill="#5d5668"/><rect x="36" y="378" width="168" height="10" rx="4" fill="#d2cdd9"/><text id="beanlabel" x="146" y="151" text-anchor="middle" font-size="19" font-weight="700" fill="#2c1430"></text></g>
 <g><rect x="624" y="96" width="160" height="78" rx="16" fill="#8d8797"/><rect x="624" y="96" width="160" height="30" rx="15" fill="#aaa4b3"/><rect x="752" y="150" width="32" height="246" fill="#8d8797"/><path d="M694 170V258" stroke="#d2cdd9" stroke-width="9" stroke-linecap="round"/></g>
 <g id="teabar" style="display:none"><rect x="14" y="204" width="212" height="9" rx="4" fill="#3b1d40"/><path d="M30 213v183M210 213v183" stroke="#8d8797" stroke-width="7"/><g id="jar-i" class="grab" tabindex="0" role="button" aria-label="Ice. Drag to the cup, or press Enter to add some." transform="translate(54 204)"><path class="hit" d="M-26-56H26L20 0H-20Z" fill="#e9e4ef" stroke="#aaa4b3" stroke-width="3" stroke-linejoin="round"/><g fill="#bfe6f5" stroke="#fff" stroke-width="2"><rect x="-19" y="-68" width="18" height="18" rx="3" transform="rotate(-12 -10 -59)"/><rect x="0" y="-70" width="18" height="18" rx="3" transform="rotate(10 9 -61)"/></g><text y="24" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Ice</text></g><g id="jar-s" class="grab" tabindex="0" role="button" aria-label="Syrup. Drag to the cup, or press Enter to add some." transform="translate(120 204)"><path class="hit" d="M-15-52q0-8 8-12v-10H7v10q8 4 8 12V0H-15Z" fill="#8a4516" stroke="#5f2d0c" stroke-width="3" stroke-linejoin="round"/><path d="M-4-74L0-90L4-74Z" fill="#ffd75e"/><rect x="-15" y="-38" width="30" height="22" fill="#ffd75e"/><text y="24" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Syrup</text></g><g id="jar-p" class="grab" tabindex="0" role="button" aria-label="Pearls. Drag to the cup, or press Enter to add some." transform="translate(186 204)"><path class="hit" d="M-25-54H25V-6q0 6-6 6H-19q-6 0-6-6Z" fill="#ffffff70" stroke="#e9e4ef" stroke-width="4"/><g fill="#2b1712"><circle cx="-15" cy="-9" r="6.5"/><circle cx="-2" cy="-8" r="6.5"/><circle cx="12" cy="-9" r="6.5"/><circle cx="-9" cy="-20" r="6.5"/><circle cx="5" cy="-20" r="6.5"/><circle cx="17" cy="-21" r="6.5"/><circle cx="-17" cy="-31" r="6.5"/><circle cx="-3" cy="-32" r="6.5"/><circle cx="10" cy="-33" r="6.5"/></g><rect x="-28" y="-62" width="56" height="10" rx="4" fill="#ffd75e"/><text y="24" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Pearls</text></g></g>
 <g id="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0"><path d="M660 262q-12-14 0-28t0-28"/><path d="M728 262q-12-14 0-28t0-28"/></g>
@@ -90,10 +90,10 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 <g id="timer" pointer-events="none"></g>
 </svg></div></div>
 <div class="low"><div class="wrap">
-<div class="bar" id="tools"><button id="swap" hidden></button><button id="station" hidden></button><button id="size" hidden></button><button id="oven" hidden></button><button id="dough" hidden>Fresh dough</button><button id="pull">Pull shot</button><button id="milk">Fresh milk</button><button id="water" hidden>Hold for hot water</button><button id="bin">Empty cup</button><button id="serve" class="main">Serve</button></div>
+<div class="bar" id="tools"><button id="swap" hidden></button><button id="station" hidden></button><button id="size" hidden></button><button id="oven" hidden></button><button id="dough" hidden>Fresh dough</button><button id="beans" hidden></button><button id="pull">Pull shot</button><button id="milktype" hidden></button><button id="milk">Fresh milk</button><button id="water" hidden>Hold for hot water</button><button id="bin">Empty cup</button><button id="serve" class="main">Serve</button></div>
 <p id="status" role="status"></p>
 <section id="result" hidden></section>
-<div class="cards"><section><h2>How the tools work</h2><ul id="barhelp"><li><b>Coffee:</b> pull a shot and stop it between the yellow lines. Drag the glass right, over the cup. Further right pours faster.</li><li><b>Milk:</b> drag the jug up to the steam wand. The tip just under the surface makes foam. Deeper only heats.</li><li><b>Pouring milk:</b> drag the jug left, over the cup. Milk comes out first, foam last.</li></ul><ul id="teahelp" hidden><li><b>Tea:</b> start it steeping, then take the tea bag out in the marked zone. Drag the teapot right, over the cup, to pour.</li><li><b>Jars:</b> drag ice or pearls to the cup, one scoop at a time. Hold the syrup over the cup to squeeze it.</li><li><b>Milk:</b> drag the jug left to pour. The steam wand will heat it.</li></ul><ul id="kithelp" hidden><li><b>Dough:</b> drag the edge outwards to the ring on the board. Pull gently, or it tears.</li><li><b>Bowls:</b> drag from a bowl and sweep back and forth across the dough to cover it.</li><li><b>Oven:</b> take the pizza out when it’s golden. It keeps baking while you make the drink.</li></ul></section>
+<div class="cards"><section><h2>How the tools work</h2><ul id="barhelp"><li><b>Coffee:</b> pull a shot and stop it between the yellow lines. Drag the glass right, over the cup. Further right pours faster.</li><li><b>Milk:</b> drag the jug up to the steam wand. The tip just under the surface makes foam. Deeper only heats.</li><li><b>Pouring milk:</b> drag the jug left, over the cup. Milk comes out first, foam last.</li><li id="helpmilk" hidden><b>Milk types:</b> the “Milk” button swaps the jug. Oat foams quickly and almond slowly. Soy curdles if it gets too hot, so watch the marked zone.</li><li id="helpbeans" hidden><b>Decaf:</b> choose the beans before you pull the shot.</li></ul><ul id="teahelp" hidden><li><b>Tea:</b> start it steeping, then take the tea bag out in the marked zone. Drag the teapot right, over the cup, to pour.</li><li><b>Jars:</b> drag ice or pearls to the cup, one scoop at a time. Hold the syrup over the cup to squeeze it.</li><li><b>Milk:</b> drag the jug left to pour. The steam wand will heat it.</li></ul><ul id="kithelp" hidden><li><b>Dough:</b> drag the edge outwards to the ring on the board. Pull gently, or it tears.</li><li><b>Bowls:</b> drag from a bowl and sweep back and forth across the dough to cover it.</li><li><b>Oven:</b> take the pizza out when it’s golden. It keeps baking while you make the drink.</li></ul></section>
 <section><h2>What you're making</h2><div id="meters"></div></section></div>
 <div class="opts"><label><input type="checkbox" id="osound" checked>Sound</label><label><input type="checkbox" id="otimer" checked>Patience timer</label><label><input type="checkbox" id="oclick">Click to pick up, click to put down</label></div>
 <p id="log"></p>
@@ -122,6 +122,10 @@ const KIT={
  tea:{n:'Tea bar',cost:25,about:'A teapot, syrup, pearls and ice. Opens up the boba tea recipe.'},
  chairs:{n:'Comfy chairs',cost:20,about:'Adds 30 seconds to the patience timer.'},
  thermo:{n:'Clever steam wand',cost:40,about:'Stops by itself when the milk is hot enough. The foam is still up to you.'},
+ oat:{n:'Oat milk',cost:15,about:'Foams quickly. Customers will start asking for it, and pay £1 more.'},
+ soy:{n:'Soy milk',cost:12,needs:'oat',about:'Curdles if it gets too hot, so stop steaming early. Customers pay £1 more.'},
+ almond:{n:'Almond milk',cost:12,needs:'oat',about:'Slow to foam. Customers pay £1 more.'},
+ decaf:{n:'Decaf beans',cost:15,about:'All the coffee, none of the jitters. Customers pay £1 more.'},
  timer:{n:'Shot timer',cost:45,about:'Stops every shot in the sweet spot, so you can froth while it runs.'}};
 const PER_DAY=5,KEY='cafe-save';
 const SHIRT=['#2447d8','#ffd75e','#8a3fa0','#e4572e','#1f8a9c'],SKIN=['#8b5a3c','#f0c6a4','#c98d62','#5f3b28','#e3b08a'],HAIR=['#2a1a1f','#a8481f','#e9d9b8','#1d1a26','#6d4a35'];
@@ -134,15 +138,22 @@ const TYPES={
  vague:{n:'Undecided customers',who:'Undecided: work out which drink they mean',tip:'They describe a drink and never name it. You choose the cup and machine too.'},
  critic:{n:'Critics',who:'Critic: judges strictly, tips double',tip:'Every mistake costs them half as many points again, but they tip double.'}};
 const REGS={mo:{n:'Mo',look:1},priya:{n:'Priya',look:4},gus:{n:'Gus',look:2}};
-const MODS={hot:{say:'extra hot'},nofoam:{say:'with no foam'},double:{say:'with a double shot'},noice:{say:'with no ice'},pearls:{say:'with extra pearls'},half:{say:'with half the syrup'}};
+const MODS={hot:{say:'extra hot'},nofoam:{say:'with no foam'},double:{say:'with a double shot'},noice:{say:'with no ice'},pearls:{say:'with extra pearls'},half:{say:'with half the syrup'},oat:{say:'with oat milk'},soy:{say:'with soy milk'},almond:{say:'with almond milk'},decaf:{say:'decaf'}};
+/* milks: colour in the jug and how fast each foams. Soy also has its own, cooler heat zone in heat() */
+const MILKS={whole:{n:'whole',c:'#f7ecdc',foam:1},oat:{n:'oat',c:'#e8d0a0',foam:1.3},soy:{n:'soy',c:'#f3e6ae',foam:1},almond:{n:'almond',c:'#dcbfa2',foam:.7}},ALT=['oat','soy','almond'];
+let milkKind='whole',beans='regular';
+const stocked=()=>['whole',...ALT.filter(k=>S.owned.includes(k))],wantMilk=()=>ALT.find(mod)||'whole';
+/* everything a customiser could change about drink k, given what is in stock */
+const options=k=>[...CAN[k],...(R[k].milk||k==='boba'?ALT.filter(has):[]),...(k!=='boba'&&has('decaf')?['decaf']:[])];
+const clash=(a,b)=>a===b||ALT.includes(a)&&ALT.includes(b)||[a,b].includes('hot')&&[a,b].some(x=>x==='soy'||x==='almond');
 const CAN={latte:['hot','nofoam','double'],cappuccino:['hot'],macchiato:['hot','double'],espresso:['double'],americano:['double'],longblack:['double'],boba:['noice','pearls','half']};
 const CLUE={espresso:'Something tiny that will wake me up.',latte:'Something warm and milky, but not too frothy.',cappuccino:'Something milky with a big hat of froth.',macchiato:'Something warm with pretty layers.',americano:'A nice big black coffee, whatever it’s called.',longblack:'No milk. Strong, but a bit longer than an espresso.',boba:'Something cold that I can chew.'};
 let who={t:'plain'},station='coffee',small=false,pulls=0;
-const mod=m=>!!who.mods?.includes(m),secret=()=>who.t==='vague'||who.t==='regular'&&!who.first,heat=()=>mod('hot')?[72,86]:HEAT,shots=()=>mod('double')?2:1;
+const mod=m=>!!who.mods?.includes(m),secret=()=>who.t==='vague'||who.t==='regular'&&!who.first,heat=()=>mod('hot')?[72,86]:jug.kind==='soy'?[48,60]:HEAT,shots=()=>mod('double')?2:1;
 let S=NEW(),tap=false,pot,scoop=null,view='bar',food=false,pz,hold=null,key='espresso',cup,shot,jug,wait=0,served=null,drag=null,last=0,rate=0,flow='',msg='';
-const newCup=()=>({liq:[],foam:0,order:[],esp:0,milk:0,water:0,syrup:0,pearls:0,ice:0,merged:0,spill:0,seen:{e:0,m:0,w:0}});
-const newJug=()=>({milk:150,foam:0,temp:5,bub:0,dx:0,r:0});
-const newShot=()=>({ml:0,q:0,on:false,dx:0,pulled:0});
+const newCup=()=>({kinds:{},decaf:0,liq:[],foam:0,order:[],esp:0,milk:0,water:0,syrup:0,pearls:0,ice:0,merged:0,spill:0,seen:{e:0,m:0,w:0}});
+const newJug=()=>({kind:milkKind,milk:150,foam:0,temp:5,bub:0,dx:0,r:0});
+const newShot=()=>({decaf:beans==='decaf',ml:0,q:0,on:false,dx:0,pulled:0});
 const geo=()=>small?{h:84,a:42,b:32,cap:75}:{h:196,a:80,b:62,cap:255};
 
 /* sound: noise through a filter that deepens as the milk heats */
@@ -152,12 +163,13 @@ function hiss(z){if(!ac)return;const on=$('osound').checked,t=ac.currentTime;let
 
 /* cup */
 function add(k,v){const c=cup,room=geo().cap-c.esp-c.milk-c.foam-c.water-c.syrup-c.pearls*12-c.ice*18;if(v>room){c.spill+=v-Math.max(0,room);v=Math.max(0,room)}if(v<=0)return;
+ if(k==='m'||k==='f')c.kinds[jug.kind]=(c.kinds[jug.kind]||0)+v;if(k==='e'&&!isTea()&&shot.decaf)c.decaf+=v;
  if(k==='f'){c.foam+=v;return}
  c.seen[k]+=v;if(c.seen[k]>3&&!c.order.includes(k))c.order.push(k);
  if(k!=='e'){c[k==='m'?'milk':'water']+=v;const s=c.liq.reduce((a,l)=>({e:a.e+l.e,m:a.m+l.m,w:a.w+l.w}),{e:0,m:0,w:0});s[k]+=v;c.liq=[s]}
  else{c.esp+=v;const t=c.liq.at(-1),base=t&&t.m+t.w>0;if(!t||(rate<=SLOW&&base))c.liq.push({e:v,m:0,w:0});else if(rate<=SLOW||c.liq.length===1&&!base)t.e+=v;else{c.liq[0].e+=v;c.merged+=v}}}
 const has=k=>S.owned.includes(k);
-const zone=()=>{if(Math.abs(jug.dx)>20||jug.milk<20||has('thermo')&&jug.temp>=(mod('hot')?78:65))return'';const d=TIP-(400-jug.r-80*jug.milk/150);return d<-14?'':d<0?'bubbles':d<18?'foam':'heat'};
+const zone=()=>{if(Math.abs(jug.dx)>20||jug.milk<20||has('thermo')&&jug.temp>=(mod('hot')?78:jug.kind==='soy'?55:65))return'';const d=TIP-(400-jug.r-80*jug.milk/150);return d<-14?'':d<0?'bubbles':d<18?'foam':'heat'};
 const TR=220,TL=160;
 /* tea bar. The teapot uses the same grab-and-tilt as the shot glass, and tea fills the coffee slot in the cup */
 const STEEP=[10,17],newPot=()=>({ml:100,steep:0,on:false,dx:0}),isTea=()=>station==='tea',vess=id=>id==='jug'?jug:isTea()?pot:shot;
@@ -175,7 +187,7 @@ function step(dt){
  if(pz.oven)pz.bake+=dt;
  if(hold?.id==='dough')stretch(dt);
  const z=zone();
- if(z){jug.temp=Math.min(98,jug.temp+dt*(z==='bubbles'?4:9));if(z==='foam')jug.foam=Math.min(80,jug.foam+dt*12);if(z==='bubbles'){jug.foam=Math.min(80,jug.foam+dt*6);jug.bub+=dt}}
+ if(z){jug.temp=Math.min(98,jug.temp+dt*(z==='bubbles'?4:9));if(z==='foam')jug.foam=Math.min(80,jug.foam+dt*12*MILKS[jug.kind].foam);if(z==='bubbles'){jug.foam=Math.min(80,jug.foam+dt*6*MILKS[jug.kind].foam);jug.bub+=dt}}
  if(tap){rate=45;flow='w';add('w',45*dt)}
  if(pot.on)pot.steep=Math.min(26,pot.steep+dt);
  if(scoop&&overCup()){if(scoop.id==='s'){flow='s';squeeze(12*dt)}else if(!scoop.used){scoop.used=true;drop2(scoop.id)}}
@@ -193,6 +205,9 @@ function step(dt){
 function stopShot(){shot.at=wait;shot.on=false;shot.q=near(shot.ml,...SWEET,10);shot.pulled=shot.ml}
 
 /* scoring, weights from the design document */
+/* share of the milk, or coffee, in the cup that is the wrong sort */
+const offMilk=()=>{const t=Object.values(cup.kinds).reduce((a,b)=>a+b,0);return t<3?0:1-(cup.kinds[wantMilk()]||0)/t},offBeans=()=>{const d=cup.esp<3?0:cl(cup.decaf/cup.esp);return cup.esp<3?0:mod('decaf')?1-d:d};
+const milkLine=()=>wantMilk()==='whole'?'This isn’t ordinary milk, is it?':`I asked for ${wantMilk()} milk.`;
 function judge(){
  const r={esp:[20,42],...R[key],...(mod('double')?{esp:[45,75]}:{}),...(mod('nofoam')?{foam:[0,7.9]}:{})},c=cup,bad=[],lose=(p,t)=>{if(p>.5)bad.push([p,t])};
  let ing=40;const cof=near(c.esp,...r.esp,20);
@@ -201,6 +216,8 @@ function judge(){
  else{const x=cl((c.milk+c.foam)/20)*30;ing-=x;lose(x,'I didn’t ask for milk in this one.')}
  if(r.water){const h=near(c.water,...r.water,60);ing-=20*(1-h);lose(20*(1-h),c.water<5?'Where’s the water? This will keep me up till Tuesday.':c.water<r.water[0]?'It needs a bit more water.':'That’s too much water for me.')}
  else{const x=cl(c.water/20)*30;ing-=x;lose(x,'It tastes a bit watery.')}
+ if(r.milk){const x=25*offMilk();ing-=x;lose(x,milkLine())}
+ {const x=25*offBeans();ing-=x;lose(x,mod('decaf')?'I asked for decaf. I’ll be awake until Thursday.':'Is this decaf? I’m still asleep.')}
  ing=Math.max(0,ing);
  let ord=c.esp+c.milk+c.water<3?0:c.order[0]===r.first?25:0;
  if(!ord)lose(25,r.first==='m'?'The coffee went in first, so this is more of a latte.':r.first==='w'?'The water goes in before the coffee, or you lose the lovely top.':c.order[0]==='w'?'The coffee should have gone in first.':'The milk went in first, so this is more of a macchiato.');
@@ -209,7 +226,7 @@ function judge(){
  const w=r.milk?25/3:25;
  if(c.esp>3)lose(w*(1-shot.q),shot.pulled<SWEET[0]?'The shot’s a bit sour. It stopped too early.':'The shot’s a bit bitter. It ran too long.');
  if(r.milk){const t=near(jug.temp,...heat(),20),f=near(c.foam,...r.foam,20)*(1-cl(jug.bub/2)*.6);parts.push(c.milk<3?0:t,f);
-  if(c.milk>=3)lose(w*(1-t)+(t<1?2:0),jug.temp<heat()[0]?mod('hot')?'I asked for extra hot, and this isn’t.':'The milk’s barely warm.':'The milk’s scalded.');
+  if(c.milk>=3)lose(w*(1-t)+(t<1?2:0),jug.temp<heat()[0]?mod('hot')?'I asked for extra hot, and this isn’t.':'The milk’s barely warm.':jug.kind==='soy'?'The soy milk’s curdled.':'The milk’s scalded.');
   lose(w*(1-f),jug.bub>.5&&near(c.foam,...r.foam,20)>.7?'The foam’s all big bubbles, like a bath.':c.foam<r.foam[0]?'It needs more foam.':mod('nofoam')?'I asked for no foam.':key==='latte'?'So much foam! This is nearly a cappuccino.':'That’s a very tall hat of foam.')}
  const proc=25*parts.reduce((a,b)=>a+b)/parts.length,sp=10*cheer();
  lose(10-sp,'It was worth the wait, I promise.');
@@ -261,18 +278,21 @@ function drawBar(){
  $('drip').setAttribute('d',shot.on&&!isTea()?`M120 232V${374-sh}`:'');$('drip').setAttribute('stroke',shot.ml>34?'#c99655':'#4a2415');$('lamp').setAttribute('fill',shot.on?'#ffd75e':'#5d5668');}
  /* jug: local origin = lip (top left) */
  p=pose(jug,{x:648,y:270},-1,rim);const mh=80*jug.milk/150,fh=Math.min(130-mh-2,jug.foam*.55);
- $('jug').innerHTML=`<g transform="translate(${p.x} ${p.y}) rotate(${p.a})"><path d="M90 24h22q12 0 12 14v36q0 14-12 14H88" fill="none" stroke="#e9e4ef" stroke-width="9"/><g clip-path="url(#jugclip)"><rect width="92" height="130" fill="#ffffff50"/><rect y="${130-mh}" width="92" height="${mh}" fill="#f7ecdc" fill-opacity=".86"/><rect y="${130-mh-fh}" width="92" height="${fh}" fill="#fff" fill-opacity=".9"/></g><path class="hit" d="M-8 -4L0 0H92L84 130H8L0 8Z" fill="none" stroke="#e9e4ef" stroke-width="5" stroke-linejoin="round"/></g>`;
+ $('jug').innerHTML=`<g transform="translate(${p.x} ${p.y}) rotate(${p.a})"><path d="M90 24h22q12 0 12 14v36q0 14-12 14H88" fill="none" stroke="#e9e4ef" stroke-width="9"/><g clip-path="url(#jugclip)"><rect width="92" height="130" fill="#ffffff50"/><rect y="${130-mh}" width="92" height="${mh}" fill="${MILKS[jug.kind].c}" fill-opacity=".9"/><rect y="${130-mh-fh}" width="92" height="${fh}" fill="#fff" fill-opacity=".9"/></g><path class="hit" d="M-8 -4L0 0H92L84 130H8L0 8Z" fill="none" stroke="#e9e4ef" stroke-width="5" stroke-linejoin="round"/>${stocked().length>1?`<text x="46" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#2c1430" pointer-events="none">${jug.kind[0].toUpperCase()+jug.kind.slice(1)}</text>`:''}</g>`;
+ $('beanlabel').textContent=has('decaf')?beans==='decaf'?'Decaf':'Regular':'';
  const z=served?'':zone();$('steam').setAttribute('opacity',z?(z==='bubbles'?1:.7):0);
  $('tap').setAttribute('d',has('tap')&&!isTea()?flow==='w'?`M218 184H400V${rim-14}`:'M218 184H252V194':'');
  const lip=flow==='w'?CUPX:flow==='e'?CUPX-14:CUPX+14;
  $('drip').style.display=isTea()?'none':'';$('scoop').innerHTML=!scoop?'':`<g transform="translate(${scoop.x} ${scoop.y})">${scoop.id==='s'?`<g transform="rotate(180) translate(0 70) scale(.8)"><path d="M-15-52q0-8 8-12v-10H7v10q8 4 8 12V0H-15Z" fill="#8a4516"/><path d="M-4-74L0-90L4-74Z" fill="#ffd75e"/></g>${flow==='s'?`<path d="M0 18V${Math.max(20,top-scoop.y)}" stroke="#8a4516" stroke-width="5" stroke-linecap="round"/>`:''}`:scoop.used?'<path d="M-18 0h36q-2 18-18 18t-18-18zM16 2l30-16" fill="#d2cdd9" stroke="#8d8797" stroke-width="3"/>':`${scoop.id==='p'?'<g fill="#2b1712"><circle cx="-9" cy="-3" r="7"/><circle cx="5" cy="-5" r="7"/><circle cx="-1" cy="-12" r="7"/></g>':'<g fill="#bfe6f5" stroke="#fff" stroke-width="2"><rect x="-16" y="-14" width="16" height="16" rx="3"/><rect x="1" y="-16" width="16" height="16" rx="3"/></g>'}<path d="M-18 0h36q-2 18-18 18t-18-18zM16 2l30-16" fill="#d2cdd9" stroke="#8d8797" stroke-width="3"/>`}</g>`;
- $('stream').setAttribute('d',flow&&flow!=='s'?`M${lip} ${rim-26}Q${CUPX} ${rim-20} ${CUPX} ${rim+4}V${Math.max(rim+4,top)}`:'');$('stream').setAttribute('stroke',flow==='w'?WC:flow==='e'?(isTea()?'#b5602a':'#4a2415'):flow==='m'?'#f7ecdc':'#fff');$('stream').setAttribute('stroke-width',3+rate/9);
+ $('stream').setAttribute('d',flow&&flow!=='s'?`M${lip} ${rim-26}Q${CUPX} ${rim-20} ${CUPX} ${rim+4}V${Math.max(rim+4,top)}`:'');$('stream').setAttribute('stroke',flow==='w'?WC:flow==='e'?(isTea()?'#b5602a':'#4a2415'):flow==='m'?MILKS[jug.kind].c:'#fff');$('stream').setAttribute('stroke-width',3+rate/9);
 }
 function draw(){
  const kit=view==='kit',vis=(i,on)=>{$(i).hidden=!on};
  if(kit)drawKit();else drawBar();
  $('barview').style.display=kit?'none':'';$('kitview').style.display=kit?'':'none';
  for(const i of['pull','milk','bin'])vis(i,!kit);vis('water',!kit&&has('tap')&&!isTea());vis('barhelp',!kit&&!isTea());vis('teahelp',!kit&&isTea());$('scoop').style.display=kit?'none':'';for(const i of['oven','dough','kithelp'])vis(i,kit);
+ vis('beans',!kit&&!isTea()&&has('decaf'));vis('helpbeans',has('decaf'));$('beans').textContent='Beans: '+beans;$('beans').disabled=shot.on;
+ {const n=stocked().length>1,c=due.milk();vis('milktype',!kit&&n);vis('helpmilk',n);$('milktype').textContent=`Milk: ${jug.kind}${c?` (swap: ${tag(c).slice(2)})`:''}`}
  vis('swap',food);$('ask').hidden=!!served||who.t!=='regular'||!!who.first||!!who.asked;vis('station',!kit&&secret()&&has('tea'));vis('size',!kit&&secret()&&!isTea());$('station').textContent=isTea()?'Use the coffee machine':'Use the tea bar';$('size').textContent=small?'Use a big cup':'Use a small cup';$('station').disabled=$('size').disabled=full()>.5;$('swap').textContent=kit?'Back to the drinks':'Go to the kitchen';
  $('oven').textContent=pz.oven?'Take it out':pz.done?'Baked':'Put it in the oven';$('oven').disabled=pz.done||!pz.oven&&!pz.log.length;$('oven').classList.toggle('main',pz.oven&&pz.bake>=BAKE[0]);
  drawTimer();
@@ -281,7 +301,7 @@ function draw(){
  $('pull').textContent=isTea()?(pot.on?'Take the tea bag out':pot.steep?'Fresh tea'+tag(due.pull()):'Steep the tea'):shot.on?'Stop shot':shot.pulled?'New shot'+tag(due.pull()):'Pull shot';$('pull').classList.toggle('main',shot.on||pot.on);
  $('serve').disabled=full()<3||food&&!pz.done;$('tools').hidden=!!served;
  if($('status').textContent!==msg)$('status').textContent=msg;
- const fm=jug.foam+cup.foam,M=[['Shot',shot.pulled,52,SWEET,!shot.pulled?'Not pulled':shot.pulled<25?'Sour so far':shot.pulled<=34?'Sweet spot':'Bitter'],['Milk heat',jug.temp,98,heat(),Math.round(jug.temp)+' °C'],['Foam',fm,80,null,(fm<8?'Hardly any':fm<=28?'Thin':fm<=42?'Medium':fm<=75?'Thick':'Enormous')+(jug.bub>.5?', bubbly':'')]];
+ const fm=jug.foam+cup.foam,M=[['Shot'+(shot.pulled&&has('decaf')?shot.decaf?' (decaf)':' (regular)':''),shot.pulled,52,SWEET,!shot.pulled?'Not pulled':shot.pulled<25?'Sour so far':shot.pulled<=34?'Sweet spot':'Bitter'],['Milk heat',jug.temp,98,heat(),Math.round(jug.temp)+' °C'],['Foam',fm,80,null,(fm<8?'Hardly any':fm<=28?'Thin':fm<=42?'Medium':fm<=75?'Thick':'Enormous')+(jug.bub>.5?', bubbly':'')]];
  if(isTea())M.splice(0,M.length,['Tea',pot.steep,26,STEEP,!pot.steep?'Not started':pot.steep<STEEP[0]?'Weak so far':pot.steep<=STEEP[1]?'Just right':'Stewed'],['Syrup',cup.syrup,40,null,Math.round(cup.syrup)+' ml'],['Pearls',cup.pearls,4,null,cup.pearls+(cup.pearls===1?' scoop':' scoops')],['Ice',cup.ice,4,null,cup.ice+(cup.ice===1?' scoop':' scoops')],['Milk poured',cup.milk,150,null,Math.round(cup.milk/5)*5+' ml'],['Milk heat',jug.temp,98,null,Math.round(jug.temp)+' °C']);
  else if(has('tap'))M.push(['Hot water',cup.water,200,null,Math.round(cup.water/5)*5+' ml']);
  if(food)M.unshift(['Oven',pz.bake,34,BAKE,!pz.bake?'Empty':pz.bake<BAKE[0]?'Doughy':pz.bake<=BAKE[1]?'Golden':pz.bake<28?'Very brown':'Charcoal']);
@@ -327,6 +347,7 @@ addEventListener('pointerdown',()=>{if(hold&&$('oclick').checked&&!hold.fresh)ho
 addEventListener('pointerup',()=>{if(!hold)return;if($('oclick').checked)hold.fresh=false;else hold=null});addEventListener('pointercancel',()=>{hold=null});
 function judgeBoba(){const c=cup,bad=[],lose=(p,t)=>{if(p>.5)bad.push([p,t])};let ing=0;
  for(const[v,lo,hi,s,few,many]of[[c.syrup,...(mod('half')?[6,13]:[14,28]),12,'It could be sweeter. Where’s the syrup?',mod('half')?'I asked for half the syrup.':'That’s enough syrup to stand a spoon in.'],[c.pearls,...(mod('pearls')?[3,3]:[2,2]),2,mod('pearls')&&c.pearls?'I asked for extra pearls.':c.pearls?'I was hoping for more pearls.':'No pearls? They’re the whole point!','It’s mostly pearls. I may need a fork.'],[c.ice,...(mod('noice')?[0,0]:[2,2]),2,'It needs more ice.',mod('noice')?'I asked for no ice.':'It’s a glacier with tea on it.'],[c.milk,45,80,45,'It needs a bit more milk.','That’s too much milk for me.'],[c.esp,75,115,70,c.esp<5?'There’s no tea in my boba tea.':'It needs more tea.','That’s a lot of tea.']]){const q=near(v,lo,hi,s);ing+=8*q;lose(8*(1-q),v<lo?few:many)}
+ {const x=20*offMilk();ing=Math.max(0,ing-x);lose(x,milkLine())}
  const seq=['s','p','i','m','e'].filter(k=>k!=='i'||!mod('noice')),at=k=>c.order.indexOf(k);let ord=0;seq.slice(1).forEach((k,i)=>{if(at(k)>at(seq[i])&&at(seq[i])>=0)ord+=25/(seq.length-1)});if(seq.every(k=>at(k)>=0))lose(25-ord,at('e')<Math.max(at('s'),at('p'),at('i'),at('m'))?'The tea should go in last, over everything else.':'It’s all in there, but not in the right order.');
  const st=c.esp<3?0:near(pot.steep,...STEEP,8),cold=c.milk<3?0:near(jug.temp,0,15,25);if(c.esp>=3)lose(12.5*(1-st),pot.steep<STEEP[0]?'The tea’s very weak.':'The tea’s stewed. My tongue has gone dry.');if(c.milk>=3)lose(12.5*(1-cold),'The milk’s warm. This is meant to be cold!');
  const sp=10*cheer(),total=Math.round(ing+ord+12.5*(st+cold)+sp);bad.sort((a,b)=>b[0]-a[0]);
@@ -365,21 +386,25 @@ const redo=()=>(key==='boba'?COST.tea+COST.milk+COST.jars:COST.shot*shots()+(R[k
 const till=()=>{$('day').textContent=`Day ${S.day}, ${clock(S.hist.length)}. Customer ${Math.min(PER_DAY,S.hist.length+1)} of ${PER_DAY}. £${S.money} in the till`};
 const clock=n=>{const m=480+n*48;return`${(Math.floor(m/60)+11)%12+1}:${String(m%60).padStart(2,'0')}`};
 const phrase=k=>R[k].ask.replace(', please.','');
+const customAsk=()=>{const m=who.mods,p=m.includes('decaf')?phrase(key).replace(/^An? /,'A decaf '):phrase(key),w=m.filter(x=>x!=='hot'&&x!=='decaf').sort((a,b)=>ALT.includes(b)-ALT.includes(a)).map((x,i)=>i?MODS[x].say.replace('with ',''):MODS[x].say).join(' and ');
+ return`${p}${m.includes('hot')?', extra hot'+(w?',':''):''}${w?' '+w:''}, please.`};
 function asks(){const n=(food?'A pizza and '+phrase(key)[0].toLowerCase()+phrase(key).slice(1):phrase(key));
- return who.t==='commuter'?`${n}, please. Quick as you can!`:who.t==='critic'?`${n}, please. I’ll be taking notes.`:who.t==='custom'?`${n} ${who.mods.map(m=>MODS[m].say).join(' and ')}, please.`.replace(/^(\S+ .*?) extra hot/,'$1, extra hot,').replace(',,',','):who.t==='vague'?CLUE[key]:who.t==='regular'?who.first?`${n}, please. I’m ${REGS[who.id].n}, and I always have the same.`:who.asked?`It’s ${phrase(key)[0].toLowerCase()+phrase(key).slice(1)}, remember?`:'The usual, please.':`${n}, please.`}
+ return who.t==='commuter'?`${n}, please. Quick as you can!`:who.t==='critic'?`${n}, please. I’ll be taking notes.`:who.t==='custom'?customAsk():who.t==='vague'?CLUE[key]:who.t==='regular'?who.first?`${n}, please. I’m ${REGS[who.id].n}, and I always have the same.`:who.asked?`It’s ${phrase(key)[0].toLowerCase()+phrase(key).slice(1)}, remember?`:'The usual, please.':`${n}, please.`}
 /* decide who is ordering. The first of each new recipe is always asked for by name */
 function cast(q){const any=a=>a[Math.floor(Math.random()*a.length)],C=q.map(()=>({t:'plain'})),seen={},free=[];S.regs=S.regs||{};
  q.forEach((k,i)=>{const first=S.fresh.some(f=>k.split('+').includes(f)&&!seen[f]&&(seen[f]=1));if(!first)free.push(i)});
  const take=f=>{const o=free.filter(f);if(!o.length)return-1;const i=any(o);free.splice(free.indexOf(i),1);return i},solo=i=>!q[i].includes('+');
+ /* anything newly stocked is asked for the next day */
+ S.shelf=(S.shelf||[]).filter(x=>{const i=take(i=>solo(i)&&options(q[i]).includes(x));if(i<0)return true;C[i]={t:'custom',mods:[x]};return false});
  if(S.met.includes('regular')){const ids=Object.keys(S.regs),due=Object.keys(REGS).filter(k=>!S.regs[k]);
   if(ids.length){const id=ids.sort((a,b)=>S.regs[a].last-S.regs[b].last)[0];const i=take(solo);if(i>=0){q[i]=S.regs[id].drink;C[i]={t:'regular',id};S.regs[id].last=S.day}}
   if(due.length&&(!ids.length||S.day-Math.max(...ids.map(k=>S.regs[k].since))>=2)){const i=take(solo);if(i>=0){C[i]={t:'regular',id:due[0],first:true};S.regs[due[0]]={drink:q[i],last:S.day,since:S.day}}}}
- const give=t=>{const i=take(t==='critic'?()=>true:solo);if(i<0)return;C[i]={t};if(t==='custom'){const o=[...CAN[q[i]]],m=[any(o)];if(S.day>=8&&o.length>1&&Math.random()<.4)m.push(any(o.filter(x=>x!==m[0])));C[i].mods=m.sort(x=>x==='hot'?-1:1)}};
+ const give=t=>{const i=take(t==='critic'?()=>true:solo);if(i<0)return;C[i]={t};if(t==='custom'){const o=options(q[i]),stock=o.filter(x=>!CAN[q[i]].includes(x)),m=[any(stock.length&&Math.random()<.5?stock:o)],more=o.filter(x=>!clash(x,m[0]));if(S.day>=8&&more.length&&Math.random()<.4)m.push(any(more));C[i].mods=m}};
  const others=S.met.filter(t=>t!=='regular'),newest=others.at(-1);if(newest)give(newest);
  for(const t of others.slice(0,-1).sort(()=>Math.random()-.5))if(Math.random()<.7)give(t);
  return C}
 function sayOrder(){const a=asks();$('order').textContent=`“${a}”`;$('order').className=a.length>30?'long':'';$('who').textContent=who.t==='regular'?`${REGS[who.id].n}, ${who.first?'a new regular':'one of your regulars'}`:TYPES[who.t]?.who||''}
-function begin(){const r=R[key];cup=newCup();shot=newShot();jug=newJug();wait=0;tap=false;pulls=0;{const told=!secret()||who.asked;station=told&&key==='boba'?'tea':'coffee';small=told&&key==='espresso'}view='bar';hold=null;scoop=null;pot=newPot();pz=newPizza();served=null;$('shot').setAttribute('aria-label',(isTea()?'Teapot':'Shot glass')+'. Right arrow carries and tilts it over the cup, left arrow tilts back, Escape puts it down.');drag=null;msg='';sayOrder();flash='';till();$('result').hidden=true;$('log').textContent=S.hist.length?`Served today: ${S.hist.map(h=>`${R[h.k].n}${h.food?' and pizza':''} ${h.t}`).join(', ')}`:'';scrollTo(0,0)}
+function begin(){const r=R[key];milkKind='whole';beans='regular';cup=newCup();shot=newShot();jug=newJug();wait=0;tap=false;pulls=0;{const told=!secret()||who.asked;station=told&&key==='boba'?'tea':'coffee';small=told&&key==='espresso'}view='bar';hold=null;scoop=null;pot=newPot();pz=newPizza();served=null;$('shot').setAttribute('aria-label',(isTea()?'Teapot':'Shot glass')+'. Right arrow carries and tilts it over the cup, left arrow tilts back, Escape puts it down.');drag=null;msg='';sayOrder();flash='';till();$('result').hidden=true;$('log').textContent=S.hist.length?`Served today: ${S.hist.map(h=>`${R[h.k].n}${h.food?' and pizza':''} ${h.t}`).join(', ')}`:'';scrollTo(0,0)}
 /* each new drink twice, then whichever known drinks have come up least, never the same one twice running */
 function orders(){const k=S.known,f=S.fresh,q=f.length>2?f.slice(0,PER_DAY):[...f,...f];while(q.length<PER_DAY){const c=x=>q.filter(y=>y===x).length,m=Math.min(...k.map(c)),o=k.filter(x=>c(x)===m);q.push(o[Math.floor(Math.random()*o.length)])}
  for(let t=0;t<200;t++){for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}if(q.every((x,i)=>x!==q[i-1]))break}
@@ -391,8 +416,8 @@ function show(t,sub,pages,go,fn,top='',more=''){$('book').hidden=false;$('shop')
 const timecard=()=>`<section class="slip"><h3>Your time card</h3><table class="time"><tr><th>Day</th><th>In</th><th>Out</th><th>Earned</th></tr>${S.card.slice(-4).map(c=>`<tr><td>${c.day}</td><td>${clock(0)}</td><td>${clock(PER_DAY)}</td><td>${c.earned<0?'−':''}£${Math.abs(c.earned)}</td></tr>`).join('')}${S.screen==='learn'?`<tr><td>${S.day}</td><td>Not yet</td><td></td><td></td></tr>`:''}</table></section>`;
 /* morning: learn, then clock in */
 function learn(){S.screen='learn';S.met=S.met||[];if(S.intro!==S.day){S.intro=S.day;const t=Object.keys(TYPES).find(k=>!S.met.includes(k));S.met.push(...t?[t]:[]);S.newest=t||''}
- const face=TYPES[S.newest],folk=face?`<section class="slip" style="margin-top:18px"><h3>New today: ${face.n.toLowerCase()}</h3><p style="margin:0">${face.tip}</p></section>`:'';S.spent=0;S.hist=[];S.queue=[];const f=S.fresh,old=S.known.filter(k=>!f.includes(k));
- show(f.length?`Day ${S.day}: learn ${S.day===1?'your first drinks':f.length>1?'your new recipes':'a new recipe'}`:`Day ${S.day}: ready for your shift?`,(f.length?'Take your time. Once you clock in, you’ll make these from memory.':'Nothing new today, so it’s all from memory.')+(S.money?` You have £${S.money}.`:''),f.map(k=>card(k)).join(''),'Clock in',()=>{S.queue=orders();S.cast=cast(S.queue);play()},f.length?'':timecard(),folk+(f.length&&S.card.length?`<div style="margin-top:18px">${timecard()}</div>`:'')+(old.length?`<details><summary>Look over the recipes you already know</summary><div class="pages">${old.map(k=>card(k)).join('')}</div></details>`:''));
+ const face=TYPES[S.newest],folk=face?`<section class="slip" style="margin-top:18px"><h3>New today: ${face.n.toLowerCase()}</h3><p style="margin:0">${face.tip}</p></section>`:'',shelf=(S.shelf||[]).map(k=>`<section class="slip" style="margin-top:18px"><h3>New in stock: ${KIT[k].n.toLowerCase()}</h3><p style="margin:0">${KIT[k].about}</p></section>`).join('');S.spent=0;S.hist=[];S.queue=[];const f=S.fresh,old=S.known.filter(k=>!f.includes(k));
+ show(f.length?`Day ${S.day}: learn ${S.day===1?'your first drinks':f.length>1?'your new recipes':'a new recipe'}`:`Day ${S.day}: ready for your shift?`,(f.length?'Take your time. Once you clock in, you’ll make these from memory.':'Nothing new today, so it’s all from memory.')+(S.money?` You have £${S.money}.`:''),f.map(k=>card(k)).join(''),'Clock in',()=>{S.queue=orders();S.cast=cast(S.queue);play()},f.length?'':timecard(),folk+shelf+(f.length&&S.card.length?`<div style="margin-top:18px">${timecard()}</div>`:'')+(old.length?`<details><summary>Look over the recipes you already know</summary><div class="pages">${old.map(k=>card(k)).join('')}</div></details>`:''));
  const b=$('breset');b.hidden=S.day===1&&!S.money;b.textContent='Start again from day 1';b.onclick=()=>{if(b.textContent.startsWith('Start')){b.textContent='Really? This wipes your progress';return}S=NEW();learn()}}
 function play(){S.screen='play';$('book').hidden=true;$('shop').hidden=false;{const q=S.queue[S.hist.length].split('+');key=q.at(-1);food=q.length>1;const c=S.cast?.[S.hist.length];who=c&&(TYPES[c.t]||c.t==='plain')&&(c.t!=='regular'||REGS[c.id])?c:{t:'plain'}}save();begin()}
 /* closing: wages and recipe review */
@@ -400,9 +425,9 @@ const regulars=()=>{const l=Object.entries(S.regs||{});return l.length?`<section
 function review(){S.screen='review';const H=S.hist,sum=f=>H.reduce((a,h)=>a+f(h),0),avg=Math.round(sum(h=>h.t)/H.length),spent=S.spent||0,earned=sum(h=>h.price+h.tip)-spent;if(S.card.at(-1)?.day!==S.day)S.card.push({day:S.day,earned});S.fresh=[];
  show(`You’ve clocked out of day ${S.day}`,`You averaged ${avg} out of 100. Look over the recipes before tomorrow.`,S.known.map(k=>{const h=(R[k].food?H.filter(x=>x.food).map(x=>x.food):H.filter(x=>x.k===k).map(x=>({t:x.d??x.t,line:x.line}))),w=h.filter(x=>x.t<90).sort((a,b)=>a.t-b.t)[0];return card(k,`<p class="did"><b>Today:</b> ${h.length?h.map(x=>x.t).join(', ')+' out of 100.':'nobody ordered one.'}${w?` “${w.line}”`:''}</p>`)}).join(''),'Go to the shop',store,`<section class="slip"><h3>Today’s pay: ${earned<0?'−':''}£${Math.abs(earned)}</h3><table class="time"><tr><td>${H.length} orders sold</td><td>£${sum(h=>h.price)}</td></tr><tr><td>Tips</td><td>£${sum(h=>h.tip)}</td></tr><tr><td>Replacement supplies</td><td>${spent?'−':''}£${spent}</td></tr><tr><td><b>In the till now</b></td><td><b>£${S.money}</b></td></tr></table></section>`,regulars())}
 /* evening: spend it. TREE is [id, column, row, parent]; the first column is what you start with */
-const TREE=[['latte',0,0],['cappuccino',1,0,'latte'],['macchiato',2,0,'cappuccino'],['thermo',1,1,'latte'],['espresso',0,2],['timer',1,2,'espresso'],['tap',1,3,'espresso'],['americano',2,3,'tap'],['longblack',2,4,'tap'],['cafe',0,5],['oven',1,5,'cafe'],['pizza',2,5,'oven'],['tea',1,6,'cafe'],['boba',2,6,'tea'],['chairs',1,7,'cafe']],ROWS=8;
+const TREE=[['latte',0,0],['cappuccino',1,0,'latte'],['macchiato',2,0,'cappuccino'],['thermo',1,1,'latte'],['oat',1,2,'latte'],['soy',2,2,'oat'],['almond',2,3,'oat'],['espresso',0,4],['timer',1,4,'espresso'],['decaf',1,5,'espresso'],['tap',1,6,'espresso'],['americano',2,6,'tap'],['longblack',2,7,'tap'],['cafe',0,8],['oven',1,8,'cafe'],['pizza',2,8,'oven'],['tea',1,9,'cafe'],['boba',2,9,'tea'],['chairs',1,10,'cafe']],ROWS=11;
 const thing=k=>R[k]||KIT[k]||{n:'Your café',about:'Where it all begins.'},got=k=>k==='cafe'||S.known.includes(k)||has(k),open=k=>!thing(k).needs||got(thing(k).needs);
-const GLYPH={tea:'<path d="M9 18h19v11q0 6-6 6h-7q-6 0-6-6zM28 21l7-5M9 21H5v8h4M14 18q0-6 5-6t5 6M19 12V8"/>',thermo:'<path d="M10 4h20v9H10zM20 13v18M12 36q4-4 0-8M28 36q4-4 0-8"/>',timer:'<circle cx="20" cy="23" r="13"/><path d="M20 23V14M15 4h10M20 4v6"/>',tap:'<path d="M5 12h20q7 0 7 9v3M12 12V5M7 5h10"/><path d="M32 30v5"/>',oven:'<rect x="6" y="5" width="28" height="30" rx="4"/><path d="M6 14h28M12 20h16v9H12z"/>',chairs:'<path d="M11 4v32M11 22h18v14M11 5h3v16"/>',cafe:'<path d="M5 17l4-11h22l4 11zM8 17v18h24V17M16 35V24h8v11"/>'};
+const GLYPH={oat:'<path d="M10 15l4-9h12l4 9v20H10zM10 15h20M20 31V20M20 25l-4-3M20 25l4-3M20 30l-4-3M20 30l4-3"/>',soy:'<path d="M10 15l4-9h12l4 9v20H10zM10 15h20"/><circle cx="16.500" cy="26" r="3"/><circle cx="24" cy="26" r="3"/>',almond:'<path d="M10 15l4-9h12l4 9v20H10zM10 15h20M20 19q6 7 0 13q-6-6 0-13"/>',decaf:'<ellipse cx="20" cy="20" rx="10" ry="14"/><path d="M20 6q-5 7 0 14t0 14M5 35L35 5"/>',tea:'<path d="M9 18h19v11q0 6-6 6h-7q-6 0-6-6zM28 21l7-5M9 21H5v8h4M14 18q0-6 5-6t5 6M19 12V8"/>',thermo:'<path d="M10 4h20v9H10zM20 13v18M12 36q4-4 0-8M28 36q4-4 0-8"/>',timer:'<circle cx="20" cy="23" r="13"/><path d="M20 23V14M15 4h10M20 4v6"/>',tap:'<path d="M5 12h20q7 0 7 9v3M12 12V5M7 5h10"/><path d="M32 30v5"/>',oven:'<rect x="6" y="5" width="28" height="30" rx="4"/><path d="M6 14h28M12 20h16v9H12z"/>',chairs:'<path d="M11 4v32M11 22h18v14M11 5h3v16"/>',cafe:'<path d="M5 17l4-11h22l4 11zM8 17v18h24V17M16 35V24h8v11"/>'};
 const icon=k=>{if(k==='pizza')return'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#de9e4e"/><circle cx="20" cy="20" r="14" fill="#f9cc5e"/><g fill="#b22828"><circle cx="15" cy="14" r="4"/><circle cx="26" cy="17" r="4"/><circle cx="18" cy="26" r="4"/></g></svg>';
  if(!R[k])return`<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">${GLYPH[k]}</svg>`;
  const P=R[k].pic,t=P.reduce((a,l)=>a+l[1],0)/(k==='espresso'?14:k==='longblack'?22:30);let y=37;return`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 2H35L31 38H9Z" fill="#fff"/>${[...P].reverse().map(l=>{const h=l[1]/t,a=y;y-=h;const e=v=>9-(38-v)/9;return`<path d="M${e(a)} ${a}L${e(y)} ${y}H${40-e(y)}L${40-e(a)} ${a}Z" style="stroke:none;fill:${l[0]};opacity:1"/>`}).join('')}<path d="M5 2H35L31 38H9Z" fill="none" stroke="#8d8797" stroke-width="2.5" stroke-linejoin="round" style="stroke:#8d8797;stroke-width:2.5;stroke-dasharray:none;opacity:1"/></svg>`};
@@ -414,7 +439,7 @@ function store(){S.screen='store';const can=k=>!got(k)&&open(k)&&S.money>=thing(
  const o=thing(pick),act=got(pick)?`<b>${pick==='cafe'?'':S.fresh.includes(pick)?'You’ll learn it tomorrow morning':R[pick]?'You know this one':'Yours'}</b>`:!open(pick)?`<b>Unlock ${thing(o.needs).n.toLowerCase()} first</b>`:S.money<o.cost?`<b>£${o.cost-S.money} more to go</b>`:`<button data-buy="${pick}">Buy for £${o.cost}</button>`;
  show('The shop',`You have £${S.money}. Follow the lines to see what unlocks what. Glowing boxes are ones you can afford.`,'','Finish for the night',()=>{pick=null;S.day++;learn()},`<div class="tree" style="grid-template-rows:repeat(${ROWS},var(--h))"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}</div><section id="pick" aria-live="polite"><div><h3>${o.n}${o.cost&&!got(pick)?`, £${o.cost}`:''}</h3><p>${o.about||'You knew this one from day one.'}${o.price?` Sells for £${o.price}.`:''}</p></div>${act}</section>`,S.fresh.length?`<p class="sub" style="margin-top:20px">Tomorrow morning you’ll learn: ${S.fresh.map(k=>R[k].n).join(', ')}.</p>`:'')}
 $('book').addEventListener('click',e=>{const n=e.target.closest('[data-pick]');if(n&&S.screen==='store'){const y=scrollY;pick=n.dataset.pick;store();scrollTo(0,y);$('n-'+pick).focus({preventScroll:true});return}
- const k=e.target.dataset?.buy;if(!k||S.screen!=='store')return;const o=R[k]||KIT[k];if(S.money<o.cost)return;S.money-=o.cost;if(R[k]){S.known.push(k);S.fresh.push(k)}else S.owned.push(k);const y=scrollY,was=k;pick=k;store();pick=was;scrollTo(0,y);$('n-'+k)?.focus({preventScroll:true})});
+ const k=e.target.dataset?.buy;if(!k||S.screen!=='store')return;const o=R[k]||KIT[k];if(S.money<o.cost)return;S.money-=o.cost;if(R[k]){S.known.push(k);S.fresh.push(k)}else{S.owned.push(k);if(MODS[k])S.shelf=[...(S.shelf||[]),k]}const y=scrollY,was=k;pick=k;store();pick=was;scrollTo(0,y);$('n-'+k)?.focus({preventScroll:true})});
 function next(){S.round++;if(S.hist.length>=PER_DAY)review();else play()}
 $('serve').onclick=()=>{if(shot.on)stopShot();pot.on=false;pot.dx=0;scoop=null;const hard=who.t==='critic'?strict:x=>x,s=hard((key==='boba')!==isTea()?wrong():isTea()?judgeBoba():judge()),f=food?hard(judgePizza()):null,total=f?Math.round((s.total+f.total)/2):s.total;served={total};view='bar';hold=null;tap=false;flow='';msg='';drag=null;shot.dx=jug.dx=jug.r=0;hiss('');const earnedTip=(total>=95?3:total>=80?2:total>=60?1:0)*(who.t==='critic'?2:1)+(who.t==='commuter'&&total>=60&&cheer()===1?1:0),tip=who.asked?0:earnedTip,price=R[key].price+(f?R.pizza.price:0)+(who.mods?.length||0);S.hist.push({k:key,t:total,d:s.total,line:s.line,price,tip,...(f?{food:{t:f.total,line:f.line}}:{})});S.money+=price+tip;save();
  const bars=x=>x.rows.map(([n,v,m])=>`<div class="m"><p><span>${n}</span><span>${Math.round(v)} of ${m}</span></p><div class="t"><i style="width:${v/m*100}%"></i></div></div>`).join(''),paid=`${secret()&&!who.asked?`<p style="margin:0 0 6px">They wanted: ${phrase(key).toLowerCase()}.</p>`:''}<h2>${total} out of 100. £${price} paid, ${tip?`£${tip} tip`:'no tip'}</h2>`;
@@ -423,6 +448,8 @@ $('serve').onclick=()=>{if(shot.on)stopShot();pot.on=false;pot.dx=0;scoop=null;c
 $('pull').onclick=()=>{audio();if(isTea()){if(pot.on){pot.on=false;pot.at=wait}else if(!(wait-pot.at<.7)){spend(due.pull(),'Fresh tea');pot=newPot();pot.on=true}return}
  /* a click just after a shot stops is a late 'stop', not an order for another */
  if(shot.on)stopShot();else if(!(wait-shot.at<.7)){spend(due.pull(),'New shot');shot=newShot();shot.on=true;pulls++}};
+$('beans').onclick=()=>{beans=beans==='decaf'?'regular':'decaf'};
+$('milktype').onclick=()=>{const l=stocked();spend(due.milk(),'Fresh milk');milkKind=l[(l.indexOf(milkKind)+1)%l.length];jug=newJug()};
 $('milk').onclick=()=>{spend(due.milk(),'Fresh milk');jug=newJug()};
 /* hot water: hold the button, or press once to start and again to stop */
 {const w=$('water'),on=()=>{audio();if(!served)tap=true},off=()=>{tap=false};
