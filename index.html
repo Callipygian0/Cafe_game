@@ -3,12 +3,12 @@
 <title>Café drinks prototype</title>
 <meta name="claude:search" content="A playable cosy café game for the browser. The player learns coffee recipes, clocks in for a shift, makes each drink or pizza by hand with the mouse, then reviews the recipes and spends wages and tips on new recipes and machines. Progress is saved in the browser. The café is made of cut paper, with animal customers and a large glass cup in the middle. Also known as a barista or coffee shop simulation game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--wall:light-dark(#f4aaa4,#6d3049);--sky:light-dark(#dff1fb,#22264f);--counter:light-dark(#3b1d40,#241028);--edge:light-dark(#5b2f62,#3d2044);--hill:light-dark(#a9d8b0,#2c5a57);--hill2:light-dark(#86c39a,#234a4b);--cloud:light-dark(#fff,#4b4f86);--panel:light-dark(#fff,#38203d);--ink:light-dark(#2c1430,#fbeef2);--soft:light-dark(#6b5070,#d3b9d3);--track:light-dark(#eadfeb,#563a5c);--accent:light-dark(#2447d8,#a9bbff);--onaccent:light-dark(#fff,#1a1440)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--counter);color:var(--ink);font:16px/1.45 Gabarito,system-ui,sans-serif}
+body{margin:0;background:var(--counter);color:var(--ink);font:16px/1.45 Grandstander,system-ui,sans-serif}
 .top{background:var(--wall);overflow:clip}
 .wrap{max-width:1000px;margin:auto;padding-inline:16px}
 header{padding-block:18px 0;text-align:center}
@@ -25,7 +25,7 @@ section,button{box-shadow:1px 3px 5px #1a061c4d}button.quiet,#lens,.node.shut{bo
 .grab:focus-visible .hit{stroke:#2447d8;stroke-width:4}
 .low{background:var(--counter);padding-block:16px 32px}
 .bar,.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-button{font:600 17px Gabarito,system-ui,sans-serif;min-height:46px;padding:8px 18px;border:2px solid transparent;border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer}
+button{font:600 17px Grandstander,system-ui,sans-serif;min-height:46px;padding:8px 18px;border:2px solid transparent;border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer}
 button.main{background:var(--accent);color:var(--onaccent)}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,input:focus-visible{outline:3px solid #ffd75e;outline-offset:2px}
@@ -60,7 +60,7 @@ ol,ul{margin:0;padding-left:22px}li{margin:4px 0}
 .node{position:relative;align-self:center;justify-self:center;width:min(94%,220px);min-height:70px;padding:7px 10px;border:3px solid var(--ink);display:flex;align-items:center;gap:10px;text-align:left;line-height:1.1;font-size:17px}
 .node svg{flex:none;width:36px;height:40px;max-width:none;margin:0}.node span{display:block}.node small{display:block;font-size:14px;font-weight:600;margin-top:4px}
 .node.got{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}.node.can{border-color:var(--accent);box-shadow:0 0 0 4px #ffd75e}.node.shut{background:var(--track);border-style:dashed;border-color:var(--soft);color:var(--soft)}
-.want{position:absolute;top:-12px;right:-6px;padding:2px 9px;border-radius:12px;background:#ffd75e;color:#2c1430;font:700 14px Gabarito,system-ui,sans-serif}
+.want{position:absolute;top:-12px;right:-6px;padding:2px 9px;border-radius:12px;background:#ffd75e;color:#2c1430;font:700 14px Grandstander,system-ui,sans-serif}
 #decor{max-width:860px;margin:28px auto 0}#decor h3,#decor h4{margin:0}#decor p{margin:2px 0 0}#decor h4{font-size:17px;margin:16px 0 8px}
 .deco{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:10px}.deco button{display:flex;align-items:center;gap:12px;text-align:left;line-height:1.15;box-shadow:none;border:2px solid var(--soft);padding:8px 10px}.deco button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.deco small{display:block;font-size:14px;margin-top:3px}
 .deco svg,.deco i{flex:none;width:72px;height:54px;max-width:none;margin:0;overflow:hidden;border-radius:8px;background:var(--sky)}
