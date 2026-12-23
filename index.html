@@ -49,8 +49,15 @@ ol,ul{margin:0;padding-left:22px}li{margin:4px 0}
 #book .bar{margin-top:24px}
 .time{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.time th,.time td{text-align:left;padding:7px 4px;border-bottom:2px dotted var(--track)}.time td:last-child,.time th:last-child{text-align:right}
 .slip{max-width:520px;margin:0 auto 18px}
-.item{display:flex;flex-direction:column;gap:8px}.item h3,.item p{margin:0!important}.item p{flex:1}.item button{align-self:flex-start;background:var(--accent);color:var(--onaccent)}.item b{font-size:18px}
-#book h2.grp{font-size:26px;margin:26px 0 12px}
+.tree{--h:86px;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;margin:auto}
+.tree>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
+.tree>svg path{fill:none;vector-effect:non-scaling-stroke;stroke:var(--soft);stroke-width:3;stroke-dasharray:3 7;opacity:.75}.tree>svg path.open{stroke:var(--ink);stroke-dasharray:none;opacity:1}.tree>svg path.got{stroke:var(--accent);stroke-width:6;stroke-dasharray:none;opacity:1}
+.node{position:relative;align-self:center;justify-self:center;width:min(94%,220px);min-height:70px;padding:7px 10px;border:3px solid var(--ink);display:flex;align-items:center;gap:10px;text-align:left;line-height:1.1;font-size:17px}
+.node svg{flex:none;width:36px;height:40px;max-width:none;margin:0}.node span{display:block}.node small{display:block;font-size:14px;font-weight:600;margin-top:4px}
+.node.got{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}.node.can{border-color:var(--accent);box-shadow:0 0 0 4px #ffd75e}.node.shut{background:var(--track);border-style:dashed;border-color:var(--soft);color:var(--soft)}
+.node[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:5px}
+#pick{position:sticky;bottom:10px;max-width:620px;margin:18px auto 0;border:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;z-index:2}#pick div{flex:1 1 240px}#pick h3,#pick p{margin:0!important}#pick button{background:var(--accent);color:var(--onaccent)}
+@media(max-width:600px){.tree{--h:106px}.node{flex-direction:column;gap:3px;text-align:center;font-size:14px;padding:6px 3px;width:92%;min-height:92px}.node svg{width:28px;height:30px}.node small{font-size:13px;margin-top:2px}}
 details{margin-top:22px}summary{font-weight:600;font-size:17px;text-align:center;cursor:pointer;min-height:44px;padding:10px;margin-bottom:8px}
 button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 [hidden]{display:none!important}
@@ -76,6 +83,7 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 <g id="jug" class="grab" tabindex="0" role="button" aria-label="Milk jug. Up and down arrows move it on the steam wand. Left arrow carries and tilts it over the cup, right arrow tilts back, Escape puts it down."></g>
 </g>
 <g id="kitview" style="display:none"></g>
+<g id="timer" pointer-events="none"></g>
 </svg></div></div>
 <div class="low"><div class="wrap">
 <div class="bar" id="tools"><button id="swap" hidden></button><button id="oven" hidden></button><button id="dough" hidden>Fresh dough</button><button id="pull">Pull shot</button><button id="milk">Fresh milk</button><button id="water" hidden>Hold for hot water</button><button id="bin">Empty cup</button><button id="serve" class="main">Serve</button></div>
@@ -83,7 +91,7 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 <section id="result" hidden></section>
 <div class="cards"><section><h2>How the tools work</h2><ul id="barhelp"><li><b>Coffee:</b> pull a shot and stop it between the yellow lines. Drag the glass right, over the cup. Further right pours faster.</li><li><b>Milk:</b> drag the jug up to the steam wand. The tip just under the surface makes foam. Deeper only heats.</li><li><b>Pouring milk:</b> drag the jug left, over the cup. Milk comes out first, foam last.</li></ul><ul id="kithelp" hidden><li><b>Dough:</b> drag the edge outwards to the ring on the board. Pull gently, or it tears.</li><li><b>Bowls:</b> drag from a bowl and sweep back and forth across the dough to cover it.</li><li><b>Oven:</b> take the pizza out when it’s golden. It keeps baking while you make the drink.</li></ul></section>
 <section><h2>What you're making</h2><div id="meters"></div></section></div>
-<div class="opts"><label><input type="checkbox" id="osound" checked>Sound</label><label><input type="checkbox" id="otimer" checked>Gentle patience timer</label><label><input type="checkbox" id="oclick">Click to pick up, click to put down</label></div>
+<div class="opts"><label><input type="checkbox" id="osound" checked>Sound</label><label><input type="checkbox" id="otimer" checked>Patience timer</label><label><input type="checkbox" id="oclick">Click to pick up, click to put down</label></div>
 <p id="log"></p>
 </div></div>
 </div>
@@ -98,7 +106,7 @@ const R={
  espresso:{n:'Espresso',price:2,ask:'An espresso, please.',first:'e',pic:[[E,34,'Coffee']],steps:['Pull a shot.','Pour it into the cup. That’s all: no milk.']},
  latte:{n:'Latte',price:3,ask:'A latte, please.',first:'e',milk:[110,170],foam:[8,28],pic:[[FM,12,'Thin foam'],[MX,88,'Coffee and milk']],steps:['Pull a shot and pour it in first.','Steam the milk until it’s hot, with only a thin layer of foam.','Pour the milk and foam on top.']},
  cappuccino:{n:'Cappuccino',price:3,cost:15,about:'A latte’s fluffier cousin.',ask:'A cappuccino, please.',first:'e',milk:[110,170],foam:[42,75],pic:[[FM,34,'Thick foam'],[MX,72,'Coffee and milk']],steps:['Pull a shot and pour it in first.','Steam the milk until it’s hot, with a thick layer of foam.','Pour the milk and foam on top.']},
- macchiato:{n:'Latte macchiato',price:4,cost:25,about:'Three neat layers, if your hand is steady.',ask:'A latte macchiato, please.',first:'m',milk:[110,170],foam:[18,55],pic:[[FM,20,'Medium foam'],[E,16,'Coffee'],[MK,68,'Milk']],steps:['Steam the milk until it’s hot, with a medium layer of foam.','Pour the milk and foam in first.','Pull a shot and pour it in last, slowly, so it floats.']},
+ macchiato:{n:'Latte macchiato',price:4,cost:25,needs:'cappuccino',about:'Three neat layers, if your hand is steady.',ask:'A latte macchiato, please.',first:'m',milk:[110,170],foam:[18,55],pic:[[FM,20,'Medium foam'],[E,16,'Coffee'],[MK,68,'Milk']],steps:['Steam the milk until it’s hot, with a medium layer of foam.','Pour the milk and foam in first.','Pull a shot and pour it in last, slowly, so it floats.']},
  americano:{n:'Americano',ask:'An americano, please.',price:3,cost:10,needs:'tap',about:'Long, simple and always popular.',first:'w',water:[120,170],pic:[[E,8,'Coffee'],[WC,72,'Hot water']],steps:['Fill the cup with about 140 ml of hot water first.','Pull a shot and pour it on top.']},
  longblack:{n:'Long black',ask:'A long black, please.',price:3,cost:12,needs:'tap',about:'Like an americano, but shorter and stronger.',first:'w',water:[65,105],pic:[[E,12,'Coffee'],[WC,42,'Less hot water']],steps:['Pour in only about 85 ml of hot water first.','Pull a shot and pour it on top.']},
  pizza:{n:'Pizza',food:true,price:6,cost:20,needs:'oven',about:'Always ordered with a drink, so both need making at once.',pic:[['','','Pepperoni'],['','','Cheese'],['','','Tomato sauce'],['','','Dough']],steps:['Stretch the dough to the ring on the board.','Spread tomato sauce all over.','Cover it with cheese.','Scatter about 8 slices of pepperoni on top.','Bake until golden, and take it out in time.']}};
@@ -106,7 +114,7 @@ const R={
 const KIT={
  tap:{n:'Hot water tap',cost:20,about:'Hold a button to pour hot water. Opens up the americano and long black recipes.'},
  oven:{n:'Pizza oven',cost:30,about:'Bakes while you do something else. Opens up the pizza recipe.'},
- chairs:{n:'Comfy chairs',cost:20,about:'Customers stay cheerful for 30 seconds longer.'},
+ chairs:{n:'Comfy chairs',cost:20,about:'Adds 30 seconds to the patience timer.'},
  thermo:{n:'Clever steam wand',cost:40,about:'Stops by itself when the milk reaches 65 °C. The foam is still up to you.'},
  timer:{n:'Shot timer',cost:45,about:'Stops every shot in the sweet spot, so you can froth while it runs.'}};
 const PER_DAY=5,KEY='cafe-save';
@@ -136,7 +144,7 @@ const tilt=v=>cl((Math.abs(v.dx)-TR)/TL);
 const rateOf=(v,max)=>{const t=tilt(v);return t<.12?0:Math.pow((t-.12)/.88,1.4)*max};
 function step(dt){
  if(served||S.screen!=='play')return;
- wait+=dt;flow='';rate=0;
+ {const n=left();wait+=dt;if($('otimer').checked&&left()<n)tick(!left())}flow='';rate=0;
  if(shot.on){shot.ml+=dt*8;shot.pulled=shot.ml;if(shot.ml>=(has('timer')?29.5:52))stopShot()}
  if(pz.oven)pz.bake+=dt;
  if(hold?.id==='dough')stretch(dt);
@@ -179,7 +187,14 @@ function judge(){
  const open=total>=90?'Oh, that’s lovely.':total>=70?'Lovely, but…':total>=45?'Hmm.':'Well, it’s in a cup.';
  return{total,line:bad.length?(total>=90&&bad[0][0]<4?'Oh, that’s lovely. Just how I like it.':open+' '+bad[0][1]):'Perfect. I’m telling everyone.',rows:[['Right ingredients',ing,40],['Right order',ord,25],['Process quality',proc,25],['Speed',sp,10]]};
 }
-const cheer=()=>$('otimer').checked?1-cl((wait-(has('chairs')?75:45)-(food?60:0))/90):1;
+/* patience: full speed points until grace() runs out, then they fade over FADE seconds. Nobody ever leaves */
+const FADE=90,grace=()=>(has('chairs')?75:45)+(food?60:0),left=()=>Math.max(0,Math.ceil(grace()+FADE-wait)),mmss=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+function tick(end){if(!ac||!$('osound').checked)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=end?'sine':'square';o.frequency.value=end?1150:left()%2?1900:1500;g.gain.setValueAtTime(end?.12:.012,t);g.gain.exponentialRampToValueAtTime(.0001,t+(end?1.2:.03));o.connect(g).connect(ac.destination);o.start(t);o.stop(t+(end?1.3:.05))}
+function drawTimer(){const on=$('otimer').checked;$('timer').style.display=on?'':'none';if(!on)return;const all=grace()+FADE,n=left(),R0=27,pt=(f,q=R0)=>{const a=f*2*Math.PI;return[Math.sin(a)*q,-Math.cos(a)*q]},
+ arc=(a,b,c)=>{if(b-a<.002)return'';const[x,y]=pt(a),[u,v]=pt(Math.min(b,a+.9999));return`<path d="M0 0L${x} ${y}A${R0} ${R0} 0 ${b-a>.5?1:0} 1 ${u} ${v}Z" fill="${c}"/>`},f=n/all,k=FADE/all,[hx,hy]=pt(f,25);
+ $('timer').setAttribute('transform',view==='kit'?'translate(690 38) scale(.84)':'translate(562 351)');
+ $('timer').innerHTML=`<path d="M-24 32l-8 13M24 32l8 13" stroke="#3b3444" stroke-width="8" stroke-linecap="round"/><rect x="-9" y="-51" width="18" height="12" rx="4" fill="#3b3444"/><circle r="41" fill="#ffd75e"/><path d="M-29 -29A41 41 0 0 1 29 -29" fill="none" stroke="#fff6" stroke-width="5" stroke-linecap="round"/><circle r="33" fill="#fffaf0"/>${arc(0,Math.min(f,k),'#f08a5d')}${arc(k,f,'#7f97ff')}${Array.from({length:12},(_,i)=>{const[a,b]=pt(i/12,32),[c,d]=pt(i/12,i%3?28:25);return`<path d="M${a} ${b}L${c} ${d}" stroke="#2c1430" stroke-width="2.5"/>`}).join('')}<path d="M0 0L${hx} ${hy}" stroke="#2c1430" stroke-width="4.5" stroke-linecap="round"/><circle r="5" fill="#2c1430"/>`}
+const cheer=()=>$('otimer').checked?1-cl((wait-grace())/FADE):1;
 
 /* drawing */
 const mix=(e,m,w=0)=>{if(!m&&w)return e?'#54290f':WC;const t=m/(e*2.2+m||1),C=[[62,29,18],[190,128,78],[247,236,220]],j=t<.6?0:1,u=j?(t-.6)/.4:t/.6;return`rgb(${C[j].map((x,i)=>Math.round(x+(C[j+1][i]-x)*u))})`};
@@ -213,13 +228,15 @@ function draw(){
  for(const i of['pull','milk','bin','barhelp'])vis(i,!kit);vis('water',!kit&&has('tap'));for(const i of['oven','dough','kithelp'])vis(i,kit);
  vis('swap',food);$('swap').textContent=kit?'Back to the drinks':'Go to the kitchen';
  $('oven').textContent=pz.oven?'Take it out':pz.done?'Baked':'Put it in the oven';$('oven').disabled=pz.done||!pz.oven&&!pz.log.length;$('oven').classList.toggle('main',pz.oven&&pz.bake>=BAKE[0]);
+ drawTimer();
  /* text */
  $('pull').textContent=shot.on?'Stop shot':shot.pulled?'Pull a new shot':'Pull shot';$('pull').classList.toggle('main',shot.on);
  $('serve').disabled=cup.esp+cup.milk+cup.foam+cup.water<3||food&&!pz.done;$('tools').hidden=!!served;
  if($('status').textContent!==msg)$('status').textContent=msg;
  const fm=jug.foam+cup.foam,M=[['Shot',shot.pulled,52,SWEET,!shot.pulled?'Not pulled':shot.pulled<25?'Sour so far':shot.pulled<=34?'Sweet spot':'Bitter'],['Milk heat',jug.temp,98,HEAT,Math.round(jug.temp)+' °C'],['Foam',fm,80,null,(fm<8?'Hardly any':fm<=28?'Thin':fm<=42?'Medium':fm<=75?'Thick':'Enormous')+(jug.bub>.5?', bubbly':'')]];
  if(has('tap'))M.push(['Hot water',cup.water,200,null,Math.round(cup.water/5)*5+' ml']);
- if(food)M.unshift(['Oven',pz.bake,34,BAKE,!pz.bake?'Empty':pz.bake<BAKE[0]?'Doughy':pz.bake<=BAKE[1]?'Golden':pz.bake<28?'Very brown':'Charcoal'],['Customer’s mood',cheer(),1,null,cheer()>.65?'Cheerful':cheer()>.35?'Waiting patiently':'A bit glum']);
+ if(food)M.unshift(['Oven',pz.bake,34,BAKE,!pz.bake?'Empty':pz.bake<BAKE[0]?'Doughy':pz.bake<=BAKE[1]?'Golden':pz.bake<28?'Very brown':'Charcoal']);
+ if($('otimer').checked)M.unshift(['Customer’s patience',left(),grace()+FADE,null,left()?mmss(left())+' left':'Used up, but they’ll wait']);
  const html=M.map(([n,v,mx,b,t])=>`<div class="m"><p><span>${n}</span><span>${t}</span></p><div class="t"><i style="width:${cl(v/mx)*100}%"></i>${b?`<b style="left:${b[0]/mx*100}%;width:${(b[1]-b[0])/mx*100}%"></b>`:''}</div></div>`).join('');
  if($('meters')._h!==html)$('meters').innerHTML=$('meters')._h=html;
 }
@@ -293,11 +310,22 @@ function play(){S.screen='play';$('book').hidden=true;$('shop').hidden=false;{co
 /* closing: wages and recipe review */
 function review(){S.screen='review';const H=S.hist,sum=f=>H.reduce((a,h)=>a+f(h),0),avg=Math.round(sum(h=>h.t)/H.length),earned=sum(h=>h.price+h.tip);if(S.card.at(-1)?.day!==S.day)S.card.push({day:S.day,earned});S.fresh=[];
  show(`You’ve clocked out of day ${S.day}`,`You averaged ${avg} out of 100. Look over the recipes before tomorrow.`,S.known.map(k=>{const h=(R[k].food?H.filter(x=>x.food).map(x=>x.food):H.filter(x=>x.k===k).map(x=>({t:x.d??x.t,line:x.line}))),w=h.filter(x=>x.t<90).sort((a,b)=>a.t-b.t)[0];return card(k,`<p class="did"><b>Today:</b> ${h.length?h.map(x=>x.t).join(', ')+' out of 100.':'nobody ordered one.'}${w?` “${w.line}”`:''}</p>`)}).join(''),'Go to the shop',store,`<section class="slip"><h3>Today’s pay: £${earned}</h3><table class="time"><tr><td>${H.length} orders sold</td><td>£${sum(h=>h.price)}</td></tr><tr><td>Tips</td><td>£${sum(h=>h.tip)}</td></tr><tr><td><b>In the till now</b></td><td><b>£${S.money}</b></td></tr></table></section>`)}
-/* evening: spend it */
-function store(){S.screen='store';
- const item=(id,o,got,need)=>`<section class="item"><h3>${o.n}</h3><p>${o.about}${o.price?` Sells for £${o.price}.`:''}</p>${got?`<b>${o.price?'You know this one':'Yours'}</b>`:need?`<b>£${o.cost}. Needs the ${KIT[o.needs].n.toLowerCase()} first</b>`:S.money<o.cost?`<b>£${o.cost}. You need £${o.cost-S.money} more</b>`:`<button data-buy="${id}">Buy for £${o.cost}</button>`}</section>`;
- show('The shop',`You have £${S.money}. Anything you don’t spend is kept.`,Object.entries(R).filter(([,o])=>o.cost).map(([k,o])=>item(k,o,S.known.includes(k),o.needs&&!has(o.needs))).join(''),'Finish for the night',()=>{S.day++;learn()},'<h2 class="grp">Recipes</h2>',`<h2 class="grp">Machines and comforts</h2><div class="pages">${Object.entries(KIT).map(([k,o])=>item(k,o,has(k))).join('')}</div>${S.fresh.length?`<p class="sub" style="margin-top:20px">Tomorrow morning you’ll learn: ${S.fresh.map(k=>R[k].n).join(', ')}.</p>`:''}`)}
-$('book').addEventListener('click',e=>{const k=e.target.dataset?.buy;if(!k||S.screen!=='store')return;const o=R[k]||KIT[k];if(S.money<o.cost)return;S.money-=o.cost;if(R[k]){S.known.push(k);S.fresh.push(k)}else S.owned.push(k);const y=scrollY;store();scrollTo(0,y)});
+/* evening: spend it. TREE is [id, column, row, parent]; the first column is what you start with */
+const TREE=[['latte',0,0],['cappuccino',1,0,'latte'],['macchiato',2,0,'cappuccino'],['thermo',1,1,'latte'],['espresso',0,2],['timer',1,2,'espresso'],['tap',1,3,'espresso'],['americano',2,3,'tap'],['longblack',2,4,'tap'],['cafe',0,5],['oven',1,5,'cafe'],['pizza',2,5,'oven'],['chairs',1,6,'cafe']],ROWS=7;
+const thing=k=>R[k]||KIT[k]||{n:'Your café',about:'Where it all begins.'},got=k=>k==='cafe'||S.known.includes(k)||has(k),open=k=>!thing(k).needs||got(thing(k).needs);
+const GLYPH={thermo:'<path d="M10 4h20v9H10zM20 13v18M12 36q4-4 0-8M28 36q4-4 0-8"/>',timer:'<circle cx="20" cy="23" r="13"/><path d="M20 23V14M15 4h10M20 4v6"/>',tap:'<path d="M5 12h20q7 0 7 9v3M12 12V5M7 5h10"/><path d="M32 30v5"/>',oven:'<rect x="6" y="5" width="28" height="30" rx="4"/><path d="M6 14h28M12 20h16v9H12z"/>',chairs:'<path d="M11 4v32M11 22h18v14M11 5h3v16"/>',cafe:'<path d="M5 17l4-11h22l4 11zM8 17v18h24V17M16 35V24h8v11"/>'};
+const icon=k=>{if(k==='pizza')return'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#de9e4e"/><circle cx="20" cy="20" r="14" fill="#f9cc5e"/><g fill="#b22828"><circle cx="15" cy="14" r="4"/><circle cx="26" cy="17" r="4"/><circle cx="18" cy="26" r="4"/></g></svg>';
+ if(!R[k])return`<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">${GLYPH[k]}</svg>`;
+ const P=R[k].pic,t=P.reduce((a,l)=>a+l[1],0)/(k==='espresso'?14:k==='longblack'?22:30);let y=37;return`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 2H35L31 38H9Z" fill="#fff"/>${[...P].reverse().map(l=>{const h=l[1]/t,a=y;y-=h;const e=v=>9-(38-v)/9;return`<path d="M${e(a)} ${a}L${e(y)} ${y}H${40-e(y)}L${40-e(a)} ${a}Z" style="stroke:none;fill:${l[0]};opacity:1"/>`}).join('')}<path d="M5 2H35L31 38H9Z" fill="none" stroke="#8d8797" stroke-width="2.5" stroke-linejoin="round" style="stroke:#8d8797;stroke-width:2.5;stroke-dasharray:none;opacity:1"/></svg>`};
+let pick;
+function store(){S.screen='store';const can=k=>!got(k)&&open(k)&&S.money>=thing(k).cost,buyable=TREE.map(t=>t[0]).filter(k=>!got(k));if(!pick||got(pick))pick=buyable.find(can)||buyable.filter(open).sort((a,b)=>thing(a).cost-thing(b).cost)[0]||'cafe';
+ const X=[100/6,50,500/6],Y=q=>(q+.5)*100/ROWS,pos=Object.fromEntries(TREE.map(t=>[t[0],t]));
+ const lines=TREE.filter(t=>t[3]).map(([k,c,q,par])=>{const a=pos[par],m=(X[a[1]]+X[c])/2;return[got(k)?2:got(par)?1:0,`<path class="${got(k)?'got':got(par)?'open':''}" d="M${X[a[1]]} ${Y(a[2])}H${m}V${Y(q)}H${X[c]}"/>`]}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
+ const nodes=TREE.map(([k,c,q])=>{const o=thing(k),g=got(k),st=g?(k==='cafe'?'Open':R[k]?'You know this':'Yours'):!open(k)?`Locked, £${o.cost}`:can(k)?`Buy for £${o.cost}`:`£${o.cost}`;return`<button class="node ${g?'got':!open(k)?'shut':can(k)?'can':''}" id="n-${k}" data-pick="${k}" aria-pressed="${k===pick}" style="grid-column:${c+1};grid-row:${q+1}">${icon(k)}<span>${o.n}<small>${st}</small></span></button>`}).join('');
+ const o=thing(pick),act=got(pick)?`<b>${pick==='cafe'?'':S.fresh.includes(pick)?'You’ll learn it tomorrow morning':R[pick]?'You know this one':'Yours'}</b>`:!open(pick)?`<b>Unlock ${thing(o.needs).n.toLowerCase()} first</b>`:S.money<o.cost?`<b>£${o.cost-S.money} more to go</b>`:`<button data-buy="${pick}">Buy for £${o.cost}</button>`;
+ show('The shop',`You have £${S.money}. Follow the lines to see what unlocks what. Glowing boxes are ones you can afford.`,'','Finish for the night',()=>{pick=null;S.day++;learn()},`<div class="tree" style="grid-template-rows:repeat(${ROWS},var(--h))"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}</div><section id="pick" aria-live="polite"><div><h3>${o.n}${o.cost&&!got(pick)?`, £${o.cost}`:''}</h3><p>${o.about||'You knew this one from day one.'}${o.price?` Sells for £${o.price}.`:''}</p></div>${act}</section>`,S.fresh.length?`<p class="sub" style="margin-top:20px">Tomorrow morning you’ll learn: ${S.fresh.map(k=>R[k].n).join(', ')}.</p>`:'')}
+$('book').addEventListener('click',e=>{const n=e.target.closest('[data-pick]');if(n&&S.screen==='store'){const y=scrollY;pick=n.dataset.pick;store();scrollTo(0,y);$('n-'+pick).focus({preventScroll:true});return}
+ const k=e.target.dataset?.buy;if(!k||S.screen!=='store')return;const o=R[k]||KIT[k];if(S.money<o.cost)return;S.money-=o.cost;if(R[k]){S.known.push(k);S.fresh.push(k)}else S.owned.push(k);const y=scrollY,was=k;pick=k;store();pick=was;scrollTo(0,y);$('n-'+k)?.focus({preventScroll:true})});
 function next(){S.round++;if(S.hist.length>=PER_DAY)review();else play()}
 $('serve').onclick=()=>{if(shot.on)stopShot();const s=judge(),f=food?judgePizza():null,total=f?Math.round((s.total+f.total)/2):s.total;served={total};view='bar';hold=null;tap=false;flow='';msg='';drag=null;shot.dx=jug.dx=jug.r=0;hiss('');const tip=total>=95?3:total>=80?2:total>=60?1:0,price=R[key].price+(f?R.pizza.price:0);S.hist.push({k:key,t:total,d:s.total,line:s.line,price,tip,...(f?{food:{t:f.total,line:f.line}}:{})});S.money+=price+tip;save();
  const bars=x=>x.rows.map(([n,v,m])=>`<div class="m"><p><span>${n}</span><span>${Math.round(v)} of ${m}</span></p><div class="t"><i style="width:${v/m*100}%"></i></div></div>`).join(''),paid=`<h2>${total} out of 100. £${price} paid, ${tip?`£${tip} tip`:'no tip'}</h2>`;
@@ -315,9 +343,9 @@ $('bin').onclick=()=>{cup=newCup()};
 
 /* hands */
 const put=v=>{if(Math.abs(v.dx)>20){v.dx=0;if('r'in v)v.r=0}};
-function pick(e,id){audio();if(served||id==='shot'&&shot.on)return;if(drag){drop();return}const v=id==='shot'?shot:jug;drag={id,x:e.clientX,y:e.clientY,dx:v.dx,r:v.r||0,fresh:true};e.stopPropagation()}
+function lift(e,id){audio();if(served||id==='shot'&&shot.on)return;if(drag){drop();return}const v=id==='shot'?shot:jug;drag={id,x:e.clientX,y:e.clientY,dx:v.dx,r:v.r||0,fresh:true};e.stopPropagation()}
 function drop(){if(!drag)return;put(drag.id==='shot'?shot:jug);drag=null}
-for(const id of['shot','jug']){$(id).addEventListener('pointerdown',e=>pick(e,id));
+for(const id of['shot','jug']){$(id).addEventListener('pointerdown',e=>lift(e,id));
  $(id).addEventListener('keydown',e=>{const v=id==='shot'?shot:jug,s=id==='shot'?1:-1,k=e.key;if(served||id==='shot'&&shot.on)return;audio();
   if(k==='ArrowRight'||k==='ArrowLeft'){const out=(k==='ArrowRight'?1:-1)===s;let a=Math.abs(v.dx);a=a<TR?(out?TR:0):cl(a+(out?12:-12),0,TR+TL);if(!out&&a<TR)a=0;v.dx=s*a;if(!a&&'r'in v)v.r=0}
   else if(id==='jug'&&(k==='ArrowUp'||k==='ArrowDown'))jug.r=cl(jug.r+(k==='ArrowUp'?6:-6),0,130);else if(k==='Escape'){v.dx=0;if('r'in v)v.r=0}else return;e.preventDefault()})}

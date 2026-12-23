@@ -7,7 +7,7 @@ Each day goes like this:
 1. **Learn** any new recipes.
 2. **Clock in** and serve five customers from memory.
 3. **Clock out**, collect your pay and tips, and review the recipes.
-4. **Shop** for new recipes and machines.
+4. **Shop** on a tech tree of recipes and machines.
 
 Progress is saved in the browser you play in.
 
@@ -19,4 +19,4 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 ## How it fits together
 
-Everything is in `index.html`. Near the top of the script, `R` holds the recipes and `KIT` the machines, both with their prices. Scoring is in `judge()` for drinks and `judgePizza()` for pizza. The saved state is `S`.
+Everything is in `index.html`. Near the top of the script, `R` holds the recipes and `KIT` the machines, both with their prices. `TREE` sets where each one sits in the shop. Scoring is in `judge()` for drinks and `judgePizza()` for pizza. The saved state is `S`.
