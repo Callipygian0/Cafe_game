@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Café drinks prototype</title>
-<meta name="claude:search" content="A playable cosy café game for the browser. The player learns coffee recipes, clocks in for a shift, makes each drink or pizza from memory with the mouse, then reviews the recipes and spends wages and tips on new recipes and machines. Progress is saved in the browser. Flat pink café scene with a large glass cup in the middle. Also known as a barista or coffee shop simulation game.">
+<meta name="claude:search" content="A playable cosy café game for the browser. The player learns coffee recipes, clocks in for a shift, makes each drink or pizza by hand with the mouse, then reviews the recipes and spends wages and tips on new recipes and machines. Progress is saved in the browser. Flat pink café scene with a large glass cup in the middle. Also known as a barista or coffee shop simulation game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;700&display=swap">
 <style>
@@ -63,6 +63,14 @@ ol,ul{margin:0;padding-left:22px}li{margin:4px 0}
 details{margin-top:22px}summary{font-weight:600;font-size:17px;text-align:center;cursor:pointer;min-height:44px;padding:10px;margin-bottom:8px}
 button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 [hidden]{display:none!important}
+#sheethelp{margin:0 0 10px}
+#paper{position:relative;overflow:hidden;background:#fffaf0;color:#2c1430;border-radius:8px;cursor:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#print,#big{position:absolute;left:0;top:0;transform-origin:0 0;box-sizing:border-box;padding:26px;columns:330px;column-gap:34px;font-size:16px;line-height:1.4}
+#print{filter:blur(2.6px)}#print div,#big div{break-inside:avoid;margin:0 0 16px}#print h3,#big h3{margin:0 0 2px;font-size:18px}#print ol,#big ol{margin:0;padding-left:22px}
+#lens{position:absolute;width:168px;height:168px;margin:-84px 0 0 -84px;pointer-events:none}
+#lens>div{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#dff0f8;border:6px solid #3b1d40;box-sizing:border-box}
+#lens>i{position:absolute;left:136px;top:130px;width:70px;height:16px;border-radius:8px;background:#8a4516;transform:rotate(45deg);transform-origin:0 50%}
+#lens:not(.on){transform:scale(.5)}#lens:not(.on) #big{display:none}#lens.on>div{background:#fffaf0}
 </style></head><body>
 <main id="book" hidden><div class="wrap"><h2 id="bt" tabindex="-1"></h2><p class="sub" id="bs"></p><div id="bx"></div><div class="pages" id="bp"></div><div id="bm"></div><div class="bar"><button class="main" id="bgo"></button><button class="quiet" id="breset" hidden>Start again from day 1</button></div></div></main>
 <div id="shop">
@@ -94,7 +102,7 @@ button.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
 <p id="status" role="status"></p>
 <section id="result" hidden></section>
 <div class="cards"><section><h2>How the tools work</h2><ul id="barhelp"><li><b>Coffee:</b> pull a shot and stop it between the yellow lines. Drag the glass right, over the cup. Further right pours faster.</li><li><b>Milk:</b> drag the jug up to the steam wand. The tip just under the surface makes foam. Deeper only heats.</li><li><b>Pouring milk:</b> drag the jug left, over the cup. Milk comes out first, foam last.</li><li id="helpmilk" hidden><b>Milk types:</b> the “Milk” button swaps the jug. Oat foams quickly and almond slowly. Soy curdles if it gets too hot, so watch the marked zone.</li><li id="helpbeans" hidden><b>Decaf:</b> choose the beans before you pull the shot.</li></ul><ul id="teahelp" hidden><li><b>Tea:</b> start it steeping, then take the tea bag out in the marked zone. Drag the teapot right, over the cup, to pour.</li><li><b>Jars:</b> drag ice or pearls to the cup, one scoop at a time. Hold the syrup over the cup to squeeze it.</li><li><b>Milk:</b> drag the jug left to pour. The steam wand will heat it.</li></ul><ul id="kithelp" hidden><li><b>Dough:</b> drag the edge outwards to the ring on the board. Pull gently, or it tears.</li><li><b>Bowls:</b> drag from a bowl and sweep back and forth across the dough to cover it.</li><li><b>Oven:</b> take the pizza out when it’s golden. It keeps baking while you make the drink.</li></ul></section>
-<section><h2>What you're making</h2><div id="meters"></div></section></div>
+<section><h2>What you're making</h2><div id="meters"></div></section><section id="sheet"><h2>Recipe sheet</h2><p id="sheethelp">The print is tiny. Move the magnifying glass over it to read, but the customer’s timer keeps ticking.</p><div id="paper" tabindex="0" role="group" aria-label="Recipe sheet in tiny print. Arrow keys move the magnifying glass."><div id="print"></div><div id="lens" aria-hidden="true"><i></i><div><div id="big"></div></div></div></div></section></div>
 <div class="opts"><label><input type="checkbox" id="osound" checked>Sound</label><label><input type="checkbox" id="otimer" checked>Patience timer</label><label><input type="checkbox" id="oclick">Click to pick up, click to put down</label></div>
 <p id="log"></p>
 </div></div>
@@ -366,6 +374,11 @@ function judgePizza(){const bad=[],lose=(p,t)=>{if(p>.5)bad.push([p,t])},p=pz,sv
 $('swap').onclick=()=>{view=view==='bar'?'kit':'bar';hold=null;scoop=null;tap=false};
 $('station').onclick=()=>{station=isTea()?'coffee':'tea';small=false;shot.on=pot.on=false;scoop=null;jug.dx=shot.dx=pot.dx=0};
 /* asking a regular what they have: names the drink, never the recipe, and gives up the tip. Saved with the order, so a retry or reload keeps it */
+{const p=$('paper'),to=e=>{const b=p.getBoundingClientRect();lens={x:e.clientX-b.left,y:e.clientY-b.top-(e.pointerType==='touch'?60:0)};moveLens()},away=()=>{lens=null;moveLens()};
+ p.addEventListener('pointermove',e=>{if(!drag&&!scoop)to(e)});p.addEventListener('pointerdown',to);p.addEventListener('pointerleave',away);p.addEventListener('pointercancel',away);p.addEventListener('blur',away);
+ p.addEventListener('pointerup',e=>{if(e.pointerType==='touch')away()});
+ p.addEventListener('keydown',e=>{const d={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(e.key==='Escape')away();if(!d)return;e.preventDefault();lens=lens?{x:lens.x+d[0],y:lens.y+d[1]}:{x:30,y:20};moveLens()});
+ new ResizeObserver(fitSheet).observe(p);document.fonts?.ready.then(fitSheet)}
 $('ask').onclick=()=>{who.asked=true;save();sayOrder();
  if(full()<.5){const s=key==='boba'?'tea':'coffee';if(s!==station)$('station').onclick();small=key==='espresso'}
  $('pull').focus({preventScroll:true})};
@@ -404,7 +417,14 @@ function cast(q){const any=a=>a[Math.floor(Math.random()*a.length)],C=q.map(()=>
  for(const t of others.slice(0,-1).sort(()=>Math.random()-.5))if(Math.random()<.7)give(t);
  return C}
 function sayOrder(){const a=asks();$('order').textContent=`“${a}”`;$('order').className=a.length>30?'long':'';$('who').textContent=who.t==='regular'?`${REGS[who.id].n}, ${who.first?'a new regular':'one of your regulars'}`:TYPES[who.t]?.who||''}
-function begin(){const r=R[key];milkKind='whole';beans='regular';cup=newCup();shot=newShot();jug=newJug();wait=0;tap=false;pulls=0;{const told=!secret()||who.asked;station=told&&key==='boba'?'tea':'coffee';small=told&&key==='espresso'}view='bar';hold=null;scoop=null;pot=newPot();pz=newPizza();served=null;$('shot').setAttribute('aria-label',(isTea()?'Teapot':'Shot glass')+'. Right arrow carries and tilts it over the cup, left arrow tilts back, Escape puts it down.');drag=null;msg='';sayOrder();flash='';till();$('result').hidden=true;$('log').textContent=S.hist.length?`Served today: ${S.hist.map(h=>`${R[h.k].n}${h.food?' and pizza':''} ${h.t}`).join(', ')}`:'';scrollTo(0,0)}
+/* recipe sheet: every known recipe in tiny blurred print, so it never says which one an order needs. The lens shows a full-size copy.
+   Text is laid out ZOOM times too big and scaled down, which keeps the lens sharp and ignores browser minimum font sizes */
+const ZOOM=2.8;let lens=null;
+function sheet(){const h=S.known.map(k=>`<div><h3>${R[k].n}</h3><ol>${R[k].steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');if($('print')._h!==h)$('print').innerHTML=$('big').innerHTML=$('print')._h=h;fitSheet()}
+function fitSheet(){const w=$('paper').clientWidth;if(!w)return;for(const i of['print','big'])$(i).style.width=w*ZOOM+'px';$('print').style.transform=`scale(${1/ZOOM})`;$('paper').style.height=Math.max(130,Math.ceil($('print').offsetHeight/ZOOM))+'px';moveLens()}
+function moveLens(){const p=$('paper'),W=p.clientWidth,H=p.clientHeight,l=$('lens');l.classList.toggle('on',!!lens);if(!lens){l.style.left=W-50+'px';l.style.top=H-54+'px';return}
+ lens.x=cl(lens.x/W)*W;lens.y=cl(lens.y/H)*H;l.style.left=lens.x+'px';l.style.top=lens.y+'px';$('big').style.transform=`translate(${78-lens.x*ZOOM}px,${78-lens.y*ZOOM}px)`}
+function begin(){const r=R[key];milkKind='whole';beans='regular';cup=newCup();shot=newShot();jug=newJug();wait=0;tap=false;pulls=0;{const told=!secret()||who.asked;station=told&&key==='boba'?'tea':'coffee';small=told&&key==='espresso'}view='bar';hold=null;scoop=null;pot=newPot();pz=newPizza();served=null;$('shot').setAttribute('aria-label',(isTea()?'Teapot':'Shot glass')+'. Right arrow carries and tilts it over the cup, left arrow tilts back, Escape puts it down.');drag=null;msg='';sayOrder();sheet();lens=null;moveLens();flash='';till();$('result').hidden=true;$('log').textContent=S.hist.length?`Served today: ${S.hist.map(h=>`${R[h.k].n}${h.food?' and pizza':''} ${h.t}`).join(', ')}`:'';scrollTo(0,0)}
 /* each new drink twice, then whichever known drinks have come up least, never the same one twice running */
 function orders(){const k=S.known,f=S.fresh,q=f.length>2?f.slice(0,PER_DAY):[...f,...f];while(q.length<PER_DAY){const c=x=>q.filter(y=>y===x).length,m=Math.min(...k.map(c)),o=k.filter(x=>c(x)===m);q.push(o[Math.floor(Math.random()*o.length)])}
  for(let t=0;t<200;t++){for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}if(q.every((x,i)=>x!==q[i-1]))break}
@@ -417,7 +437,7 @@ const timecard=()=>`<section class="slip"><h3>Your time card</h3><table class="t
 /* morning: learn, then clock in */
 function learn(){S.screen='learn';S.met=S.met||[];if(S.intro!==S.day){S.intro=S.day;const t=Object.keys(TYPES).find(k=>!S.met.includes(k));S.met.push(...t?[t]:[]);S.newest=t||''}
  const face=TYPES[S.newest],folk=face?`<section class="slip" style="margin-top:18px"><h3>New today: ${face.n.toLowerCase()}</h3><p style="margin:0">${face.tip}</p></section>`:'',shelf=(S.shelf||[]).map(k=>`<section class="slip" style="margin-top:18px"><h3>New in stock: ${KIT[k].n.toLowerCase()}</h3><p style="margin:0">${KIT[k].about}</p></section>`).join('');S.spent=0;S.hist=[];S.queue=[];const f=S.fresh,old=S.known.filter(k=>!f.includes(k));
- show(f.length?`Day ${S.day}: learn ${S.day===1?'your first drinks':f.length>1?'your new recipes':'a new recipe'}`:`Day ${S.day}: ready for your shift?`,(f.length?'Take your time. Once you clock in, you’ll make these from memory.':'Nothing new today, so it’s all from memory.')+(S.money?` You have £${S.money}.`:''),f.map(k=>card(k)).join(''),'Clock in',()=>{S.queue=orders();S.cast=cast(S.queue);play()},f.length?'':timecard(),folk+shelf+(f.length&&S.card.length?`<div style="margin-top:18px">${timecard()}</div>`:'')+(old.length?`<details><summary>Look over the recipes you already know</summary><div class="pages">${old.map(k=>card(k)).join('')}</div></details>`:''));
+ show(f.length?`Day ${S.day}: learn ${S.day===1?'your first drinks':f.length>1?'your new recipes':'a new recipe'}`:`Day ${S.day}: ready for your shift?`,(f.length?'Take your time. Once you clock in, they’ll only be in tiny print.':'Nothing new to learn today.')+(S.money?` You have £${S.money}.`:''),f.map(k=>card(k)).join(''),'Clock in',()=>{S.queue=orders();S.cast=cast(S.queue);play()},f.length?'':timecard(),folk+shelf+(f.length&&S.card.length?`<div style="margin-top:18px">${timecard()}</div>`:'')+(old.length?`<details><summary>Look over the recipes you already know</summary><div class="pages">${old.map(k=>card(k)).join('')}</div></details>`:''));
  const b=$('breset');b.hidden=S.day===1&&!S.money;b.textContent='Start again from day 1';b.onclick=()=>{if(b.textContent.startsWith('Start')){b.textContent='Really? This wipes your progress';return}S=NEW();learn()}}
 function play(){S.screen='play';$('book').hidden=true;$('shop').hidden=false;{const q=S.queue[S.hist.length].split('+');key=q.at(-1);food=q.length>1;const c=S.cast?.[S.hist.length];who=c&&(TYPES[c.t]||c.t==='plain')&&(c.t!=='regular'||REGS[c.id])?c:{t:'plain'}}save();begin()}
 /* closing: wages and recipe review */

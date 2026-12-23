@@ -5,7 +5,7 @@ A cosy café game: customers ask for drinks, and you make each one by hand. The 
 Each day goes like this:
 
 1. **Learn** any new recipes.
-2. **Clock in** and serve five customers from memory.
+2. **Clock in** and serve five customers from memory, or read the recipe sheet’s tiny print with the magnifying glass while the timer runs.
 3. **Clock out**, collect your pay and tips, and review the recipes.
 4. **Shop** on a tech tree of recipes and machines.
 
@@ -21,4 +21,4 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 ## How it fits together
 
-Everything is in `index.html`. Near the top of the script, `R` holds the recipes and `KIT` the machines, both with their prices. `TREE` sets where each one sits in the shop. Scoring is in `judge()` for coffee, `judgeBoba()` for boba tea and `judgePizza()` for pizza. `TYPES` holds the customer types, `MODS` the changes customisers ask for, and `cast()` decides who turns up each day. The saved state is `S`.
+Everything is in `index.html`. Near the top of the script, `R` holds the recipes and `KIT` the machines, both with their prices. `TREE` sets where each one sits in the shop. Scoring is in `judge()` for coffee, `judgeBoba()` for boba tea and `judgePizza()` for pizza. `MILKS` holds the milk types. `TYPES` holds the customer types, `MODS` the changes customisers ask for, and `cast()` decides who turns up each day. The saved state is `S`.
