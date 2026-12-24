@@ -5,7 +5,7 @@ A cosy café game: customers ask for drinks, and you make each one by hand. The 
 Each day goes like this:
 
 1. **Learn** any new recipes.
-2. **Clock in** and serve five customers from memory, or read the recipe sheet’s tiny print with the magnifying glass while the timer runs.
+2. **Clock in** for a 5-minute shift and serve as many customers as you can from memory, or read the recipe sheet’s tiny print while the clock runs. You always finish the customer you’re on.
 3. **Clock out**, collect your pay and tips, and review the recipes.
 4. **Shop** on a tech tree of recipes and machines.
 
@@ -33,3 +33,10 @@ Everything is in `index.html`. Near the top of the script, `R` holds the recipes
 - **Stirring** (`swirl`): follow the dot with the spoon to melt chocolate. Only the direction from the cup's centre counts.
 - `S.skill` counts good goes. The yellow shrinks as it climbs, up to 12. A miss costs a few points at most.
 - The Relaxed tick box (`orelax`) turns them all off.
+
+### The shift
+
+- `S.timed` is set at clock-in. `S.shift` counts the seconds used, `SHIFT()` is the length, and `dealMore` adds five customers at a time.
+- The clock stops on the result screen and the menu.
+- In a timed shift, an order pays in full from 70 points, half from 40, and nothing below that.
+- With Relaxed on, or Timers off, the day is five customers (`PER_DAY`) long instead, and every order pays in full.
